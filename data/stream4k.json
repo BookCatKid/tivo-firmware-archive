@@ -9,7 +9,8 @@
       "url": "https://android.googleapis.com/packages/ota-api/package/606b2e9f697ef53b4cf3d62764198ac03b4a0045.zip",
       "bytes": 830227894,
       "source": "https://otachecker.com/ota/1524",
-      "source_id": 1524
+      "source_id": 1524,
+      "sha256_wire": "84cad761f2f73e79eb3863991104524855182334ac1a4e7b5e445714ed988e8b"
     },
     {
       "id": "stream4k-7",
