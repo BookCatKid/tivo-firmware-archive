@@ -59,6 +59,53 @@ def main():
     if images != json.loads(catalog.read_text())["images"]:
         catalog.write_text(json.dumps({"images": images}, separators=(",", ":")) + "\n")
 
+    mfs_file = Path("data/mfs-modules.json")
+    existing_mfs = {
+        entry["source"]: entry
+        for entry in json.loads(mfs_file.read_text())["models"]
+    } if mfs_file.exists() else {}
+    mfs_root = urllib.parse.urljoin(MIRROR, "TiVo%20MFS%20Dumps/")
+    models = re.findall(
+        r'<tr><td>DIR</td><td><a href="([^"]+)">([^<]*)</a></td>',
+        fetch(mfs_root),
+    )
+    for href, name in models:
+        model_url = urllib.parse.urljoin(mfs_root, html.unescape(href))
+        directory = fetch(model_url)
+        if 'href="MFS/"' in directory:
+            model_url += "MFS/"
+            directory = fetch(model_url)
+        files = []
+        for kind in ("SwSystem", "SwModule"):
+            if f'href="{kind}/"' not in directory:
+                continue
+            directory_url = urllib.parse.urljoin(model_url, kind + "/")
+            for filename, size in re.findall(
+                r'<tr><td>-</td><td><a href="([^"]+)">[^<]*</a></td><td>(\d+)</td>',
+                fetch(directory_url),
+            ):
+                files.append({
+                    "name": kind + "/" + urllib.parse.unquote(filename),
+                    "bytes": int(size),
+                    "url": urllib.parse.urljoin(directory_url, filename),
+                })
+        if files:
+            old = existing_mfs.get(model_url)
+            if old:
+                previous = {file["url"]: file["bytes"] for file in old["files"]}
+                if any(file["url"] in previous and previous[file["url"]] != file["bytes"] for file in files):
+                    raise ValueError(f"Historical MFS module changed size: {model_url}")
+                files = list({file["url"]: file for file in old["files"] + files}.values())
+            existing_mfs[model_url] = {
+                "id": "mfs-" + hashlib.sha256(model_url.encode()).hexdigest()[:12],
+                "model": html.unescape(name.rstrip("/")),
+                "source": model_url,
+                "files": sorted(files, key=lambda file: file["name"]),
+            }
+    mfs = {"models": sorted(existing_mfs.values(), key=lambda model: model["source"])}
+    if not mfs_file.exists() or mfs != json.loads(mfs_file.read_text()):
+        mfs_file.write_text(json.dumps(mfs, separators=(",", ":")) + "\n")
+
     versions_file = Path("data/tivo-os.json")
     old = json.loads(versions_file.read_text())
     current = set(re.findall(r"v\d+\.\d+\.\d+(?:-evolution\.\d+)?", fetch(AERO)))

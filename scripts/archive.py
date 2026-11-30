@@ -18,6 +18,7 @@ CATALOG = Path("data/catalog.json")
 BASE = "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/"
 RESTORES = Path("data/restores.json")
 STREAM = Path("data/stream4k.json")
+MFS = Path("data/mfs-modules.json")
 RELEASE_FILE_LIMIT = 2 * 1024**3
 
 
@@ -31,6 +32,10 @@ def restores():
 
 def streams():
     return json.loads(STREAM.read_text())["images"]
+
+
+def mfs_models():
+    return json.loads(MFS.read_text())["models"]
 
 
 def discover():
@@ -153,6 +158,14 @@ def archive(base):
         title = f'TiVo Stream 4K OTA {record["id"]}'
         notes = f'Official Android OTA for {record["build"]}. Original source: {record["source"]}'
         downloads.append((record["name"], record))
+    elif base.startswith("mfs-"):
+        record = next(item for item in mfs_models() if item["id"] == base)
+        tag = base
+        title = f'Historical TiVo MFS software: {record["model"]}'
+        notes = f'Third-party extracted TiVo software objects, not an official OTA: {record["source"]}'
+        for item in record["files"]:
+            asset = re.sub(r"[^A-Za-z0-9._-]+", "-", record["model"] + "-" + item["name"])
+            downloads.append((asset, item))
     else:
         tag = f"firmware-{base}"
         title = f"TiVo firmware {base}"
@@ -268,6 +281,7 @@ if __name__ == "__main__":
         bases = {item["version"].split("-", 1)[0] for item in releases()}
         bases.update(f"restores-{digit}" for digit in "0123456789abcdef")
         bases.update(item["id"] for item in streams())
+        bases.update(item["id"] for item in mfs_models())
         selected = sys.argv[2] if len(sys.argv) > 2 else "all"
         if selected != "all" and selected not in bases:
             raise SystemExit(f"Unknown archive target: {selected}")

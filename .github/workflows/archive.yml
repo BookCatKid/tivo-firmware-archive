@@ -1,12 +1,6 @@
 name: discover and archive TiVo firmware
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/archive.yml'
-      - 'scripts/**'
-      - 'data/**'
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:

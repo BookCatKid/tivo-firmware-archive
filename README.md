@@ -8,6 +8,7 @@ Automatically discovers and preserves TiVo firmware using GitHub-hosted runners.
 | --- | ---: | --- |
 | Official TiVo DVR CDN | 475 verified manifests; 1,274 listed files | Original manifest, kernel, root, installer and bundle assets |
 | Historical public restore-image mirror | 159 listed archives | Community backups, separately labeled; large files split into reconstructable parts |
+| Historical MFS software objects | 102 files across 14 device dumps | Original extracted SwModule and SwSystem objects, not complete OTA packages |
 | Google Android OTA (Stream 4K) | Full SEI400TV Android 10 / build 6068 | Original 923 MB Google-hosted OTA ZIP |
 | TiVo OS (Manhattan Aero) | Five published firmware versions | Release history only; no public image download established |
 
@@ -25,6 +26,7 @@ The workflow uses two simultaneous download jobs because the original large back
 
 - `data/catalog.json`: confirmed public TiVo OTA manifests, not a complete list of deployments
 - `data/restores.json`: third-party restore and disk backups, **not** original TiVo OTA updates
+- `data/mfs-modules.json`: third-party-extracted original TiVo software components from historical MFS dumps
 - `data/stream4k.json`: recovered direct Android OTA and known missing builds
 - `data/tivo-os.json`: manufacturer-published TiVo OS versions without download claims
 - `scripts/archive.py`: official discovery, verification and GitHub Release preservation
