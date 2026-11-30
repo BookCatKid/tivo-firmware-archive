@@ -3,9 +3,15 @@ name: Archive TiVo firmware
 on:
   schedule:
     - cron: '17 5 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: tivo-firmware-archive
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   archive:
