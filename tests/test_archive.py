@@ -106,23 +106,29 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(self.assets["official.bin"], b"original source")
 
     def test_discovery_expands_through_multiple_verified_families(self):
-        base = "21.9.1.v1-840-6"
         catalog = archive.DATA / "catalog.json"
-        catalog.write_text(json.dumps({"releases": [{
-            "version": base,
-            "manifest": f"https://original.example/SwSystem/{base}/manifest.txt.gz",
-            "manifest_sha256": "a" * 64,
-            "platforms": ["D69"],
-            "files": [{"name": "utils.tar.gz", "bytes": 10}],
-        }]}))
-        (archive.DATA / "checked.json").write_text("[]")
+        catalog.write_text(json.dumps({"releases": [
+            {
+                "version": f"21.9.1.v{revision}-840-6",
+                "manifest": f"https://original.example/SwSystem/21.9.1.v{revision}-840-6/manifest.txt.gz",
+                "manifest_sha256": "a" * 64,
+                "platforms": ["D69"],
+                "files": [{"name": "utils.tar.gz", "bytes": 10}],
+            }
+            for revision in (1, 3)
+        ]}))
+        (archive.DATA / "checked.json").write_text(json.dumps(["21.0.0.v3-840-6"]))
         (archive.DATA / "official-versions.json").write_text("[]")
         (archive.DATA / "updater-evidence.json").write_text('{"sources":{}}')
+
+        requested = []
 
         def fetch(request, timeout=30):
             url = request.full_url if isinstance(request, urllib.request.Request) else request
             version = url.split("/SwSystem/")[1].split("/")[0]
-            if version not in ("21.9.2.v1-840-6", "21.9.3.v1-840-6"):
+            requested.append(version)
+            if version not in ("21.9.1.v2-840-6", "21.9.2.v1-840-6",
+                               "21.9.3.v1-840-6"):
                 raise urllib.error.HTTPError(url, 404, "not found", {}, None)
 
             class Response:
@@ -153,8 +159,10 @@ class ArchiveTests(unittest.TestCase):
             archive.discover(archive.time.monotonic() + 30, set())
 
         releases = {item["version"] for item in json.loads(catalog.read_text())["releases"]}
+        self.assertIn("21.9.1.v2-840-6", releases)
         self.assertIn("21.9.2.v1-840-6", releases)
         self.assertIn("21.9.3.v1-840-6", releases)
+        self.assertFalse(any(version.startswith("21.0.0.") for version in requested))
         self.assertIn("21.9.4.v1-840-6",
                       json.loads((archive.DATA / "checked.json").read_text()))
 

@@ -299,7 +299,7 @@ def discover(deadline, probed):
     known = {item["version"]: item for item in records}
     checked = set(json.loads((DATA / "checked.json").read_text())) if (DATA / "checked.json").exists() else set()
     families = {}
-    for version in set(known) | checked:
+    for version in known:
         base = version.split("-", 1)[0]
         match = re.fullmatch(r"(.*?)(\d+)", base)
         if match:

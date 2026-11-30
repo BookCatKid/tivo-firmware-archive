@@ -1405,6 +1405,270 @@
       "status": "not-archived"
     },
     {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-840-6--GZkernel-Gen10-840.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-840-6/GZkernel-Gen10-840.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-840-6--GZroot-Gen10-840.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-840-6/GZroot-Gen10-840.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-840-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-840-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-840-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-840-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-846-6--GZkernel-Gen10-846.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-846-6/GZkernel-Gen10-846.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-846-6--GZroot-Gen10-846.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-846-6/GZroot-Gen10-846.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-846-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-846-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-846-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-846-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-848-6--GZkernel-Gen10-848.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-848-6/GZkernel-Gen10-848.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-848-6--GZroot-Gen10-848.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-848-6/GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-848-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-848-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-848-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-848-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A92-6--GZkernel-Gen08-A92.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A92-6/GZkernel-Gen08-A92.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A92-6--GZroot-Gen08-A92.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A92-6/GZroot-Gen08-A92.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A92-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A92-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A92-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A92-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A93-6--GZkernel-Gen08-A93.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A93-6/GZkernel-Gen08-A93.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A93-6--GZroot-Gen08-A93.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A93-6/GZroot-Gen08-A93.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A93-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A93-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-A93-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-A93-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D12-6--GZkernel-Pac02-D12.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D12-6/GZkernel-Pac02-D12.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D12-6--GZroot-Pac02-D12.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D12-6/GZroot-Pac02-D12.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D12-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D12-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D12-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D12-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D18-6--GZkernel-Pac01-D18.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D18-6/GZkernel-Pac01-D18.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D18-6--GZroot-Pac01-D18.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D18-6/GZroot-Pac01-D18.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D18-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D18-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-D18-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-D18-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USC-11--GZkernel-Gen12-849.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USC-11/GZkernel-Gen12-849.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USC-11--GZroot-Gen12-849.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USC-11/GZroot-Gen12-849.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USC-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USC-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USC-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USC-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USD-11--21.9.1.v9-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USD-11/21.9.1.v9-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USD-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USD-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USD-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USD-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USF-11--21.9.1.v9-USF-11-D69.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USF-11/21.9.1.v9-USF-11-D69.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USF-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USF-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USF-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USF-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USH-11--21.9.1.v9-USH-11-A95.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USH-11/21.9.1.v9-USH-11-A95.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USH-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USH-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USH-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USH-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USJ-11--21.9.1.v9-USJ-11-D16.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USJ-11/21.9.1.v9-USJ-11-D16.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USJ-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USJ-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.1.v9",
+      "asset": "21.9.1.v9-USJ-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.1.v9-USJ-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
       "release": "firmware-21.9.2.v4",
       "asset": "21.9.2.v4-840-6--GZkernel-Gen10-840.gz",
       "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v4-840-6/GZkernel-Gen10-840.gz",
@@ -1666,6 +1930,270 @@
       "release": "firmware-21.9.2.v4",
       "asset": "21.9.2.v4-USJ-11--utils.tar.gz",
       "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v4-USJ-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-840-6--GZkernel-Gen10-840.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-840-6/GZkernel-Gen10-840.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-840-6--GZroot-Gen10-840.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-840-6/GZroot-Gen10-840.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-840-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-840-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-840-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-840-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-846-6--GZkernel-Gen10-846.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-846-6/GZkernel-Gen10-846.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-846-6--GZroot-Gen10-846.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-846-6/GZroot-Gen10-846.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-846-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-846-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-846-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-846-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-848-6--GZkernel-Gen10-848.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-848-6/GZkernel-Gen10-848.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-848-6--GZroot-Gen10-848.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-848-6/GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-848-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-848-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-848-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-848-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A92-6--GZkernel-Gen08-A92.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A92-6/GZkernel-Gen08-A92.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A92-6--GZroot-Gen08-A92.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A92-6/GZroot-Gen08-A92.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A92-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A92-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A92-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A92-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A93-6--GZkernel-Gen08-A93.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A93-6/GZkernel-Gen08-A93.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A93-6--GZroot-Gen08-A93.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A93-6/GZroot-Gen08-A93.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A93-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A93-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-A93-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-A93-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D12-6--GZkernel-Pac02-D12.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D12-6/GZkernel-Pac02-D12.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D12-6--GZroot-Pac02-D12.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D12-6/GZroot-Pac02-D12.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D12-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D12-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D12-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D12-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D18-6--GZkernel-Pac01-D18.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D18-6/GZkernel-Pac01-D18.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D18-6--GZroot-Pac01-D18.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D18-6/GZroot-Pac01-D18.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D18-6--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D18-6/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-D18-6--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-D18-6/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USC-11--GZkernel-Gen12-849.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USC-11/GZkernel-Gen12-849.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USC-11--GZroot-Gen12-849.ml.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USC-11/GZroot-Gen12-849.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USC-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USC-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USC-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USC-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USD-11--21.9.2.v5-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USD-11/21.9.2.v5-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USD-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USD-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USD-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USD-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USF-11--21.9.2.v5-USF-11-D69.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USF-11/21.9.2.v5-USF-11-D69.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USF-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USF-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USF-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USF-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USH-11--21.9.2.v5-USH-11-A95.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USH-11/21.9.2.v5-USH-11-A95.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USH-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USH-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USH-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USH-11/utils.tar.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USJ-11--21.9.2.v5-USJ-11-D16.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USJ-11/21.9.2.v5-USJ-11-D16.signed.bdl.tgz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USJ-11--manifest.txt.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USJ-11/manifest.txt.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "firmware-21.9.2.v5",
+      "asset": "21.9.2.v5-USJ-11--utils.tar.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v5-USJ-11/utils.tar.gz",
       "status": "not-archived"
     },
     {
@@ -2983,12 +3511,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-093f4042403f",
-      "asset": "restore-093f4042403f--try.vhd",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/try.vhd",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-2ee033f60343",
       "asset": "restore-2ee033f60343--instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
@@ -3001,75 +3523,15 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-3666cebce1e0",
-      "asset": "restore-3666cebce1e0--HR10-250.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2%20%28ST%29%20%28US%29/Unhacked/HR10-250.zip",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-3bd0add8a482",
-      "asset": "restore-3bd0add8a482--RS-TX20.v8.3.bak",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/RS-TX20.v8.3.bak",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-64ba7ff611b4",
-      "asset": "restore-64ba7ff611b4--TCD649.mfs",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/TCD649.mfs",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-8c6a2d44ee67",
-      "asset": "restore-8c6a2d44ee67--minimal-7.2.2-oth.01-2-140.mfs",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/minimal-7.2.2-oth.01-2-140.mfs",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-9d82f700de44",
       "asset": "restore-9d82f700de44--TiVo_OLED_Virgin.bak",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo_OLED_Virgin.bak",
       "status": "not-archived"
     },
     {
-      "release": "restore-bc2870ef18d6",
-      "asset": "restore-bc2870ef18d6--TCD649.bak",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/TCD649.bak",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-bfffa3da97c3",
-      "asset": "restore-bfffa3da97c3--TiVo.TCD648250B.v8.1.bak",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v8.1.bak",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-ce733778f19c",
-      "asset": "restore-ce733778f19c--TiVo.TCD648250B.v9.2a.HACKED.vhd",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Hacked/TiVo.TCD648250B.v9.2a.HACKED.vhd",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-cef9580b6c6d",
-      "asset": "restore-cef9580b6c6d--722-264.mfs",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/722-264.mfs",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-d7d47a3ee7ea",
       "asset": "restore-d7d47a3ee7ea--TiVo.TCD648250B.v9.2a.mfs",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v9.2a.mfs",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-e08094c9c120",
-      "asset": "restore-e08094c9c120--RS-TX20.v8.3.mfs",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/RS-TX20.v8.3.mfs",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-e6c7f770c09f",
-      "asset": "restore-e6c7f770c09f--minimal-8.3-01-2.540.mfs",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/minimal-8.3-01-2.540.mfs",
       "status": "not-archived"
     },
     {
