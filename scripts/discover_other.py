@@ -4,6 +4,7 @@ import hashlib
 import html
 import json
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -105,6 +106,57 @@ def main():
     mfs = {"models": sorted(existing_mfs.values(), key=lambda model: model["source"])}
     if not mfs_file.exists() or mfs != json.loads(mfs_file.read_text()):
         mfs_file.write_text(json.dumps(mfs, separators=(",", ":")) + "\n")
+
+    stream_file = Path("data/stream4k.json")
+    stream_data = json.loads(stream_file.read_text())
+    known_otas = {record["source_id"] for record in stream_data["images"] if "source_id" in record}
+    try:
+        listed_otas = json.loads(fetch("https://otachecker.com/api/ota/list?brand=eSTREAM4K"))["data"]
+    except urllib.error.HTTPError as exc:
+        if exc.code != 429:
+            raise
+        print("OTA index rate-limited; keeping the existing catalog", flush=True)
+        listed_otas = []
+    for record in listed_otas:
+        device = record["fingerprint"].split("/")[1]
+        if device not in ("SEI400TV", "SEI500ABB", "SEI800ABB") or record["id"] in known_otas:
+            continue
+        page = "https://otachecker.com/ota/" + str(record["id"])
+        try:
+            body = fetch(page)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429:
+                raise
+            print("OTA detail rate-limited; retrying on a later scan", flush=True)
+            break
+        match = re.search(
+            r'href="(https://android\.googleapis\.com/packages/ota-api/package/[^"]+\.zip)"',
+            body,
+        )
+        if not match:
+            print(f"No verified download URL for {page}", flush=True)
+            continue
+        url = html.unescape(match.group(1))
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as response:
+            size = int(response.headers["Content-Length"])
+        if size != record["size"]:
+            raise ValueError(f"OTA source size changed: {url}")
+        stream_data["images"].append({
+            "id": f'stream4k-otachecker-{record["id"]}',
+            "name": f'{device}-{record["id"]}-{"incremental" if record["incremental"] else "full"}-ota.zip',
+            "url": url,
+            "bytes": size,
+            "device": device,
+            "build": record["title"] or record["fingerprint"],
+            "source": page,
+            "source_id": record["id"],
+            "type": "official-google-hosted-ota",
+        })
+        known_otas.add(record["id"])
+        print(f"Discovered TiVo Android OTA: {device} ({record['id']})", flush=True)
+    if stream_data != json.loads(stream_file.read_text()):
+        stream_data["images"].sort(key=lambda record: record["id"])
+        stream_file.write_text(json.dumps(stream_data, indent=2) + "\n")
 
     versions_file = Path("data/tivo-os.json")
     old = json.loads(versions_file.read_text())

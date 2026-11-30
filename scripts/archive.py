@@ -155,7 +155,7 @@ def archive(base):
     elif base.startswith("stream4k-"):
         record = next(item for item in streams() if item["id"] == base)
         tag = base
-        title = f'TiVo Stream 4K OTA {record["id"]}'
+        title = f'TiVo Android TV OTA {record["device"]}'
         notes = f'Official Android OTA for {record["build"]}. Original source: {record["source"]}'
         downloads.append((record["name"], record))
     elif base.startswith("mfs-"):
