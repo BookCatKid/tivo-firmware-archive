@@ -9,7 +9,6 @@ import urllib.request
 from pathlib import Path
 
 MIRROR = "https://repo.mariocube.com/TiVo%20Restore%20Images/"
-AERO = "https://manhattan-tv.com/support/aero/software-updates"
 
 
 def fetch(url):
@@ -105,7 +104,6 @@ def main():
     mfs = {"models": sorted(existing_mfs.values(), key=lambda model: model["source"])}
     if not mfs_file.exists() or mfs != json.loads(mfs_file.read_text()):
         mfs_file.write_text(json.dumps(mfs, separators=(",", ":")) + "\n")
-
 
 
 if __name__ == "__main__":

@@ -4,11 +4,6 @@ on:
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:
-    inputs:
-      target:
-        description: "Archive target, or all"
-        type: string
-        default: all
 
 permissions:
   contents: write
@@ -18,21 +13,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  discover:
+  archive:
     runs-on: ubuntu-latest
-    outputs:
-      versions: ${{ steps.versions.outputs.value }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Check official TiVo firmware
-        if: github.event_name == 'schedule'
-        run: python3 scripts/archive.py discover
-      - name: Check historical TiVo images and software objects
-        if: github.event_name == 'schedule'
-        run: python3 scripts/discover_legacy.py
-      - name: Commit discovery results
+      - name: Discover firmware
+        run: |
+          python3 scripts/archive.py discover
+          python3 scripts/discover_legacy.py
+      - name: Save discoveries
         run: |
           if ! git diff --quiet -- data/ || [ -n "$(git ls-files --others --exclude-standard data/)" ]; then
             git config user.name github-actions[bot]
@@ -41,31 +32,7 @@ jobs:
             git commit -m "Update TiVo firmware source catalog"
             git push origin HEAD:main
           fi
-      - id: versions
-        env:
-          REQUESTED: ${{ inputs.target || 'all' }}
-        run: echo "value=$(python3 scripts/archive.py versions "$REQUESTED")" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: catalog
-          path: data/
-
-  archive:
-    needs: discover
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        version: ${{ fromJSON(needs.discover.outputs.versions) }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
-        with:
-          name: catalog
-          path: data/
-      - name: Download, verify, and preserve
+      - name: Preserve missing firmware
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ matrix.version }}
-        run: python3 scripts/archive.py archive "$VERSION"
+        run: python3 scripts/archive.py archive

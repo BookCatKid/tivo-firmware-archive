@@ -14,9 +14,9 @@ The official packages use `http://hserver-tp2.tivoservice.com:8080/TIVO_US/stati
 
 ## Automation
 
-The [daily workflow](.github/workflows/archive.yml) checks the known TiVo CDN naming patterns and public historical TiVo archives, then resumes missing files in GitHub Releases. Original manifest hashes, recorded sizes and decompressed SHA-256 checksums are verified where available.
+The [daily workflow](.github/workflows/archive.yml) uses a single job to discover releases, save new catalog entries, and archive every missing file sequentially. A manual dispatch runs the same complete workflow without requiring a target selection. It resumes existing GitHub Releases and verifies manifest hashes, file sizes, and decompressed SHA-256 checksums where available.
 
-Manual runs support `target=all` or a specific target from `python3 scripts/archive.py versions`. Large images are streamed into numbered parts with a complete-file SHA-256 receipt; reconstruct by concatenating the parts in order.
+Large images are streamed into numbered parts with a complete-file SHA-256 receipt; reconstruct by concatenating the parts in order.
 
 The archive uses only Python's standard library and the GitHub CLI on runners. No test suite.
 

@@ -124,20 +124,7 @@ def sha256(path, compressed=False):
     return digest.hexdigest()
 
 
-def archive(base):
-    if base.startswith("restores-"):
-        failures = []
-        for record in restores():
-            if record["id"][-1] == base[-1]:
-                try:
-                    archive(record["id"])
-                except Exception as exc:
-                    print(f'{record["id"]}: {exc}', flush=True)
-                    failures.append(record["id"])
-        if failures:
-            raise RuntimeError(f"Could not preserve: {', '.join(failures)}")
-        return
-
+def archive(base, release_cache):
     repo = os.environ["GITHUB_REPOSITORY"]
     downloads = []
     if base.startswith("restore-"):
@@ -175,30 +162,43 @@ def archive(base):
                      urllib.parse.quote(item["name"])},
                 ))
 
-    response = subprocess.run(
-        ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
-        capture_output=True, text=True,
-    )
-    if response.returncode:
-        if "release not found" not in response.stderr.lower():
-            raise subprocess.CalledProcessError(
-                response.returncode, response.args, response.stdout, response.stderr
+    existing = release_cache.get(tag, {})
+
+    def upload(paths):
+        if not paths:
+            return
+        if tag not in release_cache:
+            subprocess.run(
+                ["gh", "release", "create", tag, "--repo", repo,
+                 "--title", title, "--notes", notes], check=True,
             )
+            release_cache[tag] = existing
         subprocess.run(
-            ["gh", "release", "create", tag, "--repo", repo,
-             "--title", title, "--notes", notes], check=True,
+            ["gh", "release", "upload", tag, *paths, "--repo", repo], check=True,
         )
-        existing = {}
-    else:
-        existing = {item["name"]: item["size"] for item in json.loads(response.stdout)["assets"]}
+        existing.update({Path(path).name: Path(path).stat().st_size for path in paths})
 
     with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as temp:
         pending = []
         for asset, item in downloads:
             expected = item.get("bytes")
             if expected is not None and expected > RELEASE_FILE_LIMIT:
+                part_size = RELEASE_FILE_LIMIT // 2
+                parts = [(f"{asset}.part{i:03d}", min(part_size, expected - i * part_size))
+                         for i in range((expected + part_size - 1) // part_size)]
+                if all(existing.get(name) == size for name, size in parts) and (
+                    f"{asset}.sha256" in existing
+                ):
+                    continue
+                try:
+                    source = urllib.request.urlopen(item["url"], timeout=60)
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 404:
+                        print(f"Missing from source: {item['url']}", flush=True)
+                        continue
+                    raise
                 digest = hashlib.sha256()
-                with urllib.request.urlopen(item["url"], timeout=60) as source:
+                with source:
                     remaining = expected
                     index = 0
                     while remaining:
@@ -215,10 +215,7 @@ def archive(base):
                                 digest.update(block)
                                 left -= len(block)
                         if part_name not in existing:
-                            subprocess.run(
-                                ["gh", "release", "upload", tag, str(path), "--repo", repo],
-                                check=True,
-                            )
+                            upload([str(path)])
                             print(f"Archived {part_name}", flush=True)
                         elif existing[part_name] != part_size:
                             raise ValueError(f"Existing part has wrong size: {part_name}")
@@ -230,10 +227,7 @@ def archive(base):
                 receipt = Path(temp) / f"{asset}.sha256"
                 receipt.write_text(f"{digest.hexdigest()}  {asset}\n")
                 if receipt.name not in existing:
-                    subprocess.run(
-                        ["gh", "release", "upload", tag, str(receipt), "--repo", repo],
-                        check=True,
-                    )
+                    upload([str(receipt)])
                 receipt.unlink()
                 continue
             if asset in existing:
@@ -262,25 +256,43 @@ def archive(base):
                     raise ValueError(f"Decompressed checksum mismatch: {asset}")
             pending.append(str(path))
             print(f"Verified {asset} ({size} bytes)", flush=True)
-        if pending:
-            subprocess.run(
-                ["gh", "release", "upload", tag, *pending, "--repo", repo],
-                check=True,
-            )
+        upload(pending)
+
+def archive_all():
+    repo = os.environ["GITHUB_REPOSITORY"]
+    result = subprocess.run(
+        ["gh", "api", "--paginate", f"repos/{repo}/releases?per_page=100",
+         "--jq", ".[] | {tag: .tag_name, assets: [.assets[] | {name, size}]} | @json"],
+        capture_output=True, text=True, check=True,
+    )
+    existing = {}
+    for line in result.stdout.splitlines():
+        item = json.loads(line)
+        existing[item["tag"]] = {
+            asset["name"]: asset["size"] for asset in item["assets"]
+        }
+    targets = sorted({item["version"].split("-", 1)[0] for item in releases()})
+    targets += sorted(item["id"] for item in mfs_models())
+    targets += sorted(item["id"] for item in restores())
+
+    failed = []
+    for index, target in enumerate(targets, 1):
+        print(f"[{index}/{len(targets)}] {target}", flush=True)
+        try:
+            archive(target, existing)
+        except subprocess.CalledProcessError:
+            raise
+        except Exception as exc:
+            print(f"Failed {target}: {exc}", flush=True)
+            failed.append(target)
+    if failed:
+        raise RuntimeError(f"Failed to preserve {len(failed)} releases: {', '.join(failed)}")
+
 
 if __name__ == "__main__":
-    command = sys.argv[1]
-    if command == "discover":
+    if sys.argv[1] == "discover":
         discover()
-    elif command == "versions":
-        bases = {item["version"].split("-", 1)[0] for item in releases()}
-        bases.update(f"restores-{digit}" for digit in "0123456789abcdef")
-        bases.update(item["id"] for item in mfs_models())
-        selected = sys.argv[2] if len(sys.argv) > 2 else "all"
-        if selected != "all" and selected not in bases:
-            raise SystemExit(f"Unknown archive target: {selected}")
-        print(json.dumps(sorted(bases) if selected == "all" else [selected]))
-    elif command == "archive":
-        archive(sys.argv[2])
+    elif sys.argv[1] == "archive":
+        archive_all()
     else:
-        raise SystemExit(f"Unknown command: {command}")
+        raise SystemExit(f"Unknown command: {sys.argv[1]}")
