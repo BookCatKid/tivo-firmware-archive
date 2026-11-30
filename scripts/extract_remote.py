@@ -1,11 +1,11 @@
 """Extract UEI remote firmware from the filesystems inside TiVo updates."""
 import gzip
 import hashlib
+import json
 import re
 import subprocess
 import zipfile
 from pathlib import Path
-
 
 UEI_HEADER = b"\xff\x00\xff\xff"
 
@@ -99,7 +99,7 @@ def save(data, name, location, directory, found):
     found.append((target, location, kind))
 
 
-def scan_image(image, directory, check_time):
+def scan_image(image, directory, check_time, updaters=None):
     found = []
     apk = directory / "package.apk"
     for path in image_paths(image):
@@ -111,8 +111,21 @@ def scan_image(image, directory, check_time):
                 )
             try:
                 with zipfile.ZipFile(apk) as package:
+                    dex = b"".join(package.read(name) for name in package.namelist()
+                                   if re.fullmatch(r"classes\d*\.dex", name))
+                    capabilities = []
+                    if b"Landroid/os/UpdateEngine;" in dex and b"payload.bin" in dex:
+                        capabilities.append("android_ab_ota")
+                    if b"updateFirmware" in dex and b"IFirmwareUpdateCallback" in dex:
+                        capabilities.append("uei_remote_firmware")
+                    if capabilities and updaters is not None:
+                        updaters.append({
+                            "path": path,
+                            "sha256": hashlib.sha256(apk.read_bytes()).hexdigest(),
+                            "capabilities": capabilities,
+                        })
                     for member in package.infolist():
-                        if member.is_dir():
+                        if member.is_dir() or re.fullmatch(r"classes\d*\.dex", member.filename):
                             continue
                         with package.open(member) as source:
                             prefix = source.read(len(UEI_HEADER))
@@ -144,16 +157,21 @@ def extract(ota, directory, check_time):
     if not partitions:
         raise ValueError("OTA uses an unsupported filesystem update format")
     found = []
+    updaters = []
     for partition in partitions:
         check_time()
         image = filesystem(ota, partition, directory, check_time)
         try:
+            discovered = []
             found.extend(
                 (path, f"{partition}/{location}", kind)
-                for path, location, kind in scan_image(image, directory, check_time)
+                for path, location, kind in scan_image(image, directory, check_time, discovered)
             )
+            updaters.extend({**entry, "path": f"{partition}/{entry['path']}"}
+                            for entry in discovered)
         finally:
             image.unlink()
+    (directory / "android-updaters.json").write_text(json.dumps(updaters, indent=2) + "\n")
     return found
 
 

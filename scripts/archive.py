@@ -22,6 +22,7 @@ import archive_inventory
 import discover_active
 import discover_legacy
 import extract_remote
+import inspect_updater
 
 DATA = Path("data")
 CATALOG = DATA / "catalog.json"
@@ -180,6 +181,49 @@ def complete_manifest_hashes(known, deadline):
         record["manifest_sha256"] = verified["manifest_sha256"]
 
 
+def inspect_official_updaters(known, deadline):
+    evidence_file = DATA / "updater-evidence.json"
+    evidence = json.loads(evidence_file.read_text()) if evidence_file.exists() else {"sources": {}, "errors": {}}
+    scanner = digest(Path(inspect_updater.__file__))
+    try:
+        for record in known.values():
+            item = next((entry for entry in record["files"] if entry["name"] == "utils.tar.gz"), None)
+            if item is None:
+                continue
+            version = record["version"]
+            if evidence["sources"].get(version, {}).get("scanner_sha256") == scanner:
+                continue
+            check_time(deadline)
+            url = record["manifest"].rsplit("/", 1)[0] + "/utils.tar.gz"
+            try:
+                with urllib.request.urlopen(url, timeout=60) as response:
+                    compressed = response.read()
+                with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as scratch:
+                    package = Path(scratch) / "utils.tar.gz"
+                    package.write_bytes(compressed)
+                    if item.get("sha256_decompressed") and digest(package, decompress=True) != item["sha256_decompressed"]:
+                        raise ValueError(f"Original utility archive checksum changed: {url}")
+                    if (item.get("manifest_digest") and
+                            re.fullmatch(r"0x[0-9a-fA-F]{40}", item["manifest_digest"])):
+                        verify_manifest_sha1(package, item["manifest_digest"])
+                    details = inspect_updater.inspect(package, Path(scratch))
+                evidence["sources"][version] = {
+                    "url": url,
+                    "sha256_wire": hashlib.sha256(compressed).hexdigest(),
+                    "scanner_sha256": scanner,
+                    **details,
+                }
+                evidence["errors"].pop(version, None)
+                print(f"Inspected official updater {version}: {len(details['files'])} files", flush=True)
+            except (urllib.error.URLError, ValueError, subprocess.CalledProcessError, OSError) as exc:
+                evidence["errors"][version] = str(exc)
+                print(f"Could not inspect official updater {version}: {exc}", flush=True)
+    finally:
+        serialized = json.dumps(evidence, separators=(",", ":")) + "\n"
+        if not evidence_file.exists() or evidence_file.read_text() != serialized:
+            evidence_file.write_text(serialized)
+
+
 def neighboring_family_candidates(known, probed):
     families = set()
     revisions = {}
@@ -240,6 +284,18 @@ def discover(deadline, probed):
         targets_by_major.setdefault(base.split(".", 1)[0], set()).add(target)
     for prefix, family in families.items():
         family["targets"].update(targets_by_major.get(prefix.split(".", 1)[0], set()))
+
+    evidence_file = DATA / "updater-evidence.json"
+    if evidence_file.exists():
+        for item in json.loads(evidence_file.read_text())["sources"].values():
+            for base in item["versions"]:
+                match = re.fullmatch(r"(.*?)(\d+)", base)
+                if not match:
+                    continue
+                prefix, revision = match.groups()
+                family = families.setdefault(prefix, {"frontier": 0, "targets": set()})
+                family["frontier"] = max(family["frontier"], int(revision))
+                family["targets"].update(targets_by_major.get(base.split(".", 1)[0], set()))
 
     official = {}
     for url in json.loads((DATA / "official-versions.json").read_text()):
@@ -319,6 +375,7 @@ def discover(deadline, probed):
                         checked.discard(version)
                         print(f"Discovered adjacent family {version}: {len(record['files'])} files", flush=True)
         resolve_official_bundles(known, deadline)
+        inspect_official_updaters(known, deadline)
     finally:
         updated = sorted(known.values(), key=lambda item: item["version"])
         serialized = json.dumps({"releases": updated}, separators=(",", ":")) + "\n"
@@ -365,24 +422,56 @@ def download_file(url, response, path, expected, deadline):
                 raise ValueError(f"Source does not support correct download resumption: {url}")
 
 
-def verify_bundle(path, expected_version):
+def verify_bundle(path, expected_version, manifest_digest=None):
     kind = "signed" if path.name.endswith(".signed.bdl.tgz") else "unsigned"
     with tarfile.open(path, "r|gz") as archive:
         entry = archive.next()
-        if entry is None or not entry.isfile() or not entry.name.endswith(f".{kind}.bdl"):
-            raise ValueError(f"Invalid {kind} TiVo bundle: {path}")
+        if (entry is None or not entry.isfile() or
+                entry.name != path.name.split("--", 1)[-1].removesuffix(".tgz")):
+            raise ValueError(f"Invalid TiVo bundle member: {path}")
         stream = archive.extractfile(entry)
-        header = stream.read(128)
-        if header.startswith(b"PX"):
+        header = stream.read(160)
+        if header.startswith(b"PX2a"):
             version = header[8:].split(b"\0", 1)[0].decode("ascii", "replace")
             if version != expected_version:
                 raise ValueError(f"Unexpected bundle version {version}: {path}")
-        elif kind == "signed":
-            raise ValueError(f"Unexpected signed bundle header: {path}")
-        while stream.read(1024 * 1024):
-            pass
+        elif header.startswith(b"PACK"):
+            length = int.from_bytes(header[4:8], "big")
+            directory_length = int.from_bytes(header[16:20], "big")
+            if (length + 8 != entry.size or header[12:16] != b"PDIR" or
+                    header[24:28] != b"VERS" or directory_length + 20 > entry.size):
+                raise ValueError(f"Invalid PACK bundle header: {path}")
+            header += stream.read(max(0, directory_length + 20 - len(header)))
+            if b"CDIR" not in header[20:]:
+                raise ValueError(f"Missing PACK component directory: {path}")
+        elif header.startswith(b"SOBJ"):
+            if (header[8:12] != b"MAIN" or
+                    int.from_bytes(header[16:20], "big") + 64 != entry.size or
+                    int.from_bytes(header[20:24], "big") + 64 != entry.size or
+                    any(tag not in header for tag in (b"MCLA", b"MANI", b"HASH"))):
+                raise ValueError(f"Invalid SOBJ bundle header: {path}")
+        else:
+            raise ValueError(f"Unknown TiVo bundle format: {path}")
+        checksum = hashlib.sha256()
+        checksum.update(header)
+        while block := stream.read(1024 * 1024):
+            checksum.update(block)
+        if (manifest_digest and
+                re.fullmatch(r"0x[0-9a-fA-F]{64}000102", manifest_digest, re.IGNORECASE) and
+                checksum.hexdigest() != manifest_digest[2:66].lower()):
+            raise ValueError(f"Bundle SHA-256 does not match TiVo manifest: {path}")
         if archive.next() is not None:
-            raise ValueError(f"Unexpected additional bundle entries: {path}")
+            raise ValueError(f"Unexpected additional bundle members: {path}")
+
+
+def verify_manifest_sha1(path, expected):
+    checksum = hashlib.sha1()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            checksum.update(block)
+    swapped = b"".join(checksum.digest()[i:i + 4][::-1] for i in range(0, 20, 4))
+    if swapped.hex() != expected[2:].lower():
+        raise ValueError(f"Manifest SHA-1 checksum mismatch: {path}")
 
 
 def releases_on_github():
@@ -418,6 +507,11 @@ def missing_embedded(source, releases, platform):
 def archive_embedded(source, package, scratch, releases, deadline, platform):
     extractor = extract_remote.extract_dvr if platform == "dvr" else extract_remote.extract
     recovered = extractor(package, scratch, lambda: check_time(deadline))
+    if platform == "stream4k":
+        file = DATA / "stream4k-updater-evidence.json"
+        evidence = json.loads(file.read_text()) if file.exists() else {}
+        evidence[source] = json.loads((scratch / "android-updaters.json").read_text())
+        file.write_text(json.dumps(evidence, indent=2) + "\n")
     for kind in ("remote", "adapter"):
         family = f"{platform}-{kind}-firmware"
         catalog_file = DATA / f"{family}.json"
@@ -568,8 +662,14 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     path, decompress=name.endswith((".gz", ".tgz"))
                 ) != item["sha256_decompressed"]:
                     raise ValueError(f"Firmware checksum mismatch: {url}")
+                source_digest = item.get("manifest_digest")
+                original_name = name.split("--", 1)[-1] == item.get("name")
+                if (original_name and source_digest and
+                        re.fullmatch(r"0x[0-9a-fA-F]{40}", source_digest)):
+                    verify_manifest_sha1(path, source_digest)
                 if name.endswith((".signed.bdl.tgz", ".unsigned.bdl.tgz")):
-                    verify_bundle(path, name.split("--", 1)[0])
+                    verify_bundle(path, name.split("--", 1)[0],
+                                  source_digest if original_name else None)
                 if item.get("device"):
                     with zipfile.ZipFile(path) as package:
                         metadata = dict(line.split("=", 1) for line in
