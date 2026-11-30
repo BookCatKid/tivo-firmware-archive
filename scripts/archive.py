@@ -20,6 +20,7 @@ from pathlib import Path
 
 import archive_inventory
 import discover_active
+import discover_historical
 import discover_legacy
 import extract_remote
 import inspect_updater
@@ -325,8 +326,68 @@ def discover(deadline, probed):
     source = records[0]["manifest"].rsplit("/", 2)[0] + "/"
     try:
         complete_manifest_hashes(known, deadline)
+        mfs_evidence = discover_historical.inspect_mfs(DATA)
+        discover_historical.fingerprint_modules(DATA)
+        discover_historical.inspect_installers(DATA, mfs_evidence["objects"])
+        installed, historical_hints = discover_historical.sources(DATA)
+        historic_file = DATA / "historical-update-evidence.json"
+        historical = json.loads(historic_file.read_text()) if historic_file.exists() else {"probes": {}}
+        historical["installed"] = installed
+        historical["restore_hints"] = historical_hints
+        historic_candidates = discover_historical.candidates(installed, historical_hints, records)
+        print(f"Checking {len(historic_candidates)} historical update-directory candidates", flush=True)
+
+        def check_historic(version):
+            check_time(deadline)
+            url = f"{source}{version}/manifest.txt.gz"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30):
+                    pass
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:
+                    return version, None
+                raise
+            with urllib.request.urlopen(url, timeout=30) as response:
+                compressed = response.read()
+            return version, parse_manifest(version, url, compressed)
+
+        try:
+            candidates = (v for v in historic_candidates if v not in known and v not in probed)
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for version, result in pool.map(check_historic, candidates):
+                    probed.add(version)
+                    if result is None:
+                        checked.add(version)
+                        historical["probes"][version] = 404
+                    else:
+                        known[version] = result
+                        checked.discard(version)
+                        historical["probes"][version] = 200
+                        print(f"Discovered historical original CDN manifest {version}", flush=True)
+        finally:
+            serialized = json.dumps(historical, separators=(",", ":")) + "\n"
+            if not historic_file.exists() or historic_file.read_text() != serialized:
+                historic_file.write_text(serialized)
+
+        major_revision_frontier = {}
+        for record in known.values():
+            base = record["version"].split("-", 1)[0]
+            match = re.fullmatch(r"(.*?)(\d+)", base)
+            if not match:
+                continue
+            prefix, revision = match.groups()
+            label = re.search(r"([A-Za-z]+)$", prefix)
+            if label:
+                key = (prefix.split(".", 1)[0], label.group())
+                major_revision_frontier[key] = max(
+                    major_revision_frontier.get(key, 0), int(revision)
+                )
+
         for prefix, family in sorted(families.items()):
-            for number in range(1, family["frontier"] + 2):
+            label = re.search(r"([A-Za-z]+)$", prefix)
+            key = (prefix.split(".", 1)[0], label.group()) if label else None
+            frontier = max(family["frontier"], major_revision_frontier.get(key, 0))
+            for number in range(1, frontier + 2):
                 for target in sorted(family["targets"]):
                     version = f"{prefix}{number}-{target}"
                     if version in known or version in probed:
@@ -423,7 +484,8 @@ def download_file(url, response, path, expected, deadline):
 
 
 def verify_bundle(path, expected_version, manifest_digest=None):
-    kind = "signed" if path.name.endswith(".signed.bdl.tgz") else "unsigned"
+    if manifest_digest and re.fullmatch(r"0x[0-9a-fA-F]{40}", manifest_digest):
+        verify_manifest_sha1(path, manifest_digest)
     with tarfile.open(path, "r|gz") as archive:
         entry = archive.next()
         if (entry is None or not entry.isfile() or
@@ -433,7 +495,8 @@ def verify_bundle(path, expected_version, manifest_digest=None):
         header = stream.read(160)
         if header.startswith(b"PX2a"):
             version = header[8:].split(b"\0", 1)[0].decode("ascii", "replace")
-            if version != expected_version:
+            if version != expected_version and not (
+                    manifest_digest and re.fullmatch(r"0x[0-9a-fA-F]{40}", manifest_digest)):
                 raise ValueError(f"Unexpected bundle version {version}: {path}")
         elif header.startswith(b"PACK"):
             length = int.from_bytes(header[4:8], "big")
@@ -564,9 +627,68 @@ def archive_embedded(source, package, scratch, releases, deadline, platform):
             existing.update({path.name: path.stat().st_size for path in paths})
 
 
+def validate_download(path, name, item):
+    errors = []
+
+    def check(label, operation):
+        try:
+            operation()
+        except (OSError, ValueError, EOFError, tarfile.TarError,
+                zipfile.BadZipFile, UnicodeError, KeyError) as exc:
+            errors.append(f"{label}: {exc}")
+
+    def verify_hash():
+        if digest(path) != item["sha256_wire"]:
+            raise ValueError("Downloaded SHA-256 differs from recorded source")
+
+    def verify_decompressed_hash():
+        if digest(path, decompress=name.endswith((".gz", ".tgz"))) != item["sha256_decompressed"]:
+            raise ValueError("Decompressed SHA-256 differs from original manifest")
+
+    def verify_old_manifest():
+        verify_manifest_sha1(path, item["manifest_digest"])
+
+    def verify_signed_bundle():
+        original_name = name.split("--", 1)[-1] == item.get("name")
+        verify_bundle(path, name.split("--", 1)[0],
+                      item.get("manifest_digest") if original_name else None)
+
+    if item.get("sha256_wire"):
+        check("source SHA-256", verify_hash)
+    if item.get("sha256_decompressed"):
+        check("decompressed SHA-256", verify_decompressed_hash)
+    if (item.get("manifest_digest") and
+            name.split("--", 1)[-1] == item.get("name") and
+            re.fullmatch(r"0x[0-9a-fA-F]{40}", item["manifest_digest"]) and
+            not name.endswith((".signed.bdl.tgz", ".unsigned.bdl.tgz"))):
+        check("original manifest SHA-1", verify_old_manifest)
+    if name.endswith((".signed.bdl.tgz", ".unsigned.bdl.tgz")):
+        check("TiVo bundle", verify_signed_bundle)
+
+    metadata = None
+    if item.get("device"):
+        def verify_ota():
+            nonlocal metadata
+            with zipfile.ZipFile(path) as package:
+                metadata = dict(line.split("=", 1) for line in
+                                package.read("META-INF/com/android/metadata").decode().splitlines()
+                                if "=" in line)
+                bad_member = package.testzip()
+                if bad_member:
+                    raise ValueError(f"Invalid OTA ZIP member: {bad_member}")
+            if metadata.get("pre-device") != item["device"]:
+                raise ValueError("OTA device differs from original device")
+            if item.get("build") and metadata.get("post-build-incremental") != item["build"]:
+                raise ValueError("OTA build differs from original build")
+
+        check("Android OTA", verify_ota)
+    return errors, metadata
+
+
 def archive(tag, title, notes, downloads, existing, deadline, unavailable, checked_urls):
     repo = os.environ["GITHUB_REPOSITORY"]
     assets = existing.get(tag, {})
+    integrity_file = DATA / "integrity-issues.json"
 
     def upload(paths):
         if not paths:
@@ -577,7 +699,59 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
         github("release", "upload", tag, *map(str, paths), "--repo", repo)
         assets.update({path.name: path.stat().st_size for path in paths})
 
+    def mark_recovered(name):
+        if not integrity_file.exists():
+            return
+        issues = json.loads(integrity_file.read_text())
+        key = f"{tag}/{name}"
+        if key in issues and issues[key].get("recovered_asset") != name:
+            issues[key]["recovered_asset"] = name
+            integrity_file.write_text(json.dumps(issues, indent=2) + "\n")
+
     with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as temp:
+        def preserve_invalid(path, name, item, errors, status):
+            actual_sha256 = digest(path)
+            asset = f"{name}.{status}.{actual_sha256}"
+            report = {
+                "release": tag,
+                "asset": asset,
+                "source": item["url"],
+                "status": status,
+                "bytes": path.stat().st_size,
+                "expected_bytes": size,
+                "sha256": actual_sha256,
+                "errors": errors,
+            }
+            saved = json.loads(integrity_file.read_text()) if integrity_file.exists() else {}
+            if path.stat().st_size > RELEASE_FILE_LIMIT:
+                report["parts"] = []
+                with path.open("rb") as source:
+                    index = 0
+                    while data_left := path.stat().st_size - source.tell():
+                        part = path.with_name(f"{asset}.part{index:03d}")
+                        with part.open("wb") as output:
+                            left = min(RELEASE_FILE_LIMIT // 2, data_left)
+                            while left:
+                                block = source.read(min(1024 * 1024, left))
+                                output.write(block)
+                                left -= len(block)
+                        report["parts"].append(part.name)
+                        if part.name not in assets:
+                            upload([part])
+                        part.unlink()
+                        index += 1
+            elif asset not in assets:
+                target = path.with_name(asset)
+                path.rename(target)
+                upload([target])
+            report_file = path.with_name(asset + ".json")
+            if report_file.name not in assets:
+                report_file.write_text(json.dumps(report, indent=2) + "\n")
+                upload([report_file])
+            saved[f"{tag}/{name}"] = report
+            integrity_file.write_text(json.dumps(saved, indent=2) + "\n")
+            print(f"Preserved {status} firmware {asset}: {'; '.join(errors)}", flush=True)
+
         pending = []
         embedded = []
         wrapping = False
@@ -619,76 +793,71 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
             if size is None and response.headers.get("Content-Length"):
                 size = int(response.headers["Content-Length"])
             with response:
+                path = Path(temp) / name
+                try:
+                    download_file(url, response, path, size, deadline)
+                except WindDown:
+                    if path.exists():
+                        preserve_invalid(path, name, item, ["Archive window ended during download"], "incomplete")
+                    raise
+                except (OSError, ValueError, http.client.HTTPException) as exc:
+                    if path.exists():
+                        status = "incomplete" if size is None or path.stat().st_size < size else "corrupt"
+                        preserve_invalid(path, name, item, [f"Download failed: {exc}"], status)
+                        checked_urls.add(url)
+                        continue
+                    raise
+                errors = []
+                if size is not None and path.stat().st_size != size:
+                    errors.append(f"Expected {size} bytes, received {path.stat().st_size}")
+                validation, metadata = validate_download(path, name, item)
+                errors.extend(validation)
+                if errors:
+                    preserve_invalid(path, name, item, errors, "corrupt")
+                    checked_urls.add(url)
+                    continue
+                if item.get("device") and (not item.get("sha256_wire") or not item.get("build")):
+                    catalog_file = DATA / "stream4k.json"
+                    catalog = json.loads(catalog_file.read_text())
+                    for image in catalog["images"]:
+                        if image["id"] == item["id"]:
+                            image["sha256_wire"] = digest(path)
+                            image["build"] = metadata.get("post-build-incremental")
+                    catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
+
                 if size is not None and size > RELEASE_FILE_LIMIT:
-                    checksum = hashlib.sha256()
-                    remaining = size
-                    index = 0
-                    while remaining:
-                        check_time(deadline)
-                        count = min(part_size, remaining)
-                        path = Path(temp) / f"{name}.part{index:03d}"
-                        with path.open("wb") as out:
-                            left = count
-                            while left:
-                                block = response.read(min(1024 * 1024, left))
-                                if not block:
-                                    raise ValueError(f"Truncated source: {url}")
-                                out.write(block)
-                                checksum.update(block)
-                                left -= len(block)
-                        if path.name not in assets:
-                            upload([path])
-                        elif assets[path.name] != count:
-                            raise ValueError(f"Incorrect archived part size: {path.name}")
-                        path.unlink()
-                        remaining -= count
-                        index += 1
-                    if response.read(1):
-                        raise ValueError(f"Source changed size: {url}")
-                    receipt = Path(temp) / f"{name}.sha256"
-                    receipt.write_text(f"{checksum.hexdigest()}  {name}\n")
+                    if any(part in assets for part, _ in parts):
+                        preserve_invalid(path, name, item,
+                                         ["Existing release parts cannot be verified against this download"],
+                                         "unverified")
+                        checked_urls.add(url)
+                        continue
+                    with path.open("rb") as source:
+                        remaining = path.stat().st_size
+                        index = 0
+                        while remaining:
+                            check_time(deadline)
+                            part = path.with_name(f"{name}.part{index:03d}")
+                            with part.open("wb") as out:
+                                left = min(part_size, remaining)
+                                while left:
+                                    block = source.read(min(1024 * 1024, left))
+                                    out.write(block)
+                                    left -= len(block)
+                            if part.name not in assets:
+                                upload([part])
+                            elif assets[part.name] != part.stat().st_size:
+                                raise ValueError(f"Incorrect archived part size: {part.name}")
+                            remaining -= part.stat().st_size
+                            part.unlink()
+                            index += 1
+                    receipt = path.with_name(f"{name}.sha256")
+                    receipt.write_text(f"{digest(path)}  {name}\n")
                     if receipt.name not in assets:
                         upload([receipt])
                     receipt.unlink()
+                    mark_recovered(name)
                     continue
-
-                path = Path(temp) / name
-                download_file(url, response, path, size, deadline)
-                if size is not None and path.stat().st_size != size:
-                    raise ValueError(f"Unexpected download size: {url}")
-                if item.get("sha256_wire") and digest(path) != item["sha256_wire"]:
-                    raise ValueError(f"Original manifest changed: {url}")
-                if item.get("sha256_decompressed") and digest(
-                    path, decompress=name.endswith((".gz", ".tgz"))
-                ) != item["sha256_decompressed"]:
-                    raise ValueError(f"Firmware checksum mismatch: {url}")
-                source_digest = item.get("manifest_digest")
-                original_name = name.split("--", 1)[-1] == item.get("name")
-                if (original_name and source_digest and
-                        re.fullmatch(r"0x[0-9a-fA-F]{40}", source_digest)):
-                    verify_manifest_sha1(path, source_digest)
-                if name.endswith((".signed.bdl.tgz", ".unsigned.bdl.tgz")):
-                    verify_bundle(path, name.split("--", 1)[0],
-                                  source_digest if original_name else None)
-                if item.get("device"):
-                    with zipfile.ZipFile(path) as package:
-                        metadata = dict(line.split("=", 1) for line in
-                                        package.read("META-INF/com/android/metadata").decode().splitlines()
-                                        if "=" in line)
-                        if package.testzip():
-                            raise ValueError(f"Invalid Android OTA ZIP: {url}")
-                    if metadata.get("pre-device") != item["device"]:
-                        raise ValueError(f"OTA device mismatch: {url}")
-                    if item.get("build") and metadata.get("post-build-incremental") != item["build"]:
-                        raise ValueError(f"OTA build mismatch: {url}")
-                    if not item.get("sha256_wire") or not item.get("build"):
-                        catalog_file = DATA / "stream4k.json"
-                        catalog = json.loads(catalog_file.read_text())
-                        for image in catalog["images"]:
-                            if image["id"] == item["id"]:
-                                image["sha256_wire"] = digest(path)
-                                image["build"] = metadata.get("post-build-incremental")
-                        catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
 
                 if name not in assets:
                     pending.append(path)
@@ -698,6 +867,8 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     embedded.append((source_id, path, kind))
 
         upload(pending)
+        for path in pending:
+            mark_recovered(path.name)
         for source_id, target, kind in embedded:
             check_time(deadline)
             error_file = DATA / "extraction-gaps.json"

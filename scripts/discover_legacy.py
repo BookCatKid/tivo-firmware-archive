@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+
 def fetch(url):
     return urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
 
@@ -95,7 +96,7 @@ def main():
                 previous = {file["url"]: file["bytes"] for file in old["files"]}
                 if any(file["url"] in previous and previous[file["url"]] != file["bytes"] for file in files):
                     raise ValueError(f"Historical MFS module changed size: {model_url}")
-                files = list({file["url"]: file for file in old["files"] + files}.values())
+                files = list({file["url"]: file for file in files + old["files"]}.values())
             existing_mfs[model_url] = {
                 "id": "mfs-" + hashlib.sha256(model_url.encode()).hexdigest()[:12],
                 "model": html.unescape(name.rstrip("/")),

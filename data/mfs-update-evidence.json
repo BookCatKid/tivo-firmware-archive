@@ -1,0 +1,224 @@
+{
+  "objects": [
+    {
+      "model": "TCD648250B",
+      "software": "11.0n.H1-01-2-648",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD648250B/SwSystem/11.0n.H1-01-2-648",
+      "sha256": "56ec6c4962d11b09c0bd8d0405c3b2eab34a22df5afcc03391cc70a9759cbbb3",
+      "module_fsids": [
+        4815749,
+        4813403,
+        4813410,
+        4813407,
+        4813412,
+        4813405
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD652160",
+      "software": "11.0n.K1-01-2-652",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD652160/SwSystem/11.0n.K1-01-2-652",
+      "sha256": "1fa4053bb0a4ba32500932f2fa198a03cace1f93d397e0a8cfda1ca6f00003b7",
+      "module_fsids": [
+        2317765,
+        2315419,
+        2315425,
+        2315423,
+        2315427,
+        2315421
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD658000",
+      "software": "11.0n.K1-01-2-658",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD658000/SwSystem/11.0n.K1-01-2-658",
+      "sha256": "808865245ec10ad32b2819e972308fe85229692fae97fa42dff926476851e1ad",
+      "module_fsids": [
+        2630380,
+        2626926,
+        2626932,
+        2626930,
+        2626934,
+        2626928
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD663160",
+      "software": "11.3b5-01-2-663",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD663160/SwSystem/11.3b5-01-2-663",
+      "sha256": "7d5c4e7a70aa7094aecb8551b76579d4bd5fb350cb4097ad958bd352d7f10abf",
+      "module_fsids": [
+        759400,
+        755205,
+        755209,
+        755207,
+        755211,
+        755213
+      ],
+      "cross_recovered_fsids": [
+        755205,
+        755207,
+        755209,
+        755211,
+        755213,
+        759400
+      ],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD746320",
+      "software": "11.3b5-01-2-663",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD746320/MFS/SwSystem/11.3b5-01-2-663",
+      "sha256": "7d5c4e7a70aa7094aecb8551b76579d4bd5fb350cb4097ad958bd352d7f10abf",
+      "module_fsids": [
+        759400,
+        755205,
+        755209,
+        755207,
+        755211,
+        755213
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD746320 (v20.2.0a)",
+      "software": "20.2.0a-01-2-746",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD746320%20%28v20.2.0a%29/MFS/SwSystem/20.2.0a-01-2-746",
+      "sha256": "98dc8034cfd6d5303978c7d8f4bad6bbc945fa76fc2d05d3e981291bc6d912bf",
+      "module_fsids": [
+        40155,
+        34661,
+        34659,
+        34657,
+        34655,
+        34653,
+        34651,
+        34649,
+        34647,
+        34645,
+        34643
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD746320 (v20.6.1a)",
+      "software": "20.6.1a.RC10-01-2-746",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD746320%20%28v20.6.1a%29/MFS/SwSystem/20.6.1a.RC10-01-2-746",
+      "sha256": "82def4b3f8887b11c081755ad16f3620d0781b191b4904cf4a57c723472683d1",
+      "module_fsids": [
+        1704493,
+        1704268,
+        1704454,
+        1704456,
+        1704458,
+        1704460
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "Series 1 Philips",
+      "software": "3.0-01-1-000",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/Series%201%20Philips/SwSystem/3.0-01-1-000",
+      "sha256": "2d812b858f8c08a896d1b672e60cdf43da2049338b83cb28b2bfbbb1c0a4a55b",
+      "module_fsids": [
+        528462
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "Sony SVR-3000",
+      "software": "9.3.2c.2016.09.10-1318-01-2-110",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/Sony%20SVR-3000/SwSystem/9.3.2c.2016.09.10-1318-01-2-110",
+      "sha256": "7e565794f0df2e8b1c05ec4da008b6ce49ad0faa6e5ae83a9ad998600eb445da",
+      "module_fsids": [
+        2791053,
+        2788087,
+        2788091,
+        2788089
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD140060",
+      "software": "9.3.2c.2016.09.10-1318-01-2-110",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD140060/SwSystem/9.3.2c.2016.09.10-1318-01-2-110",
+      "sha256": "7e565794f0df2e8b1c05ec4da008b6ce49ad0faa6e5ae83a9ad998600eb445da",
+      "module_fsids": [
+        2791053,
+        2788087,
+        2788091,
+        2788089
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD240080",
+      "software": "9.3.2c.2016.09.10-1318-01-2-140",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD240080/SwSystem/9.3.2c.2016.09.10-1318-01-2-140",
+      "sha256": "2099878d617305a5997d5f6e8bc6fe0da5ae141f6251b786e33cc2c3636496c2",
+      "module_fsids": [
+        6338860,
+        6335895,
+        6335899,
+        6335897
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD230040",
+      "software": "9.3.2c.2016.09.10-1318-01-2-540",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD230040/SwSystem/9.3.2c.2016.09.10-1318-01-2-540",
+      "sha256": "86124c30e718a327e8267da0ab89502ffab96307bec9080b5c9cd2c0154cbcba",
+      "module_fsids": [
+        3596512,
+        3593791,
+        3593795,
+        3593793
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD540040",
+      "software": "9.3.2c.2016.09.10-1318-01-2-540",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD540040/SwSystem/9.3.2c.2016.09.10-1318-01-2-540",
+      "sha256": "86124c30e718a327e8267da0ab89502ffab96307bec9080b5c9cd2c0154cbcba",
+      "module_fsids": [
+        3596512,
+        3593791,
+        3593795,
+        3593793
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    },
+    {
+      "model": "TCD649080",
+      "software": "9.3.2c.2016.09.10-1318-01-2-649",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/TCD649080/SwSystem/9.3.2c.2016.09.10-1318-01-2-649",
+      "sha256": "a0c930a73b8b75c7a8f94f9b43efc4a17e71fce03c1dbd09105aadc75b85f44f",
+      "module_fsids": [
+        2045223,
+        2042255,
+        2042259,
+        2042257
+      ],
+      "cross_recovered_fsids": [],
+      "unavailable_fsids": []
+    }
+  ],
+  "errors": {}
+}
