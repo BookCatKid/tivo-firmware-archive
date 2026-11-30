@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Discover and archive publicly available TiVo firmware."""
 import gzip
+import http.client
 import hashlib
 import json
 import os
 import re
 import subprocess
+import tarfile
 import tempfile
 import time
 import urllib.error
@@ -90,6 +92,32 @@ def save_evidence(force=False):
 
 def read(name, field):
     return json.loads((DATA / name).read_text())[field]
+
+
+def resolve_official_bundles(known, deadline):
+    for record in known.values():
+        for item in record["files"]:
+            if not item["name"].endswith(".unsigned.bdl.tgz") or item.get("cdn"):
+                continue
+            candidates = (
+                item["name"],
+                item["name"].removesuffix(".unsigned.bdl.tgz") + ".signed.bdl.tgz",
+            )
+            for name in candidates:
+                check_time(deadline)
+                url = record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name)
+                try:
+                    with urllib.request.urlopen(
+                        urllib.request.Request(url, method="HEAD"), timeout=30
+                    ) as response:
+                        size = int(response.headers["Content-Length"])
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 404:
+                        continue
+                    raise
+                item["cdn"] = {"name": name, "bytes": size}
+                print(f"Resolved official bundle: {record['version']} -> {name}", flush=True)
+                break
 
 
 def discover(deadline, probed):
@@ -192,10 +220,12 @@ def discover(deadline, probed):
                     }
                     checked.discard(version)
                     print(f"Discovered {version}: {len(files)} files", flush=True)
+        resolve_official_bundles(known, deadline)
     finally:
         updated = sorted(known.values(), key=lambda item: item["version"])
-        if updated != records:
-            CATALOG.write_text(json.dumps({"releases": updated}, separators=(",", ":")) + "\n")
+        serialized = json.dumps({"releases": updated}, separators=(",", ":")) + "\n"
+        if CATALOG.read_text() != serialized:
+            CATALOG.write_text(serialized)
         checked_file = DATA / "checked.json"
         if not checked_file.exists() or checked != set(json.loads(checked_file.read_text())):
             checked_file.write_text(json.dumps(sorted(checked)) + "\n")
@@ -208,6 +238,49 @@ def digest(path, decompress=False):
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             result.update(chunk)
     return result.hexdigest()
+
+
+def download_file(url, response, path, expected, deadline):
+    with path.open("wb") as output:
+        while True:
+            start = output.tell()
+            with response:
+                try:
+                    while block := response.read(1024 * 1024):
+                        check_time(deadline)
+                        output.write(block)
+                except http.client.IncompleteRead as exc:
+                    output.write(exc.partial)
+                except OSError:
+                    if expected is None:
+                        raise
+            position = output.tell()
+            if expected is None or position == expected:
+                return
+            if position > expected or position == start:
+                raise ValueError(f"Incomplete or oversized download: {url}")
+            request = urllib.request.Request(url, headers={"Range": f"bytes={position}-"})
+            response = urllib.request.urlopen(request, timeout=60)
+            content_range = response.headers.get("Content-Range", "")
+            if response.status != 206 or not content_range.startswith(f"bytes {position}-"):
+                response.close()
+                raise ValueError(f"Source does not support correct download resumption: {url}")
+
+
+def verify_signed_bundle(path, expected_version):
+    with tarfile.open(path, "r|gz") as archive:
+        entry = archive.next()
+        if entry is None or not entry.isfile() or not entry.name.endswith(".signed.bdl"):
+            raise ValueError(f"Not an original signed TiVo bundle: {path}")
+        stream = archive.extractfile(entry)
+        header = stream.read(128)
+        version = header[8:].split(b"\0", 1)[0].decode("ascii", "replace")
+        if not header.startswith(b"PX") or version != expected_version:
+            raise ValueError(f"Unexpected signed bundle version {version}: {path}")
+        while stream.read(1024 * 1024):
+            pass
+        if archive.next() is not None:
+            raise ValueError(f"Unexpected additional signed bundle entries: {path}")
 
 
 def releases_on_github():
@@ -224,68 +297,75 @@ def releases_on_github():
 
 
 
-def missing_remote(source, releases, kind):
-    catalog = json.loads((DATA / f"{kind}-remote-firmware.json").read_text())
-    if catalog["scanned_sources"].get(source) != digest(Path(extract_remote.__file__)):
-        return True
-    assets = releases.get(f"tivo-{kind}-remote-firmware", {})
-    return any(
-        assets.get(item["asset"]) != item["bytes"]
-        for item in catalog["images"] if source in item["sources"]
-    )
+def missing_embedded(source, releases, platform):
+    extractor_hash = digest(Path(extract_remote.__file__))
+    for kind in ("remote", "adapter"):
+        family = f"{platform}-{kind}-firmware"
+        catalog = json.loads((DATA / f"{family}.json").read_text())
+        if catalog["scanned_sources"].get(source) != extractor_hash:
+            return True
+        assets = releases.get(f"tivo-{family}", {})
+        if any(
+            assets.get(item["asset"]) != item["bytes"]
+            for item in catalog["images"] if source in item["sources"]
+        ):
+            return True
+    return False
 
 
-def archive_remote(source, package, scratch, releases, deadline, kind):
-    extractor = extract_remote.extract_dvr if kind == "dvr" else extract_remote.extract
+def archive_embedded(source, package, scratch, releases, deadline, platform):
+    extractor = extract_remote.extract_dvr if platform == "dvr" else extract_remote.extract
     recovered = extractor(package, scratch, lambda: check_time(deadline))
-    catalog_file = DATA / f"{kind}-remote-firmware.json"
-    catalog = json.loads(catalog_file.read_text())
-    images = catalog["images"]
-    tag = f"tivo-{kind}-remote-firmware"
-    existing = releases.get(tag, {})
-    pending = {}
-    for path, location in recovered:
-        sha = digest(path)
-        item = next((row for row in images if row["name"] == path.name and
-                     row["sha256"] == sha), None)
-        if item is None:
-            asset = path.name
-            if any(row["asset"] == asset for row in images):
-                asset = f"{path.stem}-{sha[:12]}{path.suffix}"
-            item = {
-                "name": path.name, "asset": asset,
-                "bytes": path.stat().st_size, "sha256": sha,
-                "sources": [], "source_path": location,
-            }
-            images.append(item)
-        if source not in item["sources"]:
-            item["sources"].append(source)
-            item["sources"].sort()
-        if item["asset"] not in existing:
-            pending[item["asset"]] = path
-        elif existing[item["asset"]] != item["bytes"]:
-            raise ValueError(f"Archived remote firmware size mismatch: {item['asset']}")
+    for kind in ("remote", "adapter"):
+        family = f"{platform}-{kind}-firmware"
+        catalog_file = DATA / f"{family}.json"
+        catalog = json.loads(catalog_file.read_text())
+        images = catalog["images"]
+        tag = f"tivo-{family}"
+        existing = releases.get(tag, {})
+        pending = {}
+        for path, location, identified in recovered:
+            if kind != identified:
+                continue
+            sha = digest(path)
+            item = next((row for row in images if row["name"] == path.name
+                         and row["sha256"] == sha), None)
+            if item is None:
+                asset = path.name
+                if any(row["asset"] == asset for row in images):
+                    asset = f"{path.stem}-{sha[:12]}{path.suffix}"
+                item = {
+                    "name": path.name, "asset": asset,
+                    "bytes": path.stat().st_size, "sha256": sha,
+                    "sources": [], "source_path": location,
+                }
+                images.append(item)
+            if source not in item["sources"]:
+                item["sources"].append(source)
+                item["sources"].sort()
+            if item["asset"] not in existing:
+                pending[item["asset"]] = path
+            elif existing[item["asset"]] != item["bytes"]:
+                raise ValueError(f"Archived embedded firmware size mismatch: {item['asset']}")
+        catalog["scanned_sources"][source] = digest(Path(extract_remote.__file__))
+        images.sort(key=lambda item: item["asset"])
+        catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
 
-    catalog["scanned_sources"][source] = digest(Path(extract_remote.__file__))
-    images.sort(key=lambda item: item["asset"])
-    catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
-
-    if pending:
-        if tag not in releases:
-            github("release", "create", tag, "--repo", os.environ["GITHUB_REPOSITORY"],
-                   "--title", f"TiVo {kind} remote firmware",
-                   "--notes", f"Remote firmware extracted from verified TiVo {kind} software. Sources and SHA-256 hashes in data/{kind}-remote-firmware.json.")
-            releases[tag] = existing
-        paths = []
-        for name, path in pending.items():
-            final = path.with_name(name)
-            if path != final:
-                path.rename(final)
-            paths.append(final)
-        github("release", "upload", tag, *map(str, paths),
-               "--repo", os.environ["GITHUB_REPOSITORY"])
-        existing.update({path.name: path.stat().st_size for path in paths})
-
+        if pending:
+            if tag not in releases:
+                github("release", "create", tag, "--repo", os.environ["GITHUB_REPOSITORY"],
+                       "--title", f"TiVo {platform} {kind} firmware",
+                       "--notes", f"Firmware extracted from original TiVo {platform} software. Sources and SHA-256 hashes in data/{family}.json.")
+                releases[tag] = existing
+            paths = []
+            for name, path in pending.items():
+                final = path.with_name(name)
+                if path != final:
+                    path.rename(final)
+                paths.append(final)
+            github("release", "upload", tag, *map(str, paths),
+                   "--repo", os.environ["GITHUB_REPOSITORY"])
+            existing.update({path.name: path.stat().st_size for path in paths})
 
 
 def archive(tag, title, notes, downloads, existing, deadline, unavailable, checked_urls):
@@ -326,7 +406,7 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                 if not kind:
                     continue
                 source_id = item["id"] if kind == "stream4k" else item["source_id"]
-                if not missing_remote(source_id, existing, kind):
+                if not missing_embedded(source_id, existing, kind):
                     continue
 
             try:
@@ -377,10 +457,7 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     continue
 
                 path = Path(temp) / name
-                with path.open("wb") as out:
-                    while block := response.read(1024 * 1024):
-                        out.write(block)
-                        check_time(deadline)
+                download_file(url, response, path, size, deadline)
                 if size is not None and path.stat().st_size != size:
                     raise ValueError(f"Unexpected download size: {url}")
                 if item.get("sha256_wire") and digest(path) != item["sha256_wire"]:
@@ -389,6 +466,8 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     path, decompress=name.endswith((".gz", ".tgz"))
                 ) != item["sha256_decompressed"]:
                     raise ValueError(f"Firmware checksum mismatch: {url}")
+                if name.endswith(".signed.bdl.tgz"):
+                    verify_signed_bundle(path, name.split("--", 1)[0])
                 if item.get("device"):
                     with zipfile.ZipFile(path) as package:
                         metadata = dict(line.split("=", 1) for line in
@@ -423,7 +502,7 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
             errors = json.loads(error_file.read_text()) if error_file.exists() else {}
             try:
                 with tempfile.TemporaryDirectory(dir=temp) as scratch:
-                    archive_remote(source_id, target, Path(scratch), existing,
+                    archive_embedded(source_id, target, Path(scratch), existing,
                                    deadline, kind)
             except (RateLimited, WindDown):
                 raise
@@ -464,8 +543,11 @@ def archive_all(deadline, unavailable, checked_urls):
             name = item["name"]
             if Path(name).name != name:
                 raise ValueError(f"Invalid firmware filename: {name}")
-            asset = f'{record["version"]}--{name}'
-            entry = {**item, "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name)}
+            cdn = item.get("cdn", {})
+            actual_name = cdn.get("name", name)
+            asset = f'{record["version"]}--{actual_name}'
+            entry = {**item, "bytes": cdn.get("bytes", item.get("bytes")),
+                     "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(actual_name)}
             if name.startswith("GZroot-") and name.endswith(".ml.gz"):
                 entry.update(embedded_kind="dvr", source_id=asset)
             files.append((asset, entry))

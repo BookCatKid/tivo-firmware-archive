@@ -1,0 +1,69 @@
+{
+  "images": [
+    {
+      "name": "170811.hex",
+      "asset": "170811-91d4d5c8f075.hex",
+      "bytes": 215294,
+      "sha256": "91d4d5c8f075847f483c99eff12ee6536ca5f93363e1e862e386968495a881c1",
+      "sources": [
+        "20.7.4d.RC15-848-6--GZroot-Gen10-848.ml.gz"
+      ],
+      "source_path": "platform/tvlib/firmware/brcm20735/ret/170811.hex"
+    },
+    {
+      "name": "170811.hex",
+      "asset": "170811.hex",
+      "bytes": 215294,
+      "sha256": "0eac2c915ca7fac19b052f0da9cab1424e7bfb753e81e7f286a2be1a20f595e7",
+      "sources": [
+        "20.7.4d.RC15-848-6--GZroot-Gen10-848.ml.gz"
+      ],
+      "source_path": "platform/tvlib/firmware/brcm20735/mso/170811.hex"
+    },
+    {
+      "name": "170930.hex",
+      "asset": "170930-e29bf0e91310.hex",
+      "bytes": 215635,
+      "sha256": "e29bf0e913102400c4a22d667b37407359939fbae132f4b9f9c581f7edf1578c",
+      "sources": [
+        "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz"
+      ],
+      "source_path": "platform/tvlib/firmware/brcm20735/ret/170930.hex"
+    },
+    {
+      "name": "170930.hex",
+      "asset": "170930.hex",
+      "bytes": 215635,
+      "sha256": "571d2ea202055e1b50f0e48e5e509506f267bb6fcc44117104efebb2f04012f7",
+      "sources": [
+        "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz"
+      ],
+      "source_path": "platform/tvlib/firmware/brcm20735/mso/170930.hex"
+    },
+    {
+      "name": "190607.hex",
+      "asset": "190607.hex",
+      "bytes": 218364,
+      "sha256": "168d028ae82c1b6e383efe13dba3fdddab22bf81ec80d1687e7f78487ce80097",
+      "sources": [
+        "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz"
+      ],
+      "source_path": "platform/tvlib/firmware/brcm20735/s6bl/190607.hex"
+    },
+    {
+      "name": "BCM20704A2_001.002.011.0167.0177.hex",
+      "asset": "BCM20704A2_001.002.011.0167.0177.hex",
+      "bytes": 44980,
+      "sha256": "f4dba7480b0ff2a9b5a997d6674740ce2a4500a8b138d971ea57812ccaacacdb",
+      "sources": [
+        "20.7.4d.RC15-848-6--GZroot-Gen10-848.ml.gz",
+        "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz"
+      ],
+      "source_path": "platform/tvlib/firmware/brcm20704/BCM20704A2_001.002.011.0167.0177.hex"
+    }
+  ],
+  "scanned_sources": {
+    "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz": "eacc4cb0c3a29c783f4d9faf0697cb8cbc1b15fc076883b31d0375e17133e59a",
+    "20.7.4d.RC15-848-6--GZroot-Gen10-848.ml.gz": "eacc4cb0c3a29c783f4d9faf0697cb8cbc1b15fc076883b31d0375e17133e59a"
+  }
+}

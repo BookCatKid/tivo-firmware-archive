@@ -1,6 +1,7 @@
 """Record every known source asset not yet present in GitHub Releases."""
 import json
 import re
+import urllib.parse
 from pathlib import Path
 
 
@@ -38,9 +39,11 @@ def write(releases, unavailable):
         tag = "firmware-" + version.split("-", 1)[0]
         expect(tag, version + "--manifest.txt.gz", item["manifest"])
         for file in item["files"]:
-            expect(tag, version + "--" + file["name"],
-                   item["manifest"].rsplit("/", 1)[0] + "/" + file["name"],
-                   file.get("bytes"))
+            cdn = file.get("cdn", {})
+            name = cdn.get("name", file["name"])
+            expect(tag, version + "--" + name,
+                   item["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name),
+                   cdn.get("bytes", file.get("bytes")))
 
     for item in read("stream4k.json", "images"):
         expect(item["id"], item["name"], item["url"], item["bytes"])
@@ -54,10 +57,10 @@ def write(releases, unavailable):
             asset = re.sub(r"[^A-Za-z0-9._-]+", "-", model["model"] + "-" + file["name"])
             expect(model["id"], asset, file["url"], file["bytes"])
 
-    for catalog in DATA.glob("*-remote-firmware.json"):
-        kind = catalog.name.removesuffix("-remote-firmware.json")
+    for catalog in DATA.glob("*-firmware.json"):
+        family = catalog.stem
         for item in read(catalog.name, "images"):
-            expect(f"tivo-{kind}-remote-firmware", item["asset"],
+            expect(f"tivo-{family}", item["asset"],
                    ", ".join(item["sources"]), item["bytes"])
 
     result = {"missing_assets": sorted(missing, key=lambda item: (

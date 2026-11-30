@@ -63,15 +63,40 @@ def image_paths(image):
     return re.findall(r"(?m)^Path = (.+)$", listing)
 
 
+def intel_hex(data):
+    if not data.startswith(b":"):
+        return False
+    eof = False
+    lines = data.splitlines()
+    for index, line in enumerate(lines):
+        try:
+            if not line.startswith(b":"):
+                return False
+            record = bytes.fromhex(line[1:].decode("ascii"))
+        except (ValueError, UnicodeDecodeError):
+            return False
+        if len(record) < 5 or len(record) != record[0] + 5 or sum(record) % 256:
+            return False
+        if record[3] == 1:
+            if index != len(lines) - 1 or record[0]:
+                return False
+            eof = True
+    return eof
+
+
 def save(data, name, location, directory, found):
-    if not data.startswith(UEI_HEADER):
+    if data.startswith(UEI_HEADER):
+        kind = "remote"
+    elif intel_hex(data):
+        kind = "adapter"
+    else:
         return
     sha = hashlib.sha256(data).hexdigest()
     target = directory / sha / Path(name).name
     target.parent.mkdir(exist_ok=True)
     if not target.exists():
         target.write_bytes(data)
-    found.append((target, location))
+    found.append((target, location, kind))
 
 
 def scan_image(image, directory, check_time):
@@ -91,7 +116,7 @@ def scan_image(image, directory, check_time):
                             continue
                         with package.open(member) as source:
                             prefix = source.read(len(UEI_HEADER))
-                            if prefix != UEI_HEADER:
+                            if prefix != UEI_HEADER and not prefix.startswith(b":"):
                                 continue
                             data = prefix + source.read()
                         save(data, member.filename, f"{path}!{member.filename}",
@@ -124,8 +149,8 @@ def extract(ota, directory, check_time):
         image = filesystem(ota, partition, directory, check_time)
         try:
             found.extend(
-                (path, f"{partition}/{location}")
-                for path, location in scan_image(image, directory, check_time)
+                (path, f"{partition}/{location}", kind)
+                for path, location, kind in scan_image(image, directory, check_time)
             )
         finally:
             image.unlink()

@@ -8,303 +8,303 @@
     },
     {
       "release": "firmware-20.7.2.RC22",
-      "asset": "20.7.2.RC22-USD-11--20.7.2.RC22-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.2.RC22-USD-11/20.7.2.RC22-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.2.RC22-USD-11--20.7.2.RC22-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.2.RC22-USD-11/20.7.2.RC22-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.2.RC24",
-      "asset": "20.7.2.RC24-USD-11--20.7.2.RC24-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.2.RC24-USD-11/20.7.2.RC24-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.2.RC24-USD-11--20.7.2.RC24-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.2.RC24-USD-11/20.7.2.RC24-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC1",
-      "asset": "20.7.4.RC1-USD-11--20.7.4.RC1-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC1-USD-11/20.7.4.RC1-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC1-USD-11--20.7.4.RC1-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC1-USD-11/20.7.4.RC1-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC12",
-      "asset": "20.7.4.RC12-USD-11--20.7.4.RC12-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC12-USD-11/20.7.4.RC12-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC12-USD-11--20.7.4.RC12-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC12-USD-11/20.7.4.RC12-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC16",
-      "asset": "20.7.4.RC16-USD-11--20.7.4.RC16-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC16-USD-11/20.7.4.RC16-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC16-USD-11--20.7.4.RC16-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC16-USD-11/20.7.4.RC16-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC18",
-      "asset": "20.7.4.RC18-USD-11--20.7.4.RC18-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC18-USD-11/20.7.4.RC18-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC18-USD-11--20.7.4.RC18-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC18-USD-11/20.7.4.RC18-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC19",
-      "asset": "20.7.4.RC19-USD-11--20.7.4.RC19-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC19-USD-11/20.7.4.RC19-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC19-USD-11--20.7.4.RC19-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC19-USD-11/20.7.4.RC19-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC2",
-      "asset": "20.7.4.RC2-USD-11--20.7.4.RC2-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC2-USD-11/20.7.4.RC2-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC2-USD-11--20.7.4.RC2-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC2-USD-11/20.7.4.RC2-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC27",
-      "asset": "20.7.4.RC27-USD-11--20.7.4.RC27-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC27-USD-11/20.7.4.RC27-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC27-USD-11--20.7.4.RC27-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC27-USD-11/20.7.4.RC27-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC29",
-      "asset": "20.7.4.RC29-USD-11--20.7.4.RC29-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC29-USD-11/20.7.4.RC29-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC29-USD-11--20.7.4.RC29-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC29-USD-11/20.7.4.RC29-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC35",
-      "asset": "20.7.4.RC35-USD-11--20.7.4.RC35-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC35-USD-11/20.7.4.RC35-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC35-USD-11--20.7.4.RC35-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC35-USD-11/20.7.4.RC35-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC37",
-      "asset": "20.7.4.RC37-USD-11--20.7.4.RC37-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC37-USD-11/20.7.4.RC37-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC37-USD-11--20.7.4.RC37-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC37-USD-11/20.7.4.RC37-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC4",
-      "asset": "20.7.4.RC4-USD-11--20.7.4.RC4-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC4-USD-11/20.7.4.RC4-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC4-USD-11--20.7.4.RC4-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC4-USD-11/20.7.4.RC4-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC40",
-      "asset": "20.7.4.RC40-USD-11--20.7.4.RC40-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC40-USD-11/20.7.4.RC40-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC40-USD-11--20.7.4.RC40-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC40-USD-11/20.7.4.RC40-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC41",
-      "asset": "20.7.4.RC41-USD-11--20.7.4.RC41-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC41-USD-11/20.7.4.RC41-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC41-USD-11--20.7.4.RC41-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC41-USD-11/20.7.4.RC41-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC42",
-      "asset": "20.7.4.RC42-USD-11--20.7.4.RC42-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC42-USD-11/20.7.4.RC42-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC42-USD-11--20.7.4.RC42-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC42-USD-11/20.7.4.RC42-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC44",
-      "asset": "20.7.4.RC44-USD-11--20.7.4.RC44-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC44-USD-11/20.7.4.RC44-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC44-USD-11--20.7.4.RC44-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC44-USD-11/20.7.4.RC44-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC47",
-      "asset": "20.7.4.RC47-USD-11--20.7.4.RC47-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC47-USD-11/20.7.4.RC47-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC47-USD-11--20.7.4.RC47-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC47-USD-11/20.7.4.RC47-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC48",
-      "asset": "20.7.4.RC48-USD-11--20.7.4.RC48-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC48-USD-11/20.7.4.RC48-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC48-USD-11--20.7.4.RC48-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC48-USD-11/20.7.4.RC48-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4.RC9",
-      "asset": "20.7.4.RC9-USD-11--20.7.4.RC9-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC9-USD-11/20.7.4.RC9-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4.RC9-USD-11--20.7.4.RC9-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC9-USD-11/20.7.4.RC9-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4b.RC3",
-      "asset": "20.7.4b.RC3-USD-11--20.7.4b.RC3-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4b.RC3-USD-11/20.7.4b.RC3-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4b.RC3-USD-11--20.7.4b.RC3-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4b.RC3-USD-11/20.7.4b.RC3-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4d.RC13",
-      "asset": "20.7.4d.RC13-USD-11--20.7.4d.RC13-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC13-USD-11/20.7.4d.RC13-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4d.RC13-USD-11--20.7.4d.RC13-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC13-USD-11/20.7.4d.RC13-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4d.RC15",
-      "asset": "20.7.4d.RC15-USD-11--20.7.4d.RC15-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC15-USD-11/20.7.4d.RC15-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4d.RC15-USD-11--20.7.4d.RC15-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC15-USD-11/20.7.4d.RC15-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4d.RC18",
-      "asset": "20.7.4d.RC18-USD-11--20.7.4d.RC18-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC18-USD-11/20.7.4d.RC18-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4d.RC18-USD-11--20.7.4d.RC18-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC18-USD-11/20.7.4d.RC18-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4d.RC2",
-      "asset": "20.7.4d.RC2-USD-11--20.7.4d.RC2-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC2-USD-11/20.7.4d.RC2-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4d.RC2-USD-11--20.7.4d.RC2-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC2-USD-11/20.7.4d.RC2-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-20.7.4d.RC8",
-      "asset": "20.7.4d.RC8-USD-11--20.7.4d.RC8-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC8-USD-11/20.7.4d.RC8-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "20.7.4d.RC8-USD-11--20.7.4d.RC8-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC8-USD-11/20.7.4d.RC8-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.1.v10",
-      "asset": "21.10.1.v10-USD-11--21.10.1.v10-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v10-USD-11/21.10.1.v10-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.1.v10-USD-11--21.10.1.v10-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v10-USD-11/21.10.1.v10-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.1.v11",
-      "asset": "21.10.1.v11-USD-11--21.10.1.v11-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v11-USD-11/21.10.1.v11-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.1.v11-USD-11--21.10.1.v11-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v11-USD-11/21.10.1.v11-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.1.v12",
-      "asset": "21.10.1.v12-USD-11--21.10.1.v12-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v12-USD-11/21.10.1.v12-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.1.v12-USD-11--21.10.1.v12-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v12-USD-11/21.10.1.v12-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.1.v13",
-      "asset": "21.10.1.v13-USD-11--21.10.1.v13-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v13-USD-11/21.10.1.v13-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.1.v13-USD-11--21.10.1.v13-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v13-USD-11/21.10.1.v13-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.1.v17",
-      "asset": "21.10.1.v17-USD-11--21.10.1.v17-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v17-USD-11/21.10.1.v17-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.1.v17-USD-11--21.10.1.v17-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v17-USD-11/21.10.1.v17-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.1.v19",
-      "asset": "21.10.1.v19-USD-11--21.10.1.v19-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v19-USD-11/21.10.1.v19-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.1.v19-USD-11--21.10.1.v19-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v19-USD-11/21.10.1.v19-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.2.v11",
-      "asset": "21.10.2.v11-USD-11--21.10.2.v11-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v11-USD-11/21.10.2.v11-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.2.v11-USD-11--21.10.2.v11-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v11-USD-11/21.10.2.v11-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.2.v16",
-      "asset": "21.10.2.v16-USD-11--21.10.2.v16-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v16-USD-11/21.10.2.v16-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.2.v16-USD-11--21.10.2.v16-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v16-USD-11/21.10.2.v16-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.2.v22",
-      "asset": "21.10.2.v22-USD-11--21.10.2.v22-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v22-USD-11/21.10.2.v22-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.2.v22-USD-11--21.10.2.v22-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v22-USD-11/21.10.2.v22-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.2.v23",
-      "asset": "21.10.2.v23-USD-11--21.10.2.v23-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v23-USD-11/21.10.2.v23-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.2.v23-USD-11--21.10.2.v23-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v23-USD-11/21.10.2.v23-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.10.2.v24",
-      "asset": "21.10.2.v24-USD-11--21.10.2.v24-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v24-USD-11/21.10.2.v24-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.10.2.v24-USD-11--21.10.2.v24-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v24-USD-11/21.10.2.v24-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v12",
-      "asset": "21.11.1.v12-USD-11--21.11.1.v12-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v12-USD-11/21.11.1.v12-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v12-USD-11--21.11.1.v12-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v12-USD-11/21.11.1.v12-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v14",
-      "asset": "21.11.1.v14-USD-11--21.11.1.v14-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v14-USD-11/21.11.1.v14-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v14-USD-11--21.11.1.v14-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v14-USD-11/21.11.1.v14-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v16",
-      "asset": "21.11.1.v16-USD-11--21.11.1.v16-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v16-USD-11/21.11.1.v16-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v16-USD-11--21.11.1.v16-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v16-USD-11/21.11.1.v16-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v22",
-      "asset": "21.11.1.v22-USD-11--21.11.1.v22-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v22-USD-11/21.11.1.v22-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v22-USD-11--21.11.1.v22-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v22-USD-11/21.11.1.v22-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v24",
-      "asset": "21.11.1.v24-USD-11--21.11.1.v24-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v24-USD-11/21.11.1.v24-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v24-USD-11--21.11.1.v24-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v24-USD-11/21.11.1.v24-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v25",
-      "asset": "21.11.1.v25-USD-11--21.11.1.v25-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v25-USD-11/21.11.1.v25-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v25-USD-11--21.11.1.v25-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v25-USD-11/21.11.1.v25-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v7",
-      "asset": "21.11.1.v7-USD-11--21.11.1.v7-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v7-USD-11/21.11.1.v7-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v7-USD-11--21.11.1.v7-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v7-USD-11/21.11.1.v7-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.11.1.v8",
-      "asset": "21.11.1.v8-USD-11--21.11.1.v8-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v8-USD-11/21.11.1.v8-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.11.1.v8-USD-11--21.11.1.v8-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v8-USD-11/21.11.1.v8-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.9.7.v10",
-      "asset": "21.9.7.v10-USD-11--21.9.7.v10-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v10-USD-11/21.9.7.v10-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.9.7.v10-USD-11--21.9.7.v10-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v10-USD-11/21.9.7.v10-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.9.7.v12",
-      "asset": "21.9.7.v12-USD-11--21.9.7.v12-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v12-USD-11/21.9.7.v12-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.9.7.v12-USD-11--21.9.7.v12-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v12-USD-11/21.9.7.v12-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.9.7.v16",
-      "asset": "21.9.7.v16-USD-11--21.9.7.v16-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v16-USD-11/21.9.7.v16-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.9.7.v16-USD-11--21.9.7.v16-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v16-USD-11/21.9.7.v16-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.9.7.v3",
-      "asset": "21.9.7.v3-USD-11--21.9.7.v3-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v3-USD-11/21.9.7.v3-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.9.7.v3-USD-11--21.9.7.v3-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v3-USD-11/21.9.7.v3-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "firmware-21.9.7.v8",
-      "asset": "21.9.7.v8-USD-11--21.9.7.v8-USD-11-D22.unsigned.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v8-USD-11/21.9.7.v8-USD-11-D22.unsigned.bdl.tgz",
-      "status": "source-404"
+      "asset": "21.9.7.v8-USD-11--21.9.7.v8-USD-11-D22.signed.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v8-USD-11/21.9.7.v8-USD-11-D22.signed.bdl.tgz",
+      "status": "not-archived"
     },
     {
       "release": "restore-093f4042403f",
@@ -373,12 +373,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-2ad687334538",
-      "asset": "restore-2ad687334538--TCD746320-20.7.4.RC42-4TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-4TB.zip",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-2ee033f60343",
       "asset": "restore-2ee033f60343--instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
@@ -406,12 +400,6 @@
       "release": "restore-3051a6a4b3ed",
       "asset": "restore-3051a6a4b3ed--TiVo.TCD648250B.v8.1.mfs",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v8.1.mfs",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-322eed8c8cbc",
-      "asset": "restore-322eed8c8cbc--TCD750500-20.7.4b.RC3-3TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-3TB.zip",
       "status": "not-archived"
     },
     {
@@ -445,27 +433,9 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-3fab5460ba51",
-      "asset": "restore-3fab5460ba51--TCD746320-20.7.4.RC42-3TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-3TB.zip",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-44af3af6f5a8",
       "asset": "restore-44af3af6f5a8--11.3b10.2017_Unhacked_NoVar.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b10.2017_Unhacked_NoVar.tbk",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-4605421f236f",
-      "asset": "restore-4605421f236f--TCD748000-20.7.4b.RC3-2TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3-2TB.zip",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-4d10bb82ddc8",
-      "asset": "restore-4d10bb82ddc8--TCD746320-20.7.4.RC42-500GB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-500GB.zip",
       "status": "not-archived"
     },
     {
@@ -490,12 +460,6 @@
       "release": "restore-5f029293b9e7",
       "asset": "restore-5f029293b9e7--TCD658000-HD-XL-v11.0n.K1.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD658000%20HD%20XL%20v11.0n.K1.tbk",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-5f2e5f14b28b",
-      "asset": "restore-5f2e5f14b28b--TCD750500-20.7.4b.RC3-1TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-1TB.zip",
       "status": "not-archived"
     },
     {
@@ -595,12 +559,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-813e49e4bb46",
-      "asset": "restore-813e49e4bb46--TCD746320-20.7.4.RC42.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42.zip",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-81926fe28f65",
       "asset": "restore-81926fe28f65--tivohd-1-.vhd",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Unhacked/tivohd%20%281%29.vhd",
@@ -625,21 +583,9 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-8ef4d9428d30",
-      "asset": "restore-8ef4d9428d30--TCD748000-20.7.4b.RC3-4TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3-4TB.zip",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-8f3049b810d6",
       "asset": "restore-8f3049b810d6--Philips-Series-1-HDR.vhd",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/Philips%20Series%201%20HDR.vhd",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-8f4da7f6a130",
-      "asset": "restore-8f4da7f6a130--TCD750500-20.7.4b.RC3-2TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-2TB.zip",
       "status": "not-archived"
     },
     {
@@ -733,12 +679,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-be3af9903ad0",
-      "asset": "restore-be3af9903ad0--TCD748000.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000.zip",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-be883e82626c",
       "asset": "restore-be883e82626c--TCD758250-20.7.4b.RC3-3TB.zip",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD758250-20.7.4b.RC3-3TB.zip",
@@ -817,33 +757,15 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-dec81d9270e2",
-      "asset": "restore-dec81d9270e2--TCD748000-20.7.4b.RC3-3TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3-3TB.zip",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-e08094c9c120",
       "asset": "restore-e08094c9c120--RS-TX20.v8.3.mfs",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/RS-TX20.v8.3.mfs",
       "status": "not-archived"
     },
     {
-      "release": "restore-e0bb8d9db11a",
-      "asset": "restore-e0bb8d9db11a--TCD750500-20.7.4b.RC3-4TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-4TB.zip",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-e0fdbb3fd7ad",
       "asset": "restore-e0fdbb3fd7ad--HDR212_Full.bak",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/HDR212_Full.bak",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-e2641e18bc11",
-      "asset": "restore-e2641e18bc11--TCD748000-20.7.4b.RC3.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3.zip",
       "status": "not-archived"
     },
     {
@@ -934,6 +856,42 @@
       "release": "stream4k-7",
       "asset": "SEI400TV-7.zip",
       "source": "https://android.googleapis.com/packages/ota-api/package/6f3e692791c980d904c0e16bb600065c6a231b13.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-dvr-adapter-firmware",
+      "asset": "170811-91d4d5c8f075.hex",
+      "source": "20.7.4d.RC15-848-6--GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-dvr-adapter-firmware",
+      "asset": "170811.hex",
+      "source": "20.7.4d.RC15-848-6--GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-dvr-adapter-firmware",
+      "asset": "170930-e29bf0e91310.hex",
+      "source": "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-dvr-adapter-firmware",
+      "asset": "170930.hex",
+      "source": "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-dvr-adapter-firmware",
+      "asset": "190607.hex",
+      "source": "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-dvr-adapter-firmware",
+      "asset": "BCM20704A2_001.002.011.0167.0177.hex",
+      "source": "20.7.4d.RC15-848-6--GZroot-Gen10-848.ml.gz, 21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz",
       "status": "not-archived"
     },
     {
