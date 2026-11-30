@@ -28,6 +28,7 @@ jobs:
         with:
           ref: main
       - run: python3 scripts/archive.py discover
+        if: github.event_name != 'push'
       - name: Commit new manifests
         run: |
           if ! git diff --quiet -- data/catalog.json; then
