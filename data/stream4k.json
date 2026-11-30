@@ -36,5 +36,6 @@
       "source": "https://www.reddit.com/r/Tivo/comments/imk9wg",
       "evidence": "TiVo release announcement, September 4 2020"
     }
-  ]
+  ],
+  "index": "https://otachecker.com/api/ota/list?brand=eSTREAM4K"
 }

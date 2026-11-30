@@ -54,8 +54,9 @@ def write(releases, unavailable):
             asset = re.sub(r"[^A-Za-z0-9._-]+", "-", model["model"] + "-" + file["name"])
             expect(model["id"], asset, file["url"], file["bytes"])
 
-    for kind in ("stream4k", "dvr"):
-        for item in read(f"{kind}-remote-firmware.json", "images"):
+    for catalog in DATA.glob("*-remote-firmware.json"):
+        kind = catalog.name.removesuffix("-remote-firmware.json")
+        for item in read(catalog.name, "images"):
             expect(f"tivo-{kind}-remote-firmware", item["asset"],
                    ", ".join(item["sources"]), item["bytes"])
 

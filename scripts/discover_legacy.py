@@ -3,13 +3,11 @@
 import hashlib
 import html
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
-
-MIRROR = "https://repo.mariocube.com/TiVo%20Restore%20Images/"
-
 
 def fetch(url):
     return urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
@@ -18,7 +16,10 @@ def fetch(url):
 def main():
     catalog = Path("data/restores.json")
     found = {item["url"]: item for item in json.loads(catalog.read_text())["images"]}
-    pending = [MIRROR]
+    urls = list(found)
+    root = os.path.commonprefix(urls)
+    mirror = root[:root.rfind("/") + 1]
+    pending = [mirror]
     seen = set()
 
     while pending:
@@ -34,14 +35,14 @@ def main():
             raise ValueError(f"Unrecognized directory listing: {url}")
         for kind, href, name, size in rows:
             link = urllib.parse.urljoin(url, html.unescape(href))
-            if not link.startswith(MIRROR):
+            if not link.startswith(mirror):
                 continue
             if kind == "DIR":
                 if name not in ("Videos/", "_Tools/") and "/TiVo%20MFS%20Dumps/" not in url:
                     pending.append(link)
             elif name.lower().endswith((".tbk", ".mfs", ".vhd", ".zip", ".iso", ".bak", ".img", ".bin")):
                 if link not in found:
-                    relative = urllib.parse.unquote(link[len(MIRROR):])
+                    relative = urllib.parse.unquote(link[len(mirror):])
                     found[link] = {
                         "id": "restore-" + hashlib.sha256(link.encode()).hexdigest()[:12],
                         "name": html.unescape(name),
@@ -63,7 +64,7 @@ def main():
         entry["source"]: entry
         for entry in json.loads(mfs_file.read_text())["models"]
     } if mfs_file.exists() else {}
-    mfs_root = urllib.parse.urljoin(MIRROR, "TiVo%20MFS%20Dumps/")
+    mfs_root = urllib.parse.urljoin(mirror, "TiVo%20MFS%20Dumps/")
     models = re.findall(
         r'<tr><td>DIR</td><td><a href="([^"]+)">([^<]*)</a></td>',
         fetch(mfs_root),

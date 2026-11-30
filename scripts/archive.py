@@ -26,10 +26,7 @@ RESTORES = DATA / "restores.json"
 MFS = DATA / "mfs-modules.json"
 MISSING = DATA / "unavailable.json"
 RELEASE_FILE_LIMIT = 2 * 1024**3
-OFFICIAL_PAGES = (
-    "https://tivoidp.tivo.com/tivoCommunitySupport/articles/Knowledge/TiVo-Experience-4-Software-Version-Information",
-    "https://tivoidp.tivo.com/tivoCommunitySupport/articles/Knowledge/TiVo-Experience-3-Software-Version-Information",
-)
+
 
 
 class WindDown(Exception):
@@ -114,7 +111,7 @@ def discover(deadline, probed):
             families[match.group(1)]["targets"].add(target)
 
     official = {}
-    for url in OFFICIAL_PAGES:
+    for url in json.loads((DATA / "official-versions.json").read_text()):
         check_time(deadline)
         try:
             with urllib.request.urlopen(url, timeout=30) as response:
@@ -229,7 +226,7 @@ def releases_on_github():
 
 def missing_remote(source, releases, kind):
     catalog = json.loads((DATA / f"{kind}-remote-firmware.json").read_text())
-    if source not in catalog["scanned_sources"]:
+    if catalog["scanned_sources"].get(source) != digest(Path(extract_remote.__file__)):
         return True
     assets = releases.get(f"tivo-{kind}-remote-firmware", {})
     return any(
@@ -246,7 +243,7 @@ def archive_remote(source, package, scratch, releases, deadline, kind):
     images = catalog["images"]
     tag = f"tivo-{kind}-remote-firmware"
     existing = releases.get(tag, {})
-    pending = []
+    pending = {}
     for path, location in recovered:
         sha = digest(path)
         item = next((row for row in images if row["name"] == path.name and
@@ -265,13 +262,11 @@ def archive_remote(source, package, scratch, releases, deadline, kind):
             item["sources"].append(source)
             item["sources"].sort()
         if item["asset"] not in existing:
-            pending.append((path, item["asset"]))
+            pending[item["asset"]] = path
         elif existing[item["asset"]] != item["bytes"]:
             raise ValueError(f"Archived remote firmware size mismatch: {item['asset']}")
 
-    if source not in catalog["scanned_sources"]:
-        catalog["scanned_sources"].append(source)
-        catalog["scanned_sources"].sort()
+    catalog["scanned_sources"][source] = digest(Path(extract_remote.__file__))
     images.sort(key=lambda item: item["asset"])
     catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
 
@@ -282,7 +277,7 @@ def archive_remote(source, package, scratch, releases, deadline, kind):
                    "--notes", f"Remote firmware extracted from verified TiVo {kind} software. Sources and SHA-256 hashes in data/{kind}-remote-firmware.json.")
             releases[tag] = existing
         paths = []
-        for path, name in pending:
+        for name, path in pending.items():
             final = path.with_name(name)
             if path != final:
                 path.rename(final)
@@ -405,6 +400,14 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                         raise ValueError(f"OTA device mismatch: {url}")
                     if item.get("build") and metadata.get("post-build-incremental") != item["build"]:
                         raise ValueError(f"OTA build mismatch: {url}")
+                    if not item.get("sha256_wire") or not item.get("build"):
+                        catalog_file = DATA / "stream4k.json"
+                        catalog = json.loads(catalog_file.read_text())
+                        for image in catalog["images"]:
+                            if image["id"] == item["id"]:
+                                image["sha256_wire"] = digest(path)
+                                image["build"] = metadata.get("post-build-incremental")
+                        catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
 
                 if name not in assets:
                     pending.append(path)
@@ -443,7 +446,7 @@ def archive_all(deadline, unavailable, checked_urls):
         print(f'Archiving TiVo Stream 4K {item["id"]}', flush=True)
         try:
             archive(item["id"], f'TiVo Stream 4K OTA {item["build"] or item["id"]}',
-                    f'Official Google-hosted SEI400TV OTA. Public source record: {item["source"]}',
+                    f'Official Google-hosted {item["device"]} OTA. Public source record: {item["source"]}',
                     [(item["name"], item)], existing, deadline, unavailable, checked_urls)
         except (RateLimited, WindDown):
             raise

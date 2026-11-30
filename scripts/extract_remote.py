@@ -1,12 +1,13 @@
-"""Extract embedded TiVo remote firmware from an official Stream 4K OTA."""
+"""Extract UEI remote firmware from the filesystems inside TiVo updates."""
 import gzip
+import hashlib
 import re
 import subprocess
 import zipfile
 from pathlib import Path
 
 
-FIRMWARE = re.compile(r"(?:TV[0-9A-Z]+_\d{4}\.\d{2}\.\d{2}_OTA\.bin|UE\d+_NMEG_[0-9.]+\.bin\.enc)")
+UEI_HEADER = b"\xff\x00\xff\xff"
 
 
 def filesystem(ota, partition, directory, check_time):
@@ -55,44 +56,79 @@ def filesystem(ota, partition, directory, check_time):
     return image
 
 
-def extract(ota, directory, check_time):
+def image_paths(image):
+    listing = subprocess.check_output(
+        ["7z", "l", "-slt", str(image)], text=True,
+    )
+    return re.findall(r"(?m)^Path = (.+)$", listing)
+
+
+def save(data, name, location, directory, found):
+    if not data.startswith(UEI_HEADER):
+        return
+    sha = hashlib.sha256(data).hexdigest()
+    target = directory / sha / Path(name).name
+    target.parent.mkdir(exist_ok=True)
+    if not target.exists():
+        target.write_bytes(data)
+    found.append((target, location))
+
+
+def scan_image(image, directory, check_time):
     found = []
-    for partition in ("system", "odm"):
-        with zipfile.ZipFile(ota) as package:
-            if f"{partition}.new.dat.br" not in package.namelist():
-                continue
+    apk = directory / "package.apk"
+    for path in image_paths(image):
+        check_time()
+        if path.lower().endswith(".apk"):
+            with apk.open("wb") as out:
+                subprocess.run(
+                    ["7z", "e", "-so", str(image), path], stdout=out, check=True,
+                )
+            try:
+                with zipfile.ZipFile(apk) as package:
+                    for member in package.infolist():
+                        if member.is_dir():
+                            continue
+                        with package.open(member) as source:
+                            prefix = source.read(len(UEI_HEADER))
+                            if prefix != UEI_HEADER:
+                                continue
+                            data = prefix + source.read()
+                        save(data, member.filename, f"{path}!{member.filename}",
+                             directory, found)
+            finally:
+                apk.unlink()
+        elif ("/firmware/" in f"/{path}".lower() or
+              "/remote/" in f"/{path}".lower()) and path.lower().endswith(
+                  (".bin", ".enc", ".hex", ".fw", ".dfu")
+              ):
+            data = subprocess.check_output(["7z", "e", "-so", str(image), path])
+            save(data, path, path, directory, found)
+    return found
+
+
+def extract(ota, directory, check_time):
+    with zipfile.ZipFile(ota) as package:
+        paths = set(package.namelist())
+    partitions = sorted(
+        name.removesuffix(".new.dat.br")
+        for name in paths
+        if name.endswith(".new.dat.br") and
+        name.removesuffix(".new.dat.br") + ".transfer.list" in paths
+    )
+    if not partitions:
+        raise ValueError("OTA uses an unsupported filesystem update format")
+    found = []
+    for partition in partitions:
+        check_time()
         image = filesystem(ota, partition, directory, check_time)
-        listing = subprocess.check_output(
-            ["7z", "l", "-slt", str(image)], text=True,
-        )
-        paths = re.findall(r"(?m)^Path = (.+)$", listing)
-        if partition == "system":
-            apks = [path for path in paths if path.endswith(".apk") and
-                    ("RemoteOTA" in path or "UAS_SDK" in path)]
-            for path in apks:
-                check_time()
-                apk_file = directory / Path(path).name
-                with apk_file.open("wb") as out:
-                    subprocess.run(
-                        ["7z", "e", "-so", str(image), path], stdout=out, check=True,
-                    )
-                with zipfile.ZipFile(apk_file) as apk:
-                    for name in apk.namelist():
-                        if FIRMWARE.fullmatch(Path(name).name) and name.startswith("assets/"):
-                            target = directory / Path(name).name
-                            target.write_bytes(apk.read(name))
-                            found.append((target, f"{partition}/{path}!{name}"))
-                apk_file.unlink()
-        else:
-            for path in paths:
-                if path.startswith("etc/") and FIRMWARE.fullmatch(Path(path).name):
-                    target = directory / Path(path).name
-                    with target.open("wb") as out:
-                        subprocess.run(
-                            ["7z", "e", "-so", str(image), path], stdout=out, check=True,
-                        )
-                    found.append((target, f"{partition}/{path}"))
-        image.unlink()
+        try:
+            found.extend(
+                (path, f"{partition}/{location}")
+                for path, location in scan_image(image, directory, check_time)
+            )
+        finally:
+            image.unlink()
     return found
 
 
@@ -102,18 +138,7 @@ def extract_dvr(package, directory, check_time):
         while block := source.read(1024 * 1024):
             check_time()
             out.write(block)
-    listing = subprocess.check_output(["7z", "l", "-slt", str(image)], text=True)
-    found = []
-    for path in re.findall(r"(?m)^Path = (.+)$", listing):
-        if not path.startswith("platform/tvlib/firmware/rcu/"):
-            continue
-        if not path.endswith((".bin", ".enc")):
-            continue
-        check_time()
-        target = directory / Path(path).name
-        with target.open("wb") as out:
-            subprocess.run(["7z", "e", "-so", str(image), path],
-                           stdout=out, check=True)
-        found.append((target, path))
-    image.unlink()
-    return found
+    try:
+        return scan_image(image, directory, check_time)
+    finally:
+        image.unlink()

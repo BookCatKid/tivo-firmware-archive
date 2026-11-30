@@ -325,12 +325,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-102c1b747b16",
-      "asset": "restore-102c1b747b16--instantcake-IC2-dsr704-6.4a-01-2-301.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-IC2-dsr704-6.4a-01-2-301.iso",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-1089dc9249e6",
       "asset": "restore-1089dc9249e6--TiVoHDAUFull.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/ozTiVo%20%28Hacked%29/TiVoHDAUFull.tbk",
@@ -352,12 +346,6 @@
       "release": "restore-162014c80e5b",
       "asset": "restore-162014c80e5b--11.3b6_160GB.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b6_160GB.tbk",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-18301cf063f4",
-      "asset": "restore-18301cf063f4--TCD746320-v20.2.2.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320%20v20.2.2.zip",
       "status": "not-archived"
     },
     {
@@ -481,21 +469,9 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-4d781216ebf5",
-      "asset": "restore-4d781216ebf5--Humax-T800-v9.3.2c.2016.9.10.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Humax%20T800%20v9.3.2c.2016.9.10.tbk",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-52833df65d69",
       "asset": "restore-52833df65d69--TCD746320-20.7.4d.RC15-1TB.zip",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD746320-20.7.4d.RC15-1TB.zip",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-579a4f06e928",
-      "asset": "restore-579a4f06e928--TCD24008A-S2-v9.3.2b.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD24008A%20S2%20v9.3.2b.tbk",
       "status": "not-archived"
     },
     {
@@ -547,12 +523,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-6769ac986d0c",
-      "asset": "restore-6769ac986d0c--Instantcake-TCD540040.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/Instantcake%20TCD540040.iso",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-68fcd0a2fb2e",
       "asset": "restore-68fcd0a2fb2e--TCD758250-20.7.4b.RC3.zip",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD758250-20.7.4b.RC3.zip",
@@ -562,12 +532,6 @@
       "release": "restore-6c9c6291adfa",
       "asset": "restore-6c9c6291adfa--11.3b8_160GB.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b8_160GB.tbk",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-6d4cabd7323c",
-      "asset": "restore-6d4cabd7323c--instantcake-hr10-250-1.2-6.3e-01-2-357.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-hr10-250-1.2-6.3e-01-2-357.iso",
       "status": "not-archived"
     },
     {
@@ -610,12 +574,6 @@
       "release": "restore-73394fbc2c03",
       "asset": "restore-73394fbc2c03--Toshiba-RS-TX60-v9.3.2c.2016.9.10.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Toshiba%20RS-TX60%20v9.3.2c.2016.9.10.tbk",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-734fbf1e59e3",
-      "asset": "restore-734fbf1e59e3--TCD649080-S2-DT-v9.3.2.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD649080%20S2%20DT%20v9.3.2.tbk",
       "status": "not-archived"
     },
     {
@@ -727,12 +685,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-a6dd9323989b",
-      "asset": "restore-a6dd9323989b--DirecTV-HR10-250-v6.3e.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/DirecTV%20HR10-250%20v6.3e.tbk",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-a80011d23449",
       "asset": "restore-a80011d23449--TCD652160-HD-v11.0n.K1.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD652160%20HD%20v11.0n.K1.tbk",
@@ -745,39 +697,15 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-a9e0695b4597",
-      "asset": "restore-a9e0695b4597--TCD240080-S2-v9.3.2c.2016.9.10.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD240080%20S2%20v9.3.2c.2016.9.10.tbk",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-aa9926c9c1cb",
       "asset": "restore-aa9926c9c1cb--TCD652XXX.Truncated.TBK",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Unhacked/TCD652XXX.Truncated.TBK",
       "status": "not-archived"
     },
     {
-      "release": "restore-ab49e335a8f4",
-      "asset": "restore-ab49e335a8f4--instantcake-IC2-sddvr-6.2-01-2-351.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-IC2-sddvr-6.2-01-2-351.iso",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-afe48002300a",
       "asset": "restore-afe48002300a--Toshiba-RS-TX20-v9.3.2c.2016.9.10.tbk",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Toshiba%20RS-TX20%20v9.3.2c.2016.9.10.tbk",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-b3c1fc2e0d0e",
-      "asset": "restore-b3c1fc2e0d0e--TCD746320-20.7.4.RC42-2TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-2TB.zip",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-b8fac3032a0f",
-      "asset": "restore-b8fac3032a0f--Nero-LiquidTV-TiVo.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Nero%20LiquidTV%20TiVo.iso",
       "status": "not-archived"
     },
     {
@@ -796,12 +724,6 @@
       "release": "restore-bc2870ef18d6",
       "asset": "restore-bc2870ef18d6--TCD649.bak",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/TCD649.bak",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-bc3407e23fe0",
-      "asset": "restore-bc3407e23fe0--instantcake-svr2000-1.2-NR.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-svr2000-1.2-NR.iso",
       "status": "not-archived"
     },
     {
@@ -826,18 +748,6 @@
       "release": "restore-bfffa3da97c3",
       "asset": "restore-bfffa3da97c3--TiVo.TCD648250B.v8.1.bak",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v8.1.bak",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-c25bb0911269",
-      "asset": "restore-c25bb0911269--TCD746320-v20.2.0a.RC10.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320%20v20.2.0a.RC10.zip",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-c7745fe21a6a",
-      "asset": "restore-c7745fe21a6a--InstantCake-Phillips-Tivo-HDR112.ISO",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/InstantCake%20Phillips%20Tivo%20HDR112.ISO",
       "status": "not-archived"
     },
     {
@@ -883,45 +793,15 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-d4429f722f32",
-      "asset": "restore-d4429f722f32--TCD140060-S2-v9.3.2b.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD140060%20S2%20v9.3.2b.tbk",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-d4cde691c330",
-      "asset": "restore-d4cde691c330--TCD746320-20.7.4.RC42-1TB.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-1TB.zip",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-d7b78edc5d70",
-      "asset": "restore-d7b78edc5d70--TCD540040-S2-v9.3.2b.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD540040%20S2%20v9.3.2b.tbk",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-d7d47a3ee7ea",
       "asset": "restore-d7d47a3ee7ea--TiVo.TCD648250B.v9.2a.mfs",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v9.2a.mfs",
       "status": "not-archived"
     },
     {
-      "release": "restore-d8b9f2f33ad1",
-      "asset": "restore-d8b9f2f33ad1--Instantcake-TCD658000.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/Instantcake%20TCD658000.iso",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-d994a27d14b9",
       "asset": "restore-d994a27d14b9--TiVoHDAUFull.vhd",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/TiVoHDAUFull.vhd",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-dae87f1d6629",
-      "asset": "restore-dae87f1d6629--TCD230040-S2-v9.3.2.tbk",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD230040%20S2%20v9.3.2.tbk",
       "status": "not-archived"
     },
     {
@@ -1021,12 +901,6 @@
       "status": "not-archived"
     },
     {
-      "release": "restore-f66a9adc67ac",
-      "asset": "restore-f66a9adc67ac--instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
-      "status": "not-archived"
-    },
-    {
       "release": "restore-f86eadd9adf1",
       "asset": "restore-f86eadd9adf1--TiVoAUHack.vhd",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/ozTiVo%20%28Hacked%29/TiVoAUHack.vhd",
@@ -1036,12 +910,6 @@
       "release": "restore-f95e58f12957",
       "asset": "restore-f95e58f12957--TCD748000-20.7.4d.RC15.zip",
       "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD748000-20.7.4d.RC15.zip",
-      "status": "not-archived"
-    },
-    {
-      "release": "restore-f9842026a143",
-      "asset": "restore-f9842026a143--TCD746320-v20.6.1a.zip",
-      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320%20v20.6.1a.zip",
       "status": "not-archived"
     },
     {
@@ -1149,6 +1017,12 @@
     {
       "release": "tivo-stream4k-remote-firmware",
       "asset": "UE7065_NMEG_03.00.bin.enc",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "UE7079_NMEH_04.00.bin.enc",
       "source": "stream4k-7",
       "status": "not-archived"
     }

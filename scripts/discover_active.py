@@ -3,12 +3,12 @@ import html
 import json
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 STREAM = Path("data/stream4k.json")
 TIVO_OS = Path("data/tivo-os.json")
-AERO_URL = "https://manhattan-tv.com/support/aero/software-updates"
 
 
 def fetch(url):
@@ -21,32 +21,39 @@ def fetch(url):
 def main():
     catalog = json.loads(STREAM.read_text())
     known = {image["source_id"] for image in catalog["images"]}
+    devices = {image["device"] for image in catalog["images"]}
     try:
-        records = json.loads(fetch("https://otachecker.com/api/ota/list?brand=eSTREAM4K"))["data"]
+        records = json.loads(fetch(catalog["index"]))["data"]
         for record in records:
-            if "/SEI400TV/" not in record["fingerprint"] or record["id"] in known:
+            parts = record["fingerprint"].split("/")
+            device = parts[1] if len(parts) > 1 else ""
+            if device not in devices or record["id"] in known:
                 continue
-            source = f'https://otachecker.com/ota/{record["id"]}'
+            source = urllib.parse.urljoin(catalog["index"], f"/ota/{record['id']}")
             page = fetch(source)
             match = re.search(
-                r'href="(https://android\.googleapis\.com/packages/ota-api/package/[0-9a-f]{40}\.zip)"',
+                r'href="(https://[^"]+/packages/ota-api/package/[^"]+\.zip)"',
                 page,
             )
             if not match:
                 continue
             url = html.unescape(match.group(1))
+            trusted_hosts = {urllib.parse.urlsplit(image["url"]).hostname
+                             for image in catalog["images"]}
+            if urllib.parse.urlsplit(url).hostname not in trusted_hosts:
+                raise ValueError(f"Unexpected OTA distribution host: {url}")
             with urllib.request.urlopen(
                 urllib.request.Request(url, method="HEAD"), timeout=30
             ) as response:
                 size = int(response.headers["Content-Length"])
             if size != record["size"]:
                 raise ValueError(f"OTA size changed at {url}")
-            build = re.search(r"\bVersion\s+(\d+)\b", record.get("title") or "")
             catalog["images"].append({
                 "id": f'stream4k-{record["id"]}',
-                "device": "SEI400TV",
-                "build": build.group(1) if build else None,
-                "name": f'SEI400TV-{record["id"]}.zip',
+                "device": device,
+                "build": None,
+                "source_title": record.get("title"),
+                "name": f'{device}-{record["id"]}.zip',
                 "url": url,
                 "bytes": size,
                 "source": source,
@@ -61,13 +68,16 @@ def main():
             raise
         print("TiVo Stream 4K OTA index rate-limited", flush=True)
 
+    tivo_os = json.loads(TIVO_OS.read_text())
     versions = sorted(set(re.findall(
-        r"v\d+\.\d+\.\d+(?:-evolution\.\d+)?", fetch(AERO_URL)
+        r"v\d+\.\d+\.\d+(?:-evolution\.\d+)?",
+        fetch(tivo_os["source"])
     )))
     if not versions:
         raise ValueError("No Manhattan Aero TiVo OS versions found")
-    if versions != json.loads(TIVO_OS.read_text())["versions"]:
-        TIVO_OS.write_text(json.dumps({"source": AERO_URL, "versions": versions}, indent=2) + "\n")
+    if versions != tivo_os["versions"]:
+        tivo_os["versions"] = versions
+        TIVO_OS.write_text(json.dumps(tivo_os, indent=2) + "\n")
         print(f"Found {len(versions)} TiVo OS release versions (downloads unavailable)", flush=True)
 
 

@@ -129,9 +129,19 @@
       "sources": [
         "stream4k-7"
       ]
+    },
+    {
+      "name": "UE7079_NMEH_04.00.bin.enc",
+      "asset": "UE7079_NMEH_04.00.bin.enc",
+      "bytes": 257553,
+      "sha256": "20a3ce8045ae224630e341f411e9a4336c8e1b7d1a8ad9a42025262073b2a3c0",
+      "sources": [
+        "stream4k-7"
+      ],
+      "source_path": "system/system/priv-app/UAS_SDK_Newest/UAS_SDK_Newest.apk!assets/UE7079_NMEH_04.00.bin.enc"
     }
   ],
-  "scanned_sources": [
-    "stream4k-7"
-  ]
+  "scanned_sources": {
+    "stream4k-7": "0949195c726824d22a5db0d55dc4196933653ab34c8c3b7706ec2a0274f7f054"
+  }
 }
