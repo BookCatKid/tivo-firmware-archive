@@ -14,20 +14,8 @@
     },
     {
       "release": "firmware-21.9.6.v7",
-      "asset": "21.9.6.v7-D18-6--GZroot-Pac01-D18.ml.gz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.6.v7-D18-6/GZroot-Pac01-D18.ml.gz",
-      "status": "not-archived"
-    },
-    {
-      "release": "firmware-21.9.6.v7",
       "asset": "21.9.6.v7-USC-11--GZroot-Gen12-849.ml.gz",
       "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.6.v7-USC-11/GZroot-Gen12-849.ml.gz",
-      "status": "not-archived"
-    },
-    {
-      "release": "firmware-21.9.6.v7",
-      "asset": "21.9.6.v7-USF-11--21.9.6.v7-USF-11-D69.signed.bdl.tgz",
-      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.6.v7-USF-11/21.9.6.v7-USF-11-D69.signed.bdl.tgz",
       "status": "not-archived"
     },
     {

@@ -1,12 +1,12 @@
 {
   "firmware-21.9.2.v4/21.9.2.v4-USC-11--GZroot-Gen12-849.ml.gz": {
     "release": "firmware-21.9.2.v4",
-    "asset": "21.9.2.v4-USC-11--GZroot-Gen12-849.ml.gz.incomplete.ff88bae68390a5a2cdc549aa59c52a1420ee02f1eff0567c630b7c7a96d1cb35",
+    "asset": "21.9.2.v4-USC-11--GZroot-Gen12-849.ml.gz.incomplete.11589015b8e5b85880229bdc05f9e8639730604c7e53b873971bf6bd7133296c",
     "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v4-USC-11/GZroot-Gen12-849.ml.gz",
     "status": "incomplete",
-    "bytes": 217303705,
+    "bytes": 157126048,
     "expected_bytes": 226337811,
-    "sha256": "ff88bae68390a5a2cdc549aa59c52a1420ee02f1eff0567c630b7c7a96d1cb35",
+    "sha256": "11589015b8e5b85880229bdc05f9e8639730604c7e53b873971bf6bd7133296c",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.2.v4-USC-11/GZroot-Gen12-849.ml.gz"
     ]
@@ -45,16 +45,17 @@
     "sha256": "a0f2aa91a70a246eeab33d1a9b4f4278c88f4c2f90e18f38e8b21d6b1aa25ede",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.6.v7-D18-6/GZroot-Pac01-D18.ml.gz"
-    ]
+    ],
+    "recovered_asset": "21.9.6.v7-D18-6--GZroot-Pac01-D18.ml.gz"
   },
   "firmware-21.9.6.v7/21.9.6.v7-USC-11--GZroot-Gen12-849.ml.gz": {
     "release": "firmware-21.9.6.v7",
-    "asset": "21.9.6.v7-USC-11--GZroot-Gen12-849.ml.gz.incomplete.069b6e31fa1674e11dae3beded219aaa9dfa324513e44ca0c9f56244825aba5f",
+    "asset": "21.9.6.v7-USC-11--GZroot-Gen12-849.ml.gz.incomplete.0aa7959b9e34b184f635f7cd57b95c283c875b559b53ef7d5ce7041be0e92a5f",
     "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.6.v7-USC-11/GZroot-Gen12-849.ml.gz",
     "status": "incomplete",
-    "bytes": 153231586,
+    "bytes": 47619760,
     "expected_bytes": 226799387,
-    "sha256": "069b6e31fa1674e11dae3beded219aaa9dfa324513e44ca0c9f56244825aba5f",
+    "sha256": "0aa7959b9e34b184f635f7cd57b95c283c875b559b53ef7d5ce7041be0e92a5f",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.6.v7-USC-11/GZroot-Gen12-849.ml.gz"
     ]
@@ -69,7 +70,8 @@
     "sha256": "9d4187842fa291556d5eafb9cb5c897245c99f1313f7774c801f1a36ea4159f5",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.6.v7-USF-11/21.9.6.v7-USF-11-D69.signed.bdl.tgz"
-    ]
+    ],
+    "recovered_asset": "21.9.6.v7-USF-11--21.9.6.v7-USF-11-D69.signed.bdl.tgz"
   },
   "firmware-21.10.2.v21/21.10.2.v21-D12-6--GZroot-Pac02-D12.ml.gz": {
     "release": "firmware-21.10.2.v21",
@@ -97,12 +99,12 @@
   },
   "firmware-21.9.7.v10/21.9.7.v10-D12-6--GZroot-Pac02-D12.ml.gz": {
     "release": "firmware-21.9.7.v10",
-    "asset": "21.9.7.v10-D12-6--GZroot-Pac02-D12.ml.gz.incomplete.a1e461805b3a2c3507a73bee052adcc9d266d3d636c0035aabcaf6153866e17d",
+    "asset": "21.9.7.v10-D12-6--GZroot-Pac02-D12.ml.gz.incomplete.ba09b063da9b38fe3a879f01813c06adad6eb8205825233a9c88852df53f18e0",
     "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v10-D12-6/GZroot-Pac02-D12.ml.gz",
     "status": "incomplete",
-    "bytes": 114489763,
+    "bytes": 110417274,
     "expected_bytes": 171757737,
-    "sha256": "a1e461805b3a2c3507a73bee052adcc9d266d3d636c0035aabcaf6153866e17d",
+    "sha256": "ba09b063da9b38fe3a879f01813c06adad6eb8205825233a9c88852df53f18e0",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v10-D12-6/GZroot-Pac02-D12.ml.gz"
     ]
@@ -133,24 +135,24 @@
   },
   "firmware-21.10.2.v24/21.10.2.v24-848-6--GZroot-Gen10-848.ml.gz": {
     "release": "firmware-21.10.2.v24",
-    "asset": "21.10.2.v24-848-6--GZroot-Gen10-848.ml.gz.incomplete.2c4a024a5b4591fcac49f879cbd50d9ca327d7c1c20a5592a5931b4885406db4",
+    "asset": "21.10.2.v24-848-6--GZroot-Gen10-848.ml.gz.incomplete.81e716cce7e71418011888deff3aedde643b349f1261dd422893e4e1e22834d5",
     "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v24-848-6/GZroot-Gen10-848.ml.gz",
     "status": "incomplete",
-    "bytes": 182849079,
+    "bytes": 89326685,
     "expected_bytes": 223785312,
-    "sha256": "2c4a024a5b4591fcac49f879cbd50d9ca327d7c1c20a5592a5931b4885406db4",
+    "sha256": "81e716cce7e71418011888deff3aedde643b349f1261dd422893e4e1e22834d5",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v24-848-6/GZroot-Gen10-848.ml.gz"
     ]
   },
   "firmware-20.7.4.RC48/20.7.4.RC48-840-6--GZroot-Gen10-840.ml.gz": {
     "release": "firmware-20.7.4.RC48",
-    "asset": "20.7.4.RC48-840-6--GZroot-Gen10-840.ml.gz.incomplete.8aaf728de67730cddf98bcd2fabcd8760c2864c9c8410430df28202c69ad29ad",
+    "asset": "20.7.4.RC48-840-6--GZroot-Gen10-840.ml.gz.incomplete.4c7bda9df4d3665f6e2c6329f4e548b5bc4f4f75f9f48e02b37640256a26aff6",
     "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC48-840-6/GZroot-Gen10-840.ml.gz",
     "status": "incomplete",
-    "bytes": 75130798,
+    "bytes": 177846687,
     "expected_bytes": 191720620,
-    "sha256": "8aaf728de67730cddf98bcd2fabcd8760c2864c9c8410430df28202c69ad29ad",
+    "sha256": "4c7bda9df4d3665f6e2c6329f4e548b5bc4f4f75f9f48e02b37640256a26aff6",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC48-840-6/GZroot-Gen10-840.ml.gz"
     ]
@@ -193,24 +195,24 @@
   },
   "firmware-21.9.7.v8/21.9.7.v8-USC-11--GZroot-Gen12-849.ml.gz": {
     "release": "firmware-21.9.7.v8",
-    "asset": "21.9.7.v8-USC-11--GZroot-Gen12-849.ml.gz.incomplete.c2c6d44fc7fda3d5e48b28933ad44d8c3304409e9818f269aba80d6a1ff8df20",
+    "asset": "21.9.7.v8-USC-11--GZroot-Gen12-849.ml.gz.incomplete.f87b608816c64edde9c70f2fa3afc6d6c6481d468d770faec6cf19f7bb81e6ca",
     "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v8-USC-11/GZroot-Gen12-849.ml.gz",
     "status": "incomplete",
-    "bytes": 118605523,
+    "bytes": 171508514,
     "expected_bytes": 233398518,
-    "sha256": "c2c6d44fc7fda3d5e48b28933ad44d8c3304409e9818f269aba80d6a1ff8df20",
+    "sha256": "f87b608816c64edde9c70f2fa3afc6d6c6481d468d770faec6cf19f7bb81e6ca",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v8-USC-11/GZroot-Gen12-849.ml.gz"
     ]
   },
   "firmware-20.7.4b.RC3/20.7.4b.RC3-USC-11--GZroot-Gen12-849.ml.gz": {
     "release": "firmware-20.7.4b.RC3",
-    "asset": "20.7.4b.RC3-USC-11--GZroot-Gen12-849.ml.gz.incomplete.fa39471c4861a0c293954812789498e879bdb7e4631c376374aa8e7016374d47",
+    "asset": "20.7.4b.RC3-USC-11--GZroot-Gen12-849.ml.gz.incomplete.2eae9046d9ea87236502edfc05f9a6a3a0274138cbbe4847b604f59845a3595b",
     "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4b.RC3-USC-11/GZroot-Gen12-849.ml.gz",
     "status": "incomplete",
-    "bytes": 156628024,
+    "bytes": 152127118,
     "expected_bytes": 175152034,
-    "sha256": "fa39471c4861a0c293954812789498e879bdb7e4631c376374aa8e7016374d47",
+    "sha256": "2eae9046d9ea87236502edfc05f9a6a3a0274138cbbe4847b604f59845a3595b",
     "errors": [
       "Download failed: Incomplete or oversized download: http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4b.RC3-USC-11/GZroot-Gen12-849.ml.gz"
     ]
