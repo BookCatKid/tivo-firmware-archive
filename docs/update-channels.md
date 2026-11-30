@@ -40,6 +40,18 @@ Host: `http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/`.
 
 The 404s establish that the sampled older package names are not available under this modern directory grammar, **not** that all other historical servers and paths have been exhausted. GET requests for the bare `TIVO_US/`, `TIVO_US/static/`, and `TIVO_US/static/SwSystem/` directory URLs also return 404; the known CDN does not expose a browseable directory index. All 475 cataloged official manifest URLs use this one host.
 
+## New release family recovered November 29, 2026
+
+Public device-version evidence led to the previously missing **21.10.1** software family (not Android TV). A Breezeline TiVo SmartBox installation guide displays `21.10.1.v12-USJ-11-D16`; other TiVo owners documented `21.10.1.v8-USC-11-849` and `21.10.1.v11-USC-11-849`:
+
+- https://www.breezeline.com/assets/documents/TiVo_Self_Install_Swap_SmartBox.pdf
+- https://www.reddit.com/r/Tivo/comments/iqt44p
+- https://www.reddit.com/r/Tivo/comments/j7onr8
+
+Using those observed versions and the **existing** TiVo static-CDN directory grammars, direct HEAD/GET validation recovered **78 additional gzip manifests** from builds `21.10.1.v8`, `v10`, `v11`, `v12`, `v13`, `v17`, and `v19`. Every manifest was decompressed, its internal `version` checked against its exact requested directory, and its artifact list parsed. They describe **198 firmware payloads** (kernels, root filesystems, installer utils, and operator bundles).
+
+The catalog now contains **553 verified manifests** across **67 base releases**, with **1,430 listed firmware payloads**. A manifest being accessible does not guarantee that every referenced package remains downloadable; actual preservation is tracked by GitHub Release assets. Public device reports for `20.7.5.RC42` and Virgin Media `20.12.1.RC12` were also checked against appropriate known directory suffixes but returned HTTP 404, so they have **not** been added as confirmed CDN content.
+
 ## Archive policy
 
 Automatically discover and preserve all verified publicly accessible packages from the modern TiVo static CDN. Keep actual Series 1–4 MFS software objects and separately identified historical device backups in the catalog rather than misrepresenting them as official OTA downloads. Never fabricate a TiVo service number or assume access to an authenticated HServer catalog.

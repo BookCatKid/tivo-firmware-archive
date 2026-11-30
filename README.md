@@ -6,7 +6,7 @@ Preserves TiVo DVR firmware through GitHub Actions. GitHub-hosted runners downlo
 
 | Source | Contents |
 | --- | --- |
-| [TiVo's official static CDN](data/catalog.json) | 475 verified manifests across 60 base releases, listing 1,232 firmware payloads for Roamio, Mini, BOLT, EDGE and operator DVRs |
+| [TiVo's official static CDN](data/catalog.json) | 553 verified manifests across 67 base releases, listing 1,430 firmware payloads for Roamio, Mini, BOLT, EDGE and operator DVRs |
 | [Historical restore images](data/restores.json) | 159 community disk backups, kept separate from official update packages |
 | [Historical MFS modules](data/mfs-modules.json) | 102 extracted `SwSystem`/`SwModule` objects from 14 older TiVo device dumps |
 
