@@ -18,27 +18,32 @@ For a real `GZroot-Gen10-848.ml.gz` example, `xsize=226615109` is the CDN respon
 
 Some manifests instead carry `0x...` digests; these are retained verbatim as manifest evidence and are not misrepresented as a SHA-256 over the public compressed artifact.
 
+All **623 original compressed manifests** in the November 29, 2026 catalog have independently verified wire-byte SHA-256 values. The daily scanner automatically fills missing historical hashes only after checking the downloaded manifest's internal version, hardware targets and declared payload identities. This recovered **250 previously missing manifest checksums** without trusting filenames alone.
+
 The static directory root returns HTTP 404: there is no browsable software-version index. Existing hardware suffixes and software version families are inferred from **retrieved manifests**, and official TiVo software-information pages provide version evidence. The archive checks neighboring revisions and validates the exact internal version header of every newly retrieved manifest. No guessed directory is added without a valid response.
 
 ## The D22 signed-package discovery
 
-Exactly **50** retrieved official manifests for target family `USD-11` and platform `D22` declare `*.unsigned.bdl.tgz` filenames. The listed unsigned URLs return HTTP 404. However, **all 50 corresponding `*.signed.bdl.tgz` URLs return HTTP 200** on the *same TiVo server*, together advertising **8,978,296,173 bytes** of downloadable software.
+The verified catalog now has **59** original manifests for target family `USD-11` and platform `D22` declaring `*.unsigned.bdl.tgz`. These unsigned URLs return HTTP 404, but **all 59 corresponding `*.signed.bdl.tgz` URLs return HTTP 200** on the *same TiVo server*, together advertising **10,493,464,826 bytes** of downloadable software. The initial recovery comprised 50 bundles; discovery of the older `20.7.1.RC` and `21.9.6.v` families added nine more.
 
 For example:
 
 - Listed but unavailable: `/TIVO_US/static/SwSystem/21.11.1.v22-USD-11/21.11.1.v22-USD-11-D22.unsigned.bdl.tgz`
 - Actual signed CDN file: `/TIVO_US/static/SwSystem/21.11.1.v22-USD-11/21.11.1.v22-USD-11-D22.signed.bdl.tgz`
 
-Two signed packages were **fully downloaded and inspected**:
+Three signed packages were **fully downloaded and inspected**:
 
 | Version | CDN bytes | Compressed-file SHA-256 |
 | --- | ---: | --- |
+| `20.7.1.RC2-USD-11` | 146,188,798 | `dd99fe7a12b5a66e7c3acfcb85326f381bf4ef33d5c19e489b1fa4875c2e7a74` |
 | `20.7.2.RC22-USD-11` | 149,174,344 | `a370992ebfc6dcfd8cb24840461482ab71e353e0ad28b0f10e3645db008948a6` |
 | `21.11.1.v22-USD-11` | 217,797,415 | `2054642c49b1dd8c04ce687d24a5091292025832cb788e22b134d43fb1923082` |
 
 Each is a valid gzip/tar archive containing a single `*.signed.bdl` file. Its binary begins with a `PX` header (`PX2a` on the 21.11 sample); the internal software version matches the exact CDN directory. Reading the full inner member verifies gzip stream integrity. This proves the files are genuine TiVo-format bundles from the original distribution host; it does **not** independently verify TiVo's cryptographic signature.
 
-**Automation:** The source catalog preserves the manifest-declared name and adds a `cdn` field only after HEAD confirms the actual on-server filename and Content-Length. On each new software version, the scanner checks the declared bundle name, then its signed variant when the former returns 404. It does not contain a list of D22 versions or package URLs. The archive downloads the exact signed asset under its actual filename, verifies length and the embedded TiVo version, and skips assets already present in GitHub Releases.
+**Automation:** The source catalog retains the manifest-declared name. For **every** TiVo bundle entry, regardless of target or whether the manifest says signed or unsigned, the daily scanner sends HTTP HEAD for **both** matching `.signed.bdl.tgz` and `.unsigned.bdl.tgz` filenames on the same official CDN. It records every HTTP 200 variant and its real Content-Length in `files[].cdn`, a list of verified downloadable names. If both versions exist, both become distinct release assets; none are silently replaced. Unsupported variant names for other file types are not fabricated. The archive checks the actual gzip/tar bundle and embedded TiVo software version, and skips assets already present in GitHub Releases. Discovery does not hardcode firmware versions or D22-specific URLs.
+
+A complete November 29, 2026 audit of the 276 bundle manifest entries found **276 downloadable signed packages** and **zero downloadable unsigned packages**: the 59 declared unsigned entries were misnamed in their original manifests, while all 217 declared signed entries matched their actual CDN filenames. The scanner retests both forms on later runs, so a newly published counterpart can be discovered automatically. Previously verified variants remain in the catalog even if TiVo later removes their download, preserving evidence of the historical artifact and allowing the gap inventory to flag missing files.
 
 The server supports `Accept-Ranges: bytes` and returns HTTP 206 for valid byte ranges. The archive resumes dropped downloads from verified offsets rather than accepting partial files. No artificial per-run firmware count is imposed; the five-hour runtime wind-down remains the planned limit.
 
@@ -49,3 +54,18 @@ The historical `HServer` response captured in October 2026 contained `SW_LIST` l
 The scanner presently recovers what is publicly addressable under the **official static CDN**, including signed package alternatives. The still-missing `20.7.1.silver.B3-USF-11/GZkernel-Arr03-D69.cpio.gz` URL returns HTTP 404; the software's larger signed bundle is separately listed on the CDN, but no byte-equivalent standalone kernel URL has been verified. Other historical software branches may require a real firmware-bearing service assignment or a previously unknown distribution path. Such gaps are listed in [GAPS.md](GAPS.md), not guessed away.
 
 Firmware from community restore sites, extracted MFS dumps or a different TV manufacturer is always labeled as secondary evidence and must never be attributed to this official CDN.
+
+
+## Cross-hardware discovery
+
+The original discovery system only combined a firmware-version family with hardware suffixes previously seen in that *same family*. A cross-check of all hardware suffixes independently verified in the same major software generation produced **15 additional genuine `21.9.7` manifests**, for revisions `v8`, `v10`, `v12`, and `v16` and target suffixes `USC-11`, `USF-11`, `USH-11`, and `USJ-11` (not all revision/target combinations exist). Each of the 15 compressed manifests was downloaded from the original CDN, its SHA-256 retained, and its internal `version` header verified against the request path. These add **33 original firmware file listings** to the catalog.
+
+The daily discovery process now builds the set of observed target suffixes by major generation and checks existing and neighboring version revisions against those suffixes. It still requires the original `manifest.txt.gz` response to be real and internally consistent before adding a release. An additional **791 possible signed-bundle paths derived from known naming conventions but lacking a manifest** were checked and all returned HTTP 404; they were not added as valid firmware.
+
+## Neighboring firmware-family discovery
+
+TiVo's public static CDN also contains previously uncataloged **`21.9.6.v`** and **`20.7.1.RC`** firmware families. An evidence-driven probe of adjacent numeric version families retrieved and verified **46 more official gzip manifests**, covering 32 `21.9.6` target directories and 14 `20.7.1.RC` target directories. These add **118 firmware payload listings**. Combined with the 15 cross-hardware discoveries above, the archive reached a verified snapshot of **623 original manifests**, **85 base release versions**, and **1,603 firmware-file listings** on November 29, 2026. The repository's `data/catalog.json` is the authoritative live count.
+
+The daily scanner now derives neighboring numeric software families from positive version evidence, combines them with actual observed revision numbers and hardware targets, and validates each response against its embedded `version`. It also checks neighboring lettered variants when that release naming pattern has actually appeared. This is **not a hardcoded set of discovered release URLs**. Speculative 404 responses do not become confirmed version families; only validated manifests enter the catalog.
+
+A separate check of **1,012 candidate adjacent-lettered and earlier `21.9.5` manifest paths** returned 404 throughout; full revision expansion of the newly recovered `21.9.6` and `20.7.1.RC` families did not uncover further packages. These negative results do not prove other distribution paths or software channels never existed.

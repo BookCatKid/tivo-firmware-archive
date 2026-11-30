@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Discover and archive publicly available TiVo firmware."""
 import gzip
-import http.client
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -14,13 +14,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-import discover_legacy
-import discover_active
-import extract_remote
 import archive_inventory
+import discover_active
+import discover_legacy
+import extract_remote
 
 DATA = Path("data")
 CATALOG = DATA / "catalog.json"
@@ -94,15 +95,21 @@ def read(name, field):
     return json.loads((DATA / name).read_text())[field]
 
 
+def bundle_names(name):
+    for suffix in (".signed.bdl.tgz", ".unsigned.bdl.tgz"):
+        if name.endswith(suffix):
+            other = ".unsigned.bdl.tgz" if suffix == ".signed.bdl.tgz" else ".signed.bdl.tgz"
+            return (name, name.removesuffix(suffix) + other)
+    return (name,)
+
+
 def resolve_official_bundles(known, deadline):
     for record in known.values():
         for item in record["files"]:
-            if not item["name"].endswith(".unsigned.bdl.tgz") or item.get("cdn"):
+            candidates = bundle_names(item["name"])
+            if len(candidates) == 1:
                 continue
-            candidates = (
-                item["name"],
-                item["name"].removesuffix(".unsigned.bdl.tgz") + ".signed.bdl.tgz",
-            )
+            found = {entry["name"]: entry for entry in item.get("cdn", [])}
             for name in candidates:
                 check_time(deadline)
                 url = record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name)
@@ -115,9 +122,104 @@ def resolve_official_bundles(known, deadline):
                     if exc.code == 404:
                         continue
                     raise
-                item["cdn"] = {"name": name, "bytes": size}
-                print(f"Resolved official bundle: {record['version']} -> {name}", flush=True)
-                break
+                if name in found and found[name]["bytes"] != size:
+                    raise ValueError(f"Official CDN file changed size: {url}")
+                found[name] = {"name": name, "bytes": size}
+            if found:
+                item["cdn"] = [found[name] for name in candidates if name in found]
+
+
+def parse_manifest(version, url, compressed):
+    body = gzip.decompress(compressed).decode("ascii")
+    found = re.search(r"(?m)^version (\S+)$", body)
+    if not found or found.group(1) != version:
+        raise ValueError(f"Unexpected firmware manifest: {url}")
+    platforms = sorted({code for group in re.findall(
+        r"(?m)^([A-Z0-9]{3,4}(?:,[A-Z0-9]{3,4})*)\s+\{$", body
+    ) for code in group.split(",")})
+    files = []
+    for match in re.finditer(r"(?ms)^ {4}([^\s{}]+)\s+\{\s*\n(.*?)^ {4}\}", body):
+        name, block = match.groups()
+        if name == "manifest.txt.gz":
+            continue
+        fields = dict(re.findall(r"(?m)^\s+([a-z]+)\s+([^\s{}]+)", block))
+        item = {"name": name, "bytes": int(fields["xsize"]) if fields.get("xsize") else None}
+        source_digest = fields.get("sha")
+        if source_digest:
+            if re.fullmatch(r"[0-9a-fA-F]{64}", source_digest):
+                item["sha256_decompressed"] = source_digest.lower()
+            else:
+                item["manifest_digest"] = source_digest
+        files.append(item)
+    if not platforms or not files:
+        raise ValueError(f"Invalid firmware manifest: {url}")
+    return {
+        "version": version,
+        "manifest": url,
+        "manifest_sha256": hashlib.sha256(compressed).hexdigest(),
+        "platforms": platforms,
+        "files": files,
+    }
+
+
+def complete_manifest_hashes(known, deadline):
+    for record in known.values():
+        if record.get("manifest_sha256"):
+            continue
+        check_time(deadline)
+        with urllib.request.urlopen(record["manifest"], timeout=30) as response:
+            compressed = response.read()
+        verified = parse_manifest(record["version"], record["manifest"], compressed)
+        fields = ("name", "sha256_decompressed", "manifest_digest")
+        original_files = sorted(tuple(item.get(field) for field in fields)
+                                for item in record["files"])
+        verified_files = sorted(tuple(item.get(field) for field in fields)
+                                for item in verified["files"])
+        if original_files != verified_files or set(record["platforms"]) != set(verified["platforms"]):
+            raise ValueError(f"Official firmware manifest changed: {record['manifest']}")
+        record["manifest_sha256"] = verified["manifest_sha256"]
+
+
+def neighboring_family_candidates(known, probed):
+    families = set()
+    revisions = {}
+    targets = {}
+    for record in known.values():
+        base, target = record["version"].split("-", 1)
+        match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)([a-z]?)\.([A-Za-z]+)(\d+)", base)
+        if not match:
+            continue
+        major, minor, patch, letter, style, revision = match.groups()
+        family = (int(major), int(minor), int(patch), letter, style)
+        families.add(family)
+        revisions.setdefault((major, style), set()).add(int(revision))
+        targets.setdefault(major, set()).add(target)
+
+    neighbors = set()
+    lettered = {(major, minor, patch, style) for major, minor, patch, letter, style
+                in families if letter}
+    for major, minor, patch, letter, style in families:
+        for other in (patch - 1, patch + 1):
+            if other > 0:
+                neighbors.add((major, minor, other, letter, style))
+        if letter:
+            if letter == "a":
+                neighbors.add((major, minor, patch, "", style))
+            else:
+                neighbors.add((major, minor, patch, chr(ord(letter) - 1), style))
+            if letter < "z":
+                neighbors.add((major, minor, patch, chr(ord(letter) + 1), style))
+        elif (major, minor, patch, style) in lettered:
+            neighbors.add((major, minor, patch, "a", style))
+
+    candidates = set()
+    for major, minor, patch, letter, style in neighbors - families:
+        for revision in revisions.get((str(major), style), ()):
+            for target in targets.get(str(major), ()):
+                version = f"{major}.{minor}.{patch}{letter}.{style}{revision}-{target}"
+                if version not in known and version not in probed:
+                    candidates.add(version)
+    return sorted(candidates)
 
 
 def discover(deadline, probed):
@@ -132,11 +234,12 @@ def discover(deadline, probed):
             prefix, revision = match.groups()
             family = families.setdefault(prefix, {"frontier": 0, "targets": set()})
             family["frontier"] = max(family["frontier"], int(revision))
+    targets_by_major = {}
     for item in records:
         base, target = item["version"].split("-", 1)
-        match = re.fullmatch(r"(.*?)(\d+)", base)
-        if match:
-            families[match.group(1)]["targets"].add(target)
+        targets_by_major.setdefault(base.split(".", 1)[0], set()).add(target)
+    for prefix, family in families.items():
+        family["targets"].update(targets_by_major.get(prefix.split(".", 1)[0], set()))
 
     official = {}
     for url in json.loads((DATA / "official-versions.json").read_text()):
@@ -153,10 +256,6 @@ def discover(deadline, probed):
         updated = {**old, **official}
         if updated != old:
             evidence_file.write_text(json.dumps(updated, indent=2) + "\n")
-        targets_by_major = {}
-        for item in records:
-            major = item["version"].split(".", 1)[0]
-            targets_by_major.setdefault(major, set()).add(item["version"].split("-", 1)[1])
         for versions in official.values():
             for base in versions:
                 match = re.fullmatch(r"(.*?)(\d+)", base)
@@ -169,6 +268,7 @@ def discover(deadline, probed):
 
     source = records[0]["manifest"].rsplit("/", 2)[0] + "/"
     try:
+        complete_manifest_hashes(known, deadline)
         for prefix, family in sorted(families.items()):
             for number in range(1, family["frontier"] + 2):
                 for target in sorted(family["targets"]):
@@ -188,38 +288,36 @@ def discover(deadline, probed):
                         raise
                     with urllib.request.urlopen(url, timeout=30) as response:
                         compressed = response.read()
-                    body = gzip.decompress(compressed).decode("ascii")
-                    found = re.search(r"(?m)^version (\S+)$", body)
-                    if not found or found.group(1) != version:
-                        raise ValueError(f"Unexpected firmware manifest: {url}")
-                    platforms = sorted({code for group in re.findall(
-                        r"(?m)^([A-Z0-9]{3,4}(?:,[A-Z0-9]{3,4})*)\s+\{$", body
-                    ) for code in group.split(",")})
-                    files = []
-                    for match in re.finditer(r"(?ms)^ {4}([^\s{}]+)\s+\{\s*\n(.*?)^ {4}\}", body):
-                        name, block = match.groups()
-                        if name == "manifest.txt.gz":
-                            continue
-                        fields = dict(re.findall(r"(?m)^\s+([a-z]+)\s+([^\s{}]+)", block))
-                        item = {"name": name, "bytes": int(fields["xsize"]) if fields.get("xsize") else None}
-                        digest = fields.get("sha")
-                        if digest:
-                            if re.fullmatch(r"[0-9a-fA-F]{64}", digest):
-                                item["sha256_decompressed"] = digest.lower()
-                            else:
-                                item["manifest_digest"] = digest
-                        files.append(item)
-                    if not platforms or not files:
-                        raise ValueError(f"Invalid firmware manifest: {url}")
-                    known[version] = {
-                        "version": version,
-                        "manifest": url,
-                        "manifest_sha256": hashlib.sha256(compressed).hexdigest(),
-                        "platforms": platforms,
-                        "files": files,
-                    }
+                    known[version] = parse_manifest(version, url, compressed)
                     checked.discard(version)
-                    print(f"Discovered {version}: {len(files)} files", flush=True)
+                    print(f"Discovered {version}: {len(known[version]['files'])} files", flush=True)
+        adjacent = neighboring_family_candidates(known, probed)
+        if adjacent:
+            print(f"Checking {len(adjacent)} neighboring-family manifest candidates", flush=True)
+
+            def probe(version):
+                check_time(deadline)
+                url = f"{source}{version}/manifest.txt.gz"
+                try:
+                    with urllib.request.urlopen(
+                        urllib.request.Request(url, method="HEAD"), timeout=30
+                    ):
+                        pass
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 404:
+                        return version, None
+                    raise
+                with urllib.request.urlopen(url, timeout=30) as response:
+                    compressed = response.read()
+                return version, parse_manifest(version, url, compressed)
+
+            with ThreadPoolExecutor() as pool:
+                for version, record in pool.map(probe, adjacent):
+                    probed.add(version)
+                    if record is not None:
+                        known[version] = record
+                        checked.discard(version)
+                        print(f"Discovered adjacent family {version}: {len(record['files'])} files", flush=True)
         resolve_official_bundles(known, deadline)
     finally:
         updated = sorted(known.values(), key=lambda item: item["version"])
@@ -267,20 +365,24 @@ def download_file(url, response, path, expected, deadline):
                 raise ValueError(f"Source does not support correct download resumption: {url}")
 
 
-def verify_signed_bundle(path, expected_version):
+def verify_bundle(path, expected_version):
+    kind = "signed" if path.name.endswith(".signed.bdl.tgz") else "unsigned"
     with tarfile.open(path, "r|gz") as archive:
         entry = archive.next()
-        if entry is None or not entry.isfile() or not entry.name.endswith(".signed.bdl"):
-            raise ValueError(f"Not an original signed TiVo bundle: {path}")
+        if entry is None or not entry.isfile() or not entry.name.endswith(f".{kind}.bdl"):
+            raise ValueError(f"Invalid {kind} TiVo bundle: {path}")
         stream = archive.extractfile(entry)
         header = stream.read(128)
-        version = header[8:].split(b"\0", 1)[0].decode("ascii", "replace")
-        if not header.startswith(b"PX") or version != expected_version:
-            raise ValueError(f"Unexpected signed bundle version {version}: {path}")
+        if header.startswith(b"PX"):
+            version = header[8:].split(b"\0", 1)[0].decode("ascii", "replace")
+            if version != expected_version:
+                raise ValueError(f"Unexpected bundle version {version}: {path}")
+        elif kind == "signed":
+            raise ValueError(f"Unexpected signed bundle header: {path}")
         while stream.read(1024 * 1024):
             pass
         if archive.next() is not None:
-            raise ValueError(f"Unexpected additional signed bundle entries: {path}")
+            raise ValueError(f"Unexpected additional bundle entries: {path}")
 
 
 def releases_on_github():
@@ -466,8 +568,8 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     path, decompress=name.endswith((".gz", ".tgz"))
                 ) != item["sha256_decompressed"]:
                     raise ValueError(f"Firmware checksum mismatch: {url}")
-                if name.endswith(".signed.bdl.tgz"):
-                    verify_signed_bundle(path, name.split("--", 1)[0])
+                if name.endswith((".signed.bdl.tgz", ".unsigned.bdl.tgz")):
+                    verify_bundle(path, name.split("--", 1)[0])
                 if item.get("device"):
                     with zipfile.ZipFile(path) as package:
                         metadata = dict(line.split("=", 1) for line in
@@ -543,14 +645,15 @@ def archive_all(deadline, unavailable, checked_urls):
             name = item["name"]
             if Path(name).name != name:
                 raise ValueError(f"Invalid firmware filename: {name}")
-            cdn = item.get("cdn", {})
-            actual_name = cdn.get("name", name)
-            asset = f'{record["version"]}--{actual_name}'
-            entry = {**item, "bytes": cdn.get("bytes", item.get("bytes")),
-                     "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(actual_name)}
-            if name.startswith("GZroot-") and name.endswith(".ml.gz"):
-                entry.update(embedded_kind="dvr", source_id=asset)
-            files.append((asset, entry))
+            variants = item.get("cdn") or [{"name": name, "bytes": item.get("bytes")}]
+            for variant in variants:
+                actual_name = variant["name"]
+                asset = f'{record["version"]}--{actual_name}'
+                entry = {**item, "bytes": variant["bytes"],
+                         "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(actual_name)}
+                if name.startswith("GZroot-") and name.endswith(".ml.gz"):
+                    entry.update(embedded_kind="dvr", source_id=asset)
+                files.append((asset, entry))
 
     for base, downloads in sorted(groups.items()):
         check_time(deadline)

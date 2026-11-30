@@ -38,7 +38,7 @@ Host: `http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/`.
 | `SwSystem/9.3.2c.2016.09.10-1318-01-2-110/manifest.txt.gz` | 404 |
 | `SwSystem/3.0-01-1-000/manifest.txt.gz` | 404 |
 
-The 404s establish that the sampled older package names are not available under this modern directory grammar, **not** that all other historical servers and paths have been exhausted. GET requests for the bare `TIVO_US/`, `TIVO_US/static/`, and `TIVO_US/static/SwSystem/` directory URLs also return 404; the known CDN does not expose a browseable directory index. All 475 cataloged official manifest URLs use this one host.
+The 404s establish that the sampled older package names are not available under this modern directory grammar, **not** that all other historical servers and paths have been exhausted. GET requests for the bare `TIVO_US/`, `TIVO_US/static/`, and `TIVO_US/static/SwSystem/` directory URLs also return 404; the known CDN does not expose a browseable directory index. Verified original static-CDN manifest URLs in the current catalog use this same host; other TiVo service endpoints are distinct channels and have not been proven to offer an anonymous firmware directory.''
 
 ## New release family recovered November 29, 2026
 
@@ -50,7 +50,7 @@ Public device-version evidence led to the previously missing **21.10.1** softwar
 
 Using those observed versions and the **existing** TiVo static-CDN directory grammars, direct HEAD/GET validation recovered **78 additional gzip manifests** from builds `21.10.1.v8`, `v10`, `v11`, `v12`, `v13`, `v17`, and `v19`. Every manifest was decompressed, its internal `version` checked against its exact requested directory, and its artifact list parsed. They describe **198 firmware payloads** (kernels, root filesystems, installer utils, and operator bundles).
 
-The catalog now contains **553 verified manifests** across **67 base releases**, with **1,430 listed firmware payloads**. A manifest being accessible does not guarantee that every referenced package remains downloadable; actual preservation is tracked by GitHub Release assets. Public device reports for `20.7.5.RC42` and Virgin Media `20.12.1.RC12` were also checked against appropriate known directory suffixes but returned HTTP 404, so they have **not** been added as confirmed CDN content.
+At the time of that recovery the catalog had **553 verified manifests** across **67 base releases**, with **1,430 listed firmware payloads**. Subsequent independent cross-hardware and neighboring-family discovery expanded this to 623 verified manifests, 85 base releases, and 1,603 payload listings (November 29, 2026 snapshot). A manifest being accessible does not guarantee that every referenced package remains downloadable; actual preservation is tracked by GitHub Release assets. Public device reports for `20.7.5.RC42` and Virgin Media `20.12.1.RC12` were also checked against appropriate known directory suffixes but returned HTTP 404, so they have **not** been added as confirmed CDN content.
 
 ## Archive policy
 
@@ -69,3 +69,7 @@ A byte-for-byte SHA-256 sweep of **31 previously extracted official DVR rootfs a
 The verified Broadcom radio firmware includes five distinct `brcm20735` Intel HEX images and a sixth `brcm20704` image. All six were recovered from TiVo CDN rootfs packages and validated record-by-record, including Intel HEX checksums. They are separate from UEI remote firmware. The associated `platform/tvbin/rf4ceupdate` was inspected as an actual **9,812-byte 32-bit little-endian MIPS ELF executable**. Its imported system calls include `open`, `read`, `writev`, `select`, `tcflush`, and `tcsetattr`; its default UART device is `/dev/ttyACM0`. This provides a real serial flash/update path beyond superficial string scanning, but does **not** establish a public internet endpoint for obtaining additional images. Their exact bytes are already retained inside the full DVR rootfs archives.
 
 See [GAPS.md](GAPS.md), [adapter-firmware.md](adapter-firmware.md), and [CDN.md](CDN.md) for the distinction between UEI remote images, the six original Broadcom adapter images, newly recovered TiVo signed bundles, and remaining genuine gaps. Catalog files record exact hashes and original paths so identical bytes from different models are not mistaken for additional versions.
+
+## Expanded evidence-driven version search
+
+Cross-checking hardware targets across all verified releases within a major software generation uncovered 15 genuine `21.9.7` manifests missed by family-local target lists. Probing adjacent numeric software families against confirmed revision and hardware patterns recovered a further 46 genuine manifests from `21.9.6` and `20.7.1.RC`. Every recovered manifest was gzip-decompressed, its embedded `version` checked against the requested URL and its compressed SHA-256 recorded. The daily discovery pipeline now performs both searches without embedding individual version or device IDs. See [CDN.md](CDN.md).

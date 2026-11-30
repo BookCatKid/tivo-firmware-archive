@@ -4,7 +4,6 @@ import re
 import urllib.parse
 from pathlib import Path
 
-
 DATA = Path("data")
 LIMIT = 2 * 1024**3
 
@@ -39,11 +38,12 @@ def write(releases, unavailable):
         tag = "firmware-" + version.split("-", 1)[0]
         expect(tag, version + "--manifest.txt.gz", item["manifest"])
         for file in item["files"]:
-            cdn = file.get("cdn", {})
-            name = cdn.get("name", file["name"])
-            expect(tag, version + "--" + name,
-                   item["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name),
-                   cdn.get("bytes", file.get("bytes")))
+            variants = file.get("cdn") or [{"name": file["name"], "bytes": file.get("bytes")}]
+            for variant in variants:
+                name = variant["name"]
+                expect(tag, version + "--" + name,
+                       item["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name),
+                       variant["bytes"])
 
     for item in read("stream4k.json", "images"):
         expect(item["id"], item["name"], item["url"], item["bytes"])
