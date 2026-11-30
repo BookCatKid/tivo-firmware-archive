@@ -85,3 +85,29 @@ Evidence-driven revision discovery retrieved the previously uncataloged original
 The full **135,593,583-byte original unsigned bundle** was streamed directly from TiVo and SHA-1 checked: its manifest `0xAEBE9330E2CA89E4C4192BCF1E23F8664B47B092` equals the wire SHA-1 with each 32-bit word byte-reversed. No third-party download or guessed checksum was involved. A separate range download establishes that its inner container begins `PX2a`, but the string at offset +8 is the original **kernel build identifier**, not the `20.6.1a.RC11` release number. Therefore PX2a verification accepts a non-release build identifier **only when the exact original TiVo manifest SHA-1 passes**. For newer PX2a images carrying a release identity, the embedded version must still agree.
 
 The neighboring-revision scanner tested **767 additional `20.6.1a.RC1` through `RC64` directory/target combinations** across the twelve hardware targets independently documented by original TiVo 20.x manifests; all returned HTTP 404. That does not imply the entire 20.6.1a family never existed for other distribution channels. The main discovery loop now uses the largest independently observed revision for the same major software generation and revision kind (RC, v, V, etc.), so earlier families are automatically checked against their evidenced revision horizon, not merely the next revision after their local maximum.
+
+
+## Recovering the 2019 TiVo Experience 4.6 / 4.7 firmware families
+
+A major gap in the previous general discoverer was **minor-version transitions**: it explored nearby patches and lettered revisions but never tried the preceding or succeeding minor software version. The scanner now derives **minor ±1 and patch ±1 (including patch zero)** candidates for every verified software family, combining them only with release revisions and hardware targets already established by real TiVo manifests. Successful candidates must decompress to a valid original manifest whose internal version exactly matches the original CDN URL. The scanner keeps expanding from newly validated families until no additional release families are found, rather than stopping after the first hop or waiting for a manually supplied version.
+
+This directly recovered **61 authentic first-party manifests** from six previously absent release builds:
+
+| Release | Verified hardware-target manifests |
+| --- | ---: |
+| `21.9.1.v8` | 1 |
+| `21.9.1.v11` | 12 |
+| `21.9.1.v14` | 12 |
+| `21.9.1.v21` | 12 |
+| `21.9.2.v4` | 12 |
+| `21.9.2.v8` | 12 |
+
+These contribute **162 original firmware-file listings** across the two previously unrepresented software families. All 61 manifests were independently retrieved and SHA-256 fingerprinted. The **61 original `utils.tar.gz` packages were downloaded, checked against their own TiVo-manifest digests, decompressed as CPIO, and indexed** in `data/updater-evidence.json`. There are now **685 verified original manifest directories, 1,768 payload listings, and 685 indexed updater-utility packages** in the source catalogs.
+
+The newly recovered manifests reveal **21 additional downloadable signed bundles**. In particular, the six previously uncataloged `USD-11` D22 signed packages returned HTTP 200 with sizes around 212–213 MB each. Read-only byte-range inspection of **all 21 new signed bundles** confirmed **six `PX2a` and fifteen `PACK`** original containers; all six `PX2a` headers carry their precise internal release versions `21.9.1.v8/v11/v14/v21` and `21.9.2.v4/v8`, respectively. Their original manifests still list unavailable unsigned siblings; the generic signed/unsigned resolver finds the actual signed bytes automatically for every release. Across the complete catalog, **65 D22 signed bundles plus one genuine earlier unsigned D22 bundle** have been identified on the original CDN.
+
+The same read-only official-CDN investigation checked **15,360 evidence-derived neighboring software/target paths** beyond previously indexed manifests. Of these, 61 returned real, valid new manifests and **15,299 returned 404**; none reported network or parsing errors. Negative candidates are preserved in `data/checked.json` as evidence and the automatic job prioritizes unexplored paths first, while still revisiting earlier negatives on subsequent runs. This covers neighboring minor, patch, and lettered versions where supported by known TiVo release grammars; it is **not** evidence that authenticated HServer or previously unknown country/operator CDNs have been exhausted.
+
+All new original payloads enter the ordinary daily GitHub Releases archival workflow. A verified manifest or HTTP 200 is not equivalent to a completed GitHub Release upload.
+
+The daily archiver schedules every original manifest and payload independently and interleaves source work across verified software minor families, alongside Stream 4K/other eSTREAM4K operator OTAs, MFS software modules and restore images. The 685-manifest snapshot produces **2,628 distinct scheduled work items**, with **2,453 first-party original DVR manifest/payload files**, **two original Google Android OTAs**, 14 MFS model work groups and 159 restore images. The scheduling mechanism has no per-family limit and does not depend on which versions were recovered in this research. This is a verified scheduling test, **not proof that all those files have finished uploading**.

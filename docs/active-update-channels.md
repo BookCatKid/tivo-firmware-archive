@@ -42,9 +42,24 @@ Decompilation of `Nes_CoreService_Newest.apk` from the **same OTA** shows:
 - `UpdateWatcher` binds to Android `UpdateEngine`, but is connected to the `Sei800DTAidlService` class. The `http://aats.amlogic.com/amlota` constant in `UpdateEngineProperties` has no demonstrated callsite for the SEI400TV updater and is **not** evidence that this device gets its OTA there.
 - `RemoteOTA_TiVo.apk` updates the **Bluetooth remote**, sourcing `TV12A*.bin` from package assets or `/odm/etc/`, and does **not** discover system firmware. `Nes_Skyway` handles boot animation customization.
 
-The original Google OTA is delivered through Google's content-addressed `/packages/ota-api/package/<hash>.zip` endpoint. That endpoint does **not** expose an anonymous complete release index. For continued discovery, the archive checks public indexed OTA records **restricted to the exact SEI400TV identifier** and verifies that each discovered file is hosted by Google's official OTA service. Before an image is preserved, its ZIP CRCs, `pre-device`, build number (when available), file size, and source hash (when known) must match. The third-party index only provides URL evidence; it is not treated as an official firmware distribution service or complete history.
+The original Google OTA is delivered through Google's content-addressed `/packages/ota-api/package/<hash>.zip` endpoint. That endpoint does **not** expose an anonymous complete release index. The archive now traverses **all pages** in its verified eSTREAM4K-family OTA index and accepts related operator devices only when each original URL is on Google's already confirmed OTA host and its remotely inspected ZIP metadata independently matches the indexed device and actual build. The model names and update versions are never hardcoded. Before an image is preserved, its ZIP CRCs, `pre-device`, build number, file size, and original source hash (when known) must match. The third-party index only provides URL evidence; it is not treated as an official firmware distribution service or complete history.
 
 Sources: https://otachecker.com/ota/7 ; https://github.com/udhaykumarbala/cleanyourtv-app/issues/832
+
+## Breezeline eSTREAM4K operator OTA (SEI500ABB)
+
+The automated brand-wide index scan recovered an additional genuine Android TV firmware update, **Breezeline eSTREAM SEI500ABB build 6760**, with a separate device identity from TiVo's retail SEI400TV. Its original update ZIP is directly downloadable from Google's OTA distribution network:
+
+`https://android.googleapis.com/packages/ota-api/package/606b2e9f697ef53b4cf3d62764198ac03b4a0045.zip`
+
+- **830,227,894 bytes**, independently confirmed by Google's HTTP HEAD, with byte-range requests returning HTTP 206.
+- A remote ZIP-central-directory inspection retrieved the original `META-INF/com/android/metadata` entry without downloading the entire ZIP.
+- That entry establishes `pre-device=SEI500ABB`, `post-build-incremental=6760`, `post-sdk-level=29` (Android 10), and `post-security-patch-level=2023-07-05`. The `post-build` fingerprint is `eSTREAM4K/SEI500ABB/SEI500ABB:10/QTT8.201201.004/6760:user/release-keys`.
+- The OTA contains 25 ZIP entries, including `bootloader.img`, `boot.img`, `recovery.img`, `dt.img`, `dtbo.img`, `vbmeta.img`, and `system`, `product`, `vendor`, and `odm` block-update payloads.
+- Source index: https://otachecker.com/ota/1524 . The index's device fingerprint happens to mention incremental build `5330`; the actual original Google ZIP confirms **6760**. The archive uses the **ZIP metadata**, not the index fingerprint, for the saved software build.
+- The source is cataloged as `estream4k-1524` in `data/stream4k.json`. Its complete-file SHA-256 must be computed during the scheduled full preservation download; the local research validated metadata by verified byte-range reads, not by claiming to hold the entire ZIP.
+
+The daily `scripts/discover_active.py` process enumerates every page of the eSTREAM4K OTA index, derives the brand and model from real source records, checks Google's host and content length, then remotely opens each candidate ZIP with HTTP ranges to verify `pre-device` and `post-build-incremental`. New models and updates are automatically queued for the same full-download, ZIP validation, embedded firmware extraction, and GitHub Releases preservation path as the retail Stream 4K. Extraction incompatibilities are recorded as failures without mislabeling a different operator's OS as retail TiVo firmware.
 
 ## TiVo OS devices
 

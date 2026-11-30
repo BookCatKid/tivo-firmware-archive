@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 import os
@@ -5,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
@@ -102,6 +104,94 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(issue["status"], "corrupt")
         self.assertEqual(self.assets[issue["asset"]], b"updated official bytes")
         self.assertEqual(self.assets["official.bin"], b"original source")
+
+    def test_discovery_expands_through_multiple_verified_families(self):
+        base = "21.9.1.v1-840-6"
+        catalog = archive.DATA / "catalog.json"
+        catalog.write_text(json.dumps({"releases": [{
+            "version": base,
+            "manifest": f"https://original.example/SwSystem/{base}/manifest.txt.gz",
+            "manifest_sha256": "a" * 64,
+            "platforms": ["D69"],
+            "files": [{"name": "utils.tar.gz", "bytes": 10}],
+        }]}))
+        (archive.DATA / "checked.json").write_text("[]")
+        (archive.DATA / "official-versions.json").write_text("[]")
+        (archive.DATA / "updater-evidence.json").write_text('{"sources":{}}')
+
+        def fetch(request, timeout=30):
+            url = request.full_url if isinstance(request, urllib.request.Request) else request
+            version = url.split("/SwSystem/")[1].split("/")[0]
+            if version not in ("21.9.2.v1-840-6", "21.9.3.v1-840-6"):
+                raise urllib.error.HTTPError(url, 404, "not found", {}, None)
+
+            class Response:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args):
+                    return None
+
+                def read(self):
+                    body = (f"version {version}\nD69 {{\n    utils.tar.gz {{\n"
+                            "        xsize 10\n    }\n}\n")
+                    return gzip.compress(body.encode())
+
+            return Response()
+
+        with (
+            patch.object(archive, "CATALOG", catalog),
+            patch.object(archive.discover_historical, "inspect_mfs", return_value={"objects": []}),
+            patch.object(archive.discover_historical, "fingerprint_modules"),
+            patch.object(archive.discover_historical, "inspect_installers"),
+            patch.object(archive.discover_historical, "sources", return_value=([], [])),
+            patch.object(archive.discover_historical, "candidates", return_value=[]),
+            patch.object(archive, "resolve_official_bundles"),
+            patch.object(archive, "inspect_official_updaters"),
+            patch.object(urllib.request, "urlopen", side_effect=fetch),
+        ):
+            archive.discover(archive.time.monotonic() + 30, set())
+
+        releases = {item["version"] for item in json.loads(catalog.read_text())["releases"]}
+        self.assertIn("21.9.2.v1-840-6", releases)
+        self.assertIn("21.9.3.v1-840-6", releases)
+        self.assertIn("21.9.4.v1-840-6",
+                      json.loads((archive.DATA / "checked.json").read_text()))
+
+    def test_neighboring_minor_families_use_verified_hardware_targets(self):
+        record = {"version": "20.7.4.RC4-848-6"}
+        candidates = archive.neighboring_family_candidates({record["version"]: record}, set())
+        self.assertIn("20.6.4.RC4-848-6", candidates)
+        self.assertIn("20.8.4.RC4-848-6", candidates)
+        self.assertIn("20.7.3.RC4-848-6", candidates)
+        self.assertIn("20.7.5.RC4-848-6", candidates)
+
+    def test_large_release_groups_cannot_starve_other_software_families(self):
+        catalog = [
+            {"version": f"{base}-840-6", "manifest": f"https://example.org/{base}/manifest.txt.gz",
+             "files": [{"name": "utils.tar.gz", "bytes": 12}]}
+            for base in ("20.7.1.RC1", "20.7.2.RC1", "21.9.1.v1", "21.9.2.v1")
+        ]
+        captured = []
+        sources = {
+            "stream4k.json": [], "catalog.json": catalog,
+            "mfs-modules.json": [], "restores.json": [],
+        }
+        with (
+            patch.object(archive, "read", side_effect=lambda name, field: sources[name]),
+            patch.object(archive, "releases_on_github", return_value={}),
+            patch.object(archive.archive_inventory, "write"),
+            patch.object(archive, "archive", side_effect=lambda *args: captured.append(args)),
+        ):
+            archive.archive_all(archive.time.monotonic() + 30, {}, set())
+
+        self.assertEqual(
+            [task[0] for task in captured[:4]],
+            ["firmware-20.7.1.RC1", "firmware-21.9.1.v1",
+             "firmware-20.7.1.RC1", "firmware-21.9.1.v1"],
+        )
+        self.assertEqual(len(captured), 8)
+        self.assertTrue(all(len(task[3]) == 1 for task in captured))
 
     def test_every_category_gets_work_before_next_modern_release(self):
         sources = {

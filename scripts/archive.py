@@ -268,8 +268,11 @@ def neighboring_family_candidates(known, probed):
     lettered = {(major, minor, patch, style) for major, minor, patch, letter, style
                 in families if letter}
     for major, minor, patch, letter, style in families:
+        for other in (minor - 1, minor + 1):
+            if other >= 0:
+                neighbors.add((major, other, patch, letter, style))
         for other in (patch - 1, patch + 1):
-            if other > 0:
+            if other >= 0:
                 neighbors.add((major, minor, other, letter, style))
         if letter:
             if letter == "a":
@@ -430,6 +433,7 @@ def discover(deadline, probed):
                     version = f"{prefix}{number}-{target}"
                     if version not in known and version not in probed:
                         candidates.append(version)
+        candidates.sort(key=lambda version: version in checked)
         print(f"Checking {len(candidates)} known-family manifest candidates", flush=True)
         with ThreadPoolExecutor(max_workers=6) as pool:
             for version, record, failure in pool.map(probe_manifest, candidates):
@@ -437,14 +441,21 @@ def discover(deadline, probed):
                 if record:
                     print(f"Discovered {version}: {len(record['files'])} files", flush=True)
 
-        adjacent = neighboring_family_candidates(known, probed)
-        if adjacent:
+        while True:
+            adjacent = neighboring_family_candidates(known, probed)
+            adjacent.sort(key=lambda version: version in checked)
+            if not adjacent:
+                break
             print(f"Checking {len(adjacent)} neighboring-family manifest candidates", flush=True)
+            found = False
             with ThreadPoolExecutor(max_workers=6) as pool:
                 for version, record, failure in pool.map(probe_manifest, adjacent):
                     record_probe(version, record, failure)
                     if record:
+                        found = True
                         print(f"Discovered adjacent family {version}: {len(record['files'])} files", flush=True)
+            if not found:
+                break
         resolve_official_bundles(known, deadline, source_errors, probed)
         inspect_official_updaters(known, deadline)
     finally:
@@ -947,18 +958,30 @@ def archive_all(deadline, unavailable, checked_urls):
                     entry.update(embedded_kind="dvr", source_id=asset)
                 files.append((asset, entry))
 
+    official_by_family = {}
+    for base, downloads in sorted(groups.items()):
+        family = tuple(map(int, base.split(".")[:2]))
+        tasks = official_by_family.setdefault(family, [])
+        for download in downloads:
+            tasks.append((
+                f"firmware-{base}", f"TiVo firmware {base}",
+                "Official TiVo firmware downloaded directly from the distribution server.",
+                [download],
+            ))
+    official_work = [
+        task
+        for row in zip_longest(*(official_by_family[key] for key in sorted(official_by_family)))
+        for task in row if task is not None
+    ]
+
     work = (
         [
-            (item["id"], f'TiVo Stream 4K OTA {item["build"] or item["id"]}',
-             f'Official Google-hosted {item["device"]} OTA. Public source record: {item["source"]}',
+            (item["id"], f'eSTREAM4K OTA {item["device"]} {item["build"] or item["id"]}',
+             f'Original Google-hosted {item["device"]} OTA. Public source record: {item["source"]}',
              [(item["name"], item)])
             for item in read("stream4k.json", "images")
         ],
-        [
-            (f"firmware-{base}", f"TiVo firmware {base}",
-             "Official TiVo firmware downloaded directly from the distribution server.", downloads)
-            for base, downloads in sorted(groups.items())
-        ],
+        official_work,
         [
             (model["id"], f'Historical TiVo MFS: {model["model"]}',
              f'Third-party extracted software objects: {model["source"]}',
