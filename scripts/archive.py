@@ -17,6 +17,7 @@ from pathlib import Path
 CATALOG = Path("data/catalog.json")
 BASE = "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/"
 RESTORES = Path("data/restores.json")
+STREAM = Path("data/stream4k.json")
 RELEASE_FILE_LIMIT = 2 * 1024**3
 
 
@@ -28,8 +29,15 @@ def restores():
     return json.loads(RESTORES.read_text())["images"]
 
 
+def streams():
+    return json.loads(STREAM.read_text())["images"]
+
+
 def discover():
     known = {item["version"]: item for item in releases()}
+    checked_file = Path("data/checked.json")
+    checked = set(json.loads(checked_file.read_text())) if checked_file.exists() else set()
+    original = checked.copy()
     families = {}
     for name in known:
         base, target = name.split("-", 1)
@@ -44,7 +52,7 @@ def discover():
         for number in range(1, family["latest"] + 2):
             for target in sorted(family["targets"]):
                 name = f"{series}{number}-{target}"
-                if name in known:
+                if name in known or (name in checked and number <= family["latest"]):
                     continue
                 url = f"{BASE}{name}/manifest.txt.gz"
                 try:
@@ -55,6 +63,7 @@ def discover():
                             continue
                 except urllib.error.HTTPError as exc:
                     if exc.code == 404:
+                        checked.add(name)
                         continue
                     raise
 
@@ -102,6 +111,8 @@ def discover():
     updated = sorted(known.values(), key=lambda item: item["version"])
     if updated != releases():
         CATALOG.write_text(json.dumps({"releases": updated}, separators=(",", ":")) + "\n")
+    if checked != original:
+        checked_file.write_text(json.dumps(sorted(checked)) + "\n")
 
 
 def sha256(path, compressed=False):
@@ -114,6 +125,19 @@ def sha256(path, compressed=False):
 
 
 def archive(base):
+    if base.startswith("restores-"):
+        failures = []
+        for record in restores():
+            if record["id"][-1] == base[-1]:
+                try:
+                    archive(record["id"])
+                except Exception as exc:
+                    print(f'{record["id"]}: {exc}', flush=True)
+                    failures.append(record["id"])
+        if failures:
+            raise RuntimeError(f"Could not preserve: {', '.join(failures)}")
+        return
+
     repo = os.environ["GITHUB_REPOSITORY"]
     downloads = []
     if base.startswith("restore-"):
@@ -123,6 +147,12 @@ def archive(base):
         notes = f'Community restore/backup (not an official OTA): {record["url"]}'
         filename = re.sub(r"[^A-Za-z0-9._-]+", "-", record["name"])
         downloads.append((f"{base}--{filename}", record))
+    elif base.startswith("stream4k-"):
+        record = next(item for item in streams() if item["id"] == base)
+        tag = base
+        title = f'TiVo Stream 4K OTA {record["id"]}'
+        notes = f'Official Android OTA for {record["build"]}. Original source: {record["source"]}'
+        downloads.append((record["name"], record))
     else:
         tag = f"firmware-{base}"
         title = f"TiVo firmware {base}"
@@ -160,9 +190,48 @@ def archive(base):
         for asset, item in downloads:
             expected = item.get("bytes")
             if expected is not None and expected > RELEASE_FILE_LIMIT:
-                print(f"Exceeds GitHub Release file limit: {item['url']}", flush=True)
+                digest = hashlib.sha256()
+                with urllib.request.urlopen(item["url"], timeout=60) as source:
+                    remaining = expected
+                    index = 0
+                    while remaining:
+                        part_size = min(RELEASE_FILE_LIMIT // 2, remaining)
+                        part_name = f"{asset}.part{index:03d}"
+                        path = Path(temp) / part_name
+                        with path.open("wb") as out:
+                            left = part_size
+                            while left:
+                                block = source.read(min(1024 * 1024, left))
+                                if not block:
+                                    raise ValueError(f"Truncated download: {asset}")
+                                out.write(block)
+                                digest.update(block)
+                                left -= len(block)
+                        if part_name not in existing:
+                            subprocess.run(
+                                ["gh", "release", "upload", tag, str(path), "--repo", repo],
+                                check=True,
+                            )
+                            print(f"Archived {part_name}", flush=True)
+                        elif existing[part_name] != part_size:
+                            raise ValueError(f"Existing part has wrong size: {part_name}")
+                        path.unlink()
+                        remaining -= part_size
+                        index += 1
+                    if source.read(1):
+                        raise ValueError(f"Source grew since catalog entry: {asset}")
+                receipt = Path(temp) / f"{asset}.sha256"
+                receipt.write_text(f"{digest.hexdigest()}  {asset}\n")
+                if receipt.name not in existing:
+                    subprocess.run(
+                        ["gh", "release", "upload", tag, str(receipt), "--repo", repo],
+                        check=True,
+                    )
+                receipt.unlink()
                 continue
-            if asset in existing and (expected is None or existing[asset] == expected):
+            if asset in existing:
+                if expected is not None and existing[asset] != expected:
+                    raise ValueError(f"Existing release asset has a different size: {asset}")
                 continue
             path = Path(temp) / asset
             try:
@@ -185,8 +254,8 @@ def archive(base):
                 if actual != item["sha256_decompressed"]:
                     raise ValueError(f"Decompressed checksum mismatch: {asset}")
             subprocess.run(
-                ["gh", "release", "upload", tag, str(path), "--repo", repo,
-                 "--clobber"], check=True,
+                ["gh", "release", "upload", tag, str(path), "--repo", repo],
+                check=True,
             )
             print(f"Archived {asset} ({size} bytes)", flush=True)
             path.unlink()
@@ -197,8 +266,12 @@ if __name__ == "__main__":
         discover()
     elif command == "versions":
         bases = {item["version"].split("-", 1)[0] for item in releases()}
-        bases.update(item["id"] for item in restores() if item["bytes"] <= RELEASE_FILE_LIMIT)
-        print(json.dumps(sorted(bases)))
+        bases.update(f"restores-{digit}" for digit in "0123456789abcdef")
+        bases.update(item["id"] for item in streams())
+        selected = sys.argv[2] if len(sys.argv) > 2 else "all"
+        if selected != "all" and selected not in bases:
+            raise SystemExit(f"Unknown archive target: {selected}")
+        print(json.dumps(sorted(bases) if selected == "all" else [selected]))
     elif command == "archive":
         archive(sys.argv[2])
     else:

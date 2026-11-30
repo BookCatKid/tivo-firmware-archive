@@ -1,0 +1,12 @@
+{
+  "product": "Manhattan Aero (TiVo OS)",
+  "source": "https://manhattan-tv.com/support/aero/software-updates",
+  "distribution": "device-only; no public firmware-image URL established",
+  "versions": [
+    "v19.1021.153",
+    "v19.1021.201",
+    "v20.1182.97-evolution.23",
+    "v20.1182.97-evolution.30",
+    "v21.1368.78-evolution.26"
+  ]
+}

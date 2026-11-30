@@ -1,27 +1,35 @@
 # TiVo Firmware Archive
 
-Automated preservation of TiVo firmware. GitHub Actions downloads files **directly from their source URLs** and uploads them to [GitHub Releases](../../releases). No local firmware uploads.
+Automatically discovers and preserves TiVo firmware using GitHub-hosted runners. Sources are downloaded directly by [GitHub Actions](.github/workflows/archive.yml) and stored in [GitHub Releases](../../releases), never uploaded from a personal machine.
 
-## Catalog
+## Sources
 
-- **475** confirmed official firmware manifests spanning **60** base releases and **1,274** listed artifacts.
-- **158** separately identified historical community disk images/backups. **150** are below GitHub's 2 GiB per-asset limit; eight larger listings are retained as metadata only.
+| Source | Catalog | Preservation |
+| --- | ---: | --- |
+| Official TiVo DVR CDN | 475 verified manifests; 1,274 listed files | Original manifest, kernel, root, installer and bundle assets |
+| Historical public restore-image mirror | 159 listed archives | Community backups, separately labeled; large files split into reconstructable parts |
+| Google Android OTA (Stream 4K) | Full SEI400TV Android 10 / build 6068 | Original 923 MB Google-hosted OTA ZIP |
+| TiVo OS (Manhattan Aero) | Five published firmware versions | Release history only; no public image download established |
 
-The official manifests cover Roamio, Mini, BOLT, EDGE and several operator platforms. The community list adds historical Series 1–4 and other restore images. A listed artifact is not necessarily still downloadable; community disk backups are **not** official TiVo OTA packages.
+The Stream 4K Android 12 / build 1272 is documented in [data/stream4k.json](data/stream4k.json), but its OTA URL is still missing. TiVo OS firmware is generally delivered through OEM/device update channels.
 
-## Automation
+## Operation
 
-[One GitHub Actions workflow](.github/workflows/archive.yml) runs every day and can also be dispatched manually. It checks the known TiVo CDN naming patterns for new manifests, updates the catalog, then downloads and preserves missing firmware assets in separate jobs per release. It verifies recorded wire sizes, exact manifest hashes, and decompressed SHA-256 when present. Files already in Releases are skipped.
+A [daily workflow](.github/workflows/archive.yml) checks known TiVo CDN release patterns, scans the public historical image directory for additions, and checks Manhattan's TiVo OS release announcements. GitHub Actions then resumes missing Release assets without replacing completed downloads.
 
-The workflow is based on original TiVo research rather than a generic firmware crawler. It cannot infer an entirely new release-naming system, discover authenticated device-only updates, or overcome removed download URLs.
+Manual runs accept `target=all` or a target shown by `python3 scripts/archive.py versions`, such as `stream4k-6068`. Existing releases retain their original asset names. Files larger than GitHub's 2 GiB per-asset limit are streamed into 1 GiB parts with a complete-file SHA-256 receipt; concatenate the parts in numeric order to reconstruct the image.
 
-## Layout
+The workflow uses two simultaneous download jobs because the original large backfill hit GitHub's installation API rate limit. There is no test suite or third-party Python dependency.
 
-- `data/catalog.json`: verified official manifests and their files
-- `data/restores.json`: independently labeled historical restore-image listings
-- `scripts/archive.py`: discovery and preservation
-- `.github/workflows/archive.yml`: scheduled GitHub-hosted archive
+## Scope
 
-No third-party Python dependencies or test suite.
+- `data/catalog.json`: confirmed public TiVo OTA manifests, not a complete list of deployments
+- `data/restores.json`: third-party restore and disk backups, **not** original TiVo OTA updates
+- `data/stream4k.json`: recovered direct Android OTA and known missing builds
+- `data/tivo-os.json`: manufacturer-published TiVo OS versions without download claims
+- `scripts/archive.py`: official discovery, verification and GitHub Release preservation
+- `scripts/discover_other.py`: historical mirror and TiVo OS discovery
 
-**Independent project, unaffiliated with TiVo.** The MIT license covers the original tooling and metadata, not TiVo firmware or third-party images. All proprietary rights remain with their owners.
+The older Series 1–4 official update channel uses TiVo's device-specific HServer/SwModule system; there is no demonstrated public comprehensive index. Missing original OTAs are not substituted with community backups. No credentials, serial numbers or device activation requests are used.
+
+This independent project is not affiliated with TiVo. The MIT license covers original code and catalog work, **not** the proprietary firmware and third-party images.
