@@ -1,4 +1,4 @@
-name: discover and archive TiVo firmware
+name: discover and archive TiVo DVR firmware
 
 on:
   schedule:
@@ -29,9 +29,9 @@ jobs:
       - name: Check official TiVo firmware
         if: github.event_name == 'schedule'
         run: python3 scripts/archive.py discover
-      - name: Check historical images and TiVo OS
+      - name: Check historical TiVo images and software objects
         if: github.event_name == 'schedule'
-        run: python3 scripts/discover_other.py
+        run: python3 scripts/discover_legacy.py
       - name: Commit discovery results
         run: |
           if ! git diff --quiet -- data/ || [ -n "$(git ls-files --others --exclude-standard data/)" ]; then

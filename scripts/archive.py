@@ -17,7 +17,6 @@ from pathlib import Path
 CATALOG = Path("data/catalog.json")
 BASE = "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/"
 RESTORES = Path("data/restores.json")
-STREAM = Path("data/stream4k.json")
 MFS = Path("data/mfs-modules.json")
 RELEASE_FILE_LIMIT = 2 * 1024**3
 
@@ -28,10 +27,6 @@ def releases():
 
 def restores():
     return json.loads(RESTORES.read_text())["images"]
-
-
-def streams():
-    return json.loads(STREAM.read_text())["images"]
 
 
 def mfs_models():
@@ -152,12 +147,6 @@ def archive(base):
         notes = f'Community restore/backup (not an official OTA): {record["url"]}'
         filename = re.sub(r"[^A-Za-z0-9._-]+", "-", record["name"])
         downloads.append((f"{base}--{filename}", record))
-    elif base.startswith("stream4k-"):
-        record = next(item for item in streams() if item["id"] == base)
-        tag = base
-        title = f'TiVo Android TV OTA {record["device"]}'
-        notes = f'Official Android OTA for {record["build"]}. Original source: {record["source"]}'
-        downloads.append((record["name"], record))
     elif base.startswith("mfs-"):
         record = next(item for item in mfs_models() if item["id"] == base)
         tag = base
@@ -280,7 +269,6 @@ if __name__ == "__main__":
     elif command == "versions":
         bases = {item["version"].split("-", 1)[0] for item in releases()}
         bases.update(f"restores-{digit}" for digit in "0123456789abcdef")
-        bases.update(item["id"] for item in streams())
         bases.update(item["id"] for item in mfs_models())
         selected = sys.argv[2] if len(sys.argv) > 2 else "all"
         if selected != "all" and selected not in bases:
