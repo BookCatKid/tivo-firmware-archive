@@ -1,298 +1,427 @@
 #!/usr/bin/env python3
-"""Discover and preserve TiVo firmware from public distribution manifests."""
+"""Discover and archive publicly available TiVo firmware."""
 import gzip
 import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
-import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
-CATALOG = Path("data/catalog.json")
-BASE = "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/"
-RESTORES = Path("data/restores.json")
-MFS = Path("data/mfs-modules.json")
+import discover_legacy
+
+DATA = Path("data")
+CATALOG = DATA / "catalog.json"
+RESTORES = DATA / "restores.json"
+MFS = DATA / "mfs-modules.json"
+MISSING = DATA / "unavailable.json"
 RELEASE_FILE_LIMIT = 2 * 1024**3
+OFFICIAL_PAGES = (
+    "https://tivoidp.tivo.com/tivoCommunitySupport/articles/Knowledge/TiVo-Experience-4-Software-Version-Information",
+    "https://tivoidp.tivo.com/tivoCommunitySupport/articles/Knowledge/TiVo-Experience-3-Software-Version-Information",
+)
 
 
-def releases():
-    return json.loads(CATALOG.read_text())["releases"]
+class WindDown(Exception):
+    pass
 
 
-def restores():
-    return json.loads(RESTORES.read_text())["images"]
+class RateLimited(Exception):
+    pass
 
 
-def mfs_models():
-    return json.loads(MFS.read_text())["models"]
+def check_time(deadline):
+    if time.monotonic() >= deadline:
+        raise WindDown
 
 
-def discover():
-    known = {item["version"]: item for item in releases()}
-    checked_file = Path("data/checked.json")
-    checked = set(json.loads(checked_file.read_text())) if checked_file.exists() else set()
-    original = checked.copy()
+def github(*args):
+    result = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if result.returncode:
+        error = result.stderr or result.stdout
+        if "rate limit exceeded" in error.lower() or "secondary rate limit" in error.lower():
+            raise RateLimited(error)
+        raise RuntimeError(error)
+    return result.stdout
+
+
+def wait_for_quota(deadline):
+    try:
+        request = urllib.request.Request(
+            "https://api.github.com/rate_limit",
+            headers={
+                "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                "Accept": "application/vnd.github+json",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            reset = json.load(response)["resources"]["core"]["reset"]
+        seconds = max(reset - time.time() + 5, 5)
+    except (OSError, ValueError, KeyError):
+        seconds = 60
+    remaining = deadline - time.monotonic()
+    if remaining > 0:
+        print(f"GitHub API quota reached; resuming after reset in {seconds:.0f}s", flush=True)
+        time.sleep(min(seconds, remaining))
+
+
+def save_evidence(force=False):
+    changed = subprocess.run(
+        ["git", "status", "--porcelain", "--", "data"],
+        capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    if not changed or (not force and all(
+        line[3:] in ("data/checked.json", "data/unavailable.json") for line in changed
+    )):
+        return
+    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+    subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+    subprocess.run(["git", "add", "data/"], check=True)
+    subprocess.run(["git", "commit", "-m", "Update TiVo firmware source evidence"], check=True)
+    subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+
+
+def read(name, field):
+    return json.loads((DATA / name).read_text())[field]
+
+
+def discover(deadline, probed):
+    records = read("catalog.json", "releases")
+    known = {item["version"]: item for item in records}
+    checked = set(json.loads((DATA / "checked.json").read_text())) if (DATA / "checked.json").exists() else set()
     families = {}
-    for name in known:
-        base, target = name.split("-", 1)
-        match = re.fullmatch(r"(.*?(?:\.v|\.RC|\.V|\.B))(\d+)", base)
+    for version in set(known) | checked:
+        base = version.split("-", 1)[0]
+        match = re.fullmatch(r"(.*?)(\d+)", base)
         if match:
-            series, revision = match.groups()
-            family = families.setdefault(series, {"latest": 0, "targets": set()})
-            family["latest"] = max(family["latest"], int(revision))
-            family["targets"].add(target)
+            prefix, revision = match.groups()
+            family = families.setdefault(prefix, {"frontier": 0, "targets": set()})
+            family["frontier"] = max(family["frontier"], int(revision))
+    for item in records:
+        base, target = item["version"].split("-", 1)
+        match = re.fullmatch(r"(.*?)(\d+)", base)
+        if match:
+            families[match.group(1)]["targets"].add(target)
 
-    for series, family in sorted(families.items()):
-        for number in range(1, family["latest"] + 2):
-            for target in sorted(family["targets"]):
-                name = f"{series}{number}-{target}"
-                if name in known or (name in checked and number <= family["latest"]):
+    official = {}
+    for url in OFFICIAL_PAGES:
+        check_time(deadline)
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                body = response.read().decode("utf-8", "replace")
+            official[url] = sorted(set(re.findall(r"\b\d+\.\d+\.\d+[a-z]?\.(?:v|RC|V)\d+\b", body)))
+        except urllib.error.URLError as exc:
+            print(f"Official version page unavailable: {url} ({exc})", flush=True)
+    if official:
+        evidence_file = DATA / "official-versions.json"
+        old = json.loads(evidence_file.read_text()) if evidence_file.exists() else {}
+        updated = {**old, **official}
+        if updated != old:
+            evidence_file.write_text(json.dumps(updated, indent=2) + "\n")
+        targets_by_major = {}
+        for item in records:
+            major = item["version"].split(".", 1)[0]
+            targets_by_major.setdefault(major, set()).add(item["version"].split("-", 1)[1])
+        for versions in official.values():
+            for base in versions:
+                match = re.fullmatch(r"(.*?)(\d+)", base)
+                if not match:
                     continue
-                url = f"{BASE}{name}/manifest.txt.gz"
-                try:
-                    with urllib.request.urlopen(
-                        urllib.request.Request(url, method="HEAD"), timeout=30
-                    ) as response:
-                        if response.status != 200:
+                prefix, revision = match.groups()
+                group = families.setdefault(prefix, {"frontier": 0, "targets": set()})
+                group["frontier"] = max(group["frontier"], int(revision))
+                group["targets"].update(targets_by_major.get(base.split(".", 1)[0], set()))
+
+    source = records[0]["manifest"].rsplit("/", 2)[0] + "/"
+    try:
+        for prefix, family in sorted(families.items()):
+            for number in range(1, family["frontier"] + 2):
+                for target in sorted(family["targets"]):
+                    version = f"{prefix}{number}-{target}"
+                    if version in known or version in probed:
+                        continue
+                    check_time(deadline)
+                    probed.add(version)
+                    url = f"{source}{version}/manifest.txt.gz"
+                    try:
+                        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30):
+                            pass
+                    except urllib.error.HTTPError as exc:
+                        if exc.code == 404:
+                            checked.add(version)
                             continue
-                except urllib.error.HTTPError as exc:
-                    if exc.code == 404:
-                        checked.add(name)
-                        continue
-                    raise
-
-                compressed = urllib.request.urlopen(url, timeout=30).read()
-                body = gzip.decompress(compressed).decode("ascii")
-                version = re.search(r"(?m)^version (\S+)$", body)
-                if not version or version.group(1) != name:
-                    raise ValueError(f"Unexpected firmware manifest at {url}")
-
-                platforms = sorted({
-                    code
-                    for group in re.findall(
+                        raise
+                    with urllib.request.urlopen(url, timeout=30) as response:
+                        compressed = response.read()
+                    body = gzip.decompress(compressed).decode("ascii")
+                    found = re.search(r"(?m)^version (\S+)$", body)
+                    if not found or found.group(1) != version:
+                        raise ValueError(f"Unexpected firmware manifest: {url}")
+                    platforms = sorted({code for group in re.findall(
                         r"(?m)^([A-Z0-9]{3,4}(?:,[A-Z0-9]{3,4})*)\s+\{$", body
-                    )
-                    for code in group.split(",")
-                })
-                files = []
-                for match in re.finditer(
-                    r"(?ms)^ {4}([^\s{}]+)\s+\{\s*\n(.*?)^ {4}\}", body
-                ):
-                    filename, block = match.groups()
-                    if filename == "manifest.txt.gz":
-                        continue
-                    fields = dict(re.findall(r"(?m)^\s+([a-z]+)\s+([^\s{}]+)", block))
-                    item = {"name": filename, "bytes": int(fields["xsize"]) if fields.get("xsize") else None}
-                    digest = fields.get("sha")
-                    if digest:
-                        if re.fullmatch(r"[0-9a-fA-F]{64}", digest):
-                            item["sha256_decompressed"] = digest.lower()
-                        else:
-                            item["manifest_digest"] = digest
-                    files.append(item)
-                if not platforms or not files:
-                    raise ValueError(f"Unrecognized firmware manifest at {url}")
-
-                known[name] = {
-                    "version": name,
-                    "manifest": url,
-                    "manifest_sha256": hashlib.sha256(compressed).hexdigest(),
-                    "platforms": platforms,
-                    "files": files,
-                }
-                print(f"Discovered {name}: {len(files)} files", flush=True)
-
-    updated = sorted(known.values(), key=lambda item: item["version"])
-    if updated != releases():
-        CATALOG.write_text(json.dumps({"releases": updated}, separators=(",", ":")) + "\n")
-    if checked != original:
-        checked_file.write_text(json.dumps(sorted(checked)) + "\n")
+                    ) for code in group.split(",")})
+                    files = []
+                    for match in re.finditer(r"(?ms)^ {4}([^\s{}]+)\s+\{\s*\n(.*?)^ {4}\}", body):
+                        name, block = match.groups()
+                        if name == "manifest.txt.gz":
+                            continue
+                        fields = dict(re.findall(r"(?m)^\s+([a-z]+)\s+([^\s{}]+)", block))
+                        item = {"name": name, "bytes": int(fields["xsize"]) if fields.get("xsize") else None}
+                        digest = fields.get("sha")
+                        if digest:
+                            if re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+                                item["sha256_decompressed"] = digest.lower()
+                            else:
+                                item["manifest_digest"] = digest
+                        files.append(item)
+                    if not platforms or not files:
+                        raise ValueError(f"Invalid firmware manifest: {url}")
+                    known[version] = {
+                        "version": version,
+                        "manifest": url,
+                        "manifest_sha256": hashlib.sha256(compressed).hexdigest(),
+                        "platforms": platforms,
+                        "files": files,
+                    }
+                    checked.discard(version)
+                    print(f"Discovered {version}: {len(files)} files", flush=True)
+    finally:
+        updated = sorted(known.values(), key=lambda item: item["version"])
+        if updated != records:
+            CATALOG.write_text(json.dumps({"releases": updated}, separators=(",", ":")) + "\n")
+        checked_file = DATA / "checked.json"
+        if not checked_file.exists() or checked != set(json.loads(checked_file.read_text())):
+            checked_file.write_text(json.dumps(sorted(checked)) + "\n")
 
 
-def sha256(path, compressed=False):
-    digest = hashlib.sha256()
-    opener = gzip.open if compressed else open
+def digest(path, decompress=False):
+    result = hashlib.sha256()
+    opener = gzip.open if decompress else open
     with opener(path, "rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+            result.update(chunk)
+    return result.hexdigest()
 
 
-def archive(base, release_cache):
+def releases_on_github():
     repo = os.environ["GITHUB_REPOSITORY"]
-    downloads = []
-    if base.startswith("restore-"):
-        record = next(item for item in restores() if item["id"] == base)
-        tag = base
-        title = f'TiVo community restore: {record["name"]}'
-        notes = f'Community restore/backup (not an official OTA): {record["url"]}'
-        filename = re.sub(r"[^A-Za-z0-9._-]+", "-", record["name"])
-        downloads.append((f"{base}--{filename}", record))
-    elif base.startswith("mfs-"):
-        record = next(item for item in mfs_models() if item["id"] == base)
-        tag = base
-        title = f'Historical TiVo MFS software: {record["model"]}'
-        notes = f'Third-party extracted TiVo software objects, not an official OTA: {record["source"]}'
-        for item in record["files"]:
-            asset = re.sub(r"[^A-Za-z0-9._-]+", "-", record["model"] + "-" + item["name"])
-            downloads.append((asset, item))
-    else:
-        tag = f"firmware-{base}"
-        title = f"TiVo firmware {base}"
-        notes = "Firmware downloaded automatically from the official TiVo distribution CDN."
-        for record in releases():
-            if record["version"].split("-", 1)[0] != base:
-                continue
-            downloads.append((
-                f'{record["version"]}--manifest.txt.gz',
-                {"url": record["manifest"], "sha256_wire": record.get("manifest_sha256")},
-            ))
-            for item in record["files"]:
-                if Path(item["name"]).name != item["name"]:
-                    raise ValueError(f'Invalid filename: {item["name"]}')
-                downloads.append((
-                    f'{record["version"]}--{item["name"]}',
-                    {**item, "url": record["manifest"].rsplit("/", 1)[0] + "/" +
-                     urllib.parse.quote(item["name"])},
-                ))
+    output = github(
+        "api", "--paginate", f"repos/{repo}/releases?per_page=100",
+        "--jq", ".[] | {tag: .tag_name, assets: [.assets[] | {name, size}]} | @json",
+    )
+    return {
+        item["tag"]: {asset["name"]: asset["size"] for asset in item["assets"]}
+        for item in (json.loads(line) for line in output.splitlines())
+    }
 
-    existing = release_cache.get(tag, {})
+
+def archive(tag, title, notes, downloads, existing, deadline, unavailable, checked_urls):
+    repo = os.environ["GITHUB_REPOSITORY"]
+    assets = existing.get(tag, {})
 
     def upload(paths):
         if not paths:
             return
-        if tag not in release_cache:
-            subprocess.run(
-                ["gh", "release", "create", tag, "--repo", repo,
-                 "--title", title, "--notes", notes], check=True,
-            )
-            release_cache[tag] = existing
-        subprocess.run(
-            ["gh", "release", "upload", tag, *paths, "--repo", repo], check=True,
-        )
-        existing.update({Path(path).name: Path(path).stat().st_size for path in paths})
+        if tag not in existing:
+            github("release", "create", tag, "--repo", repo, "--title", title, "--notes", notes)
+            existing[tag] = assets
+        github("release", "upload", tag, *map(str, paths), "--repo", repo)
+        assets.update({path.name: path.stat().st_size for path in paths})
 
     with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as temp:
         pending = []
-        for asset, item in downloads:
-            expected = item.get("bytes")
-            if expected is not None and expected > RELEASE_FILE_LIMIT:
-                part_size = RELEASE_FILE_LIMIT // 2
-                parts = [(f"{asset}.part{i:03d}", min(part_size, expected - i * part_size))
-                         for i in range((expected + part_size - 1) // part_size)]
-                if all(existing.get(name) == size for name, size in parts) and (
-                    f"{asset}.sha256" in existing
-                ):
+        wrapping = False
+        for name, item in downloads:
+            if time.monotonic() >= deadline:
+                wrapping = True
+                break
+            url = item["url"]
+            if url in checked_urls:
+                continue
+            size = item.get("bytes")
+            part_size = RELEASE_FILE_LIMIT // 2
+            if size is not None and size > RELEASE_FILE_LIMIT:
+                parts = [(f"{name}.part{index:03d}", min(part_size, size - index * part_size))
+                         for index in range((size + part_size - 1) // part_size)]
+                if all(assets.get(part) == length for part, length in parts) and f"{name}.sha256" in assets:
                     continue
-                try:
-                    source = urllib.request.urlopen(item["url"], timeout=60)
-                except urllib.error.HTTPError as exc:
-                    if exc.code == 404:
-                        print(f"Missing from source: {item['url']}", flush=True)
-                        continue
+            elif name in assets:
+                if size is not None and assets[name] != size:
+                    raise ValueError(f"Archived file has unexpected size: {name}")
+                continue
+
+            try:
+                response = urllib.request.urlopen(url, timeout=60)
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
                     raise
-                digest = hashlib.sha256()
-                with source:
-                    remaining = expected
+                unavailable[url] = {"status": 404, "checked": datetime.now(timezone.utc).date().isoformat()}
+                checked_urls.add(url)
+                print(f"Source missing: {url}", flush=True)
+                continue
+            unavailable.pop(url, None)
+            if size is None and response.headers.get("Content-Length"):
+                size = int(response.headers["Content-Length"])
+            with response, tempfile.TemporaryDirectory(dir=temp) as scratch:
+                if size is not None and size > RELEASE_FILE_LIMIT:
+                    checksum = hashlib.sha256()
+                    remaining = size
                     index = 0
                     while remaining:
-                        part_size = min(RELEASE_FILE_LIMIT // 2, remaining)
-                        part_name = f"{asset}.part{index:03d}"
-                        path = Path(temp) / part_name
+                        check_time(deadline)
+                        count = min(part_size, remaining)
+                        path = Path(scratch) / f"{name}.part{index:03d}"
                         with path.open("wb") as out:
-                            left = part_size
+                            left = count
                             while left:
-                                block = source.read(min(1024 * 1024, left))
+                                block = response.read(min(1024 * 1024, left))
                                 if not block:
-                                    raise ValueError(f"Truncated download: {asset}")
+                                    raise ValueError(f"Truncated source: {url}")
                                 out.write(block)
-                                digest.update(block)
+                                checksum.update(block)
                                 left -= len(block)
-                        if part_name not in existing:
-                            upload([str(path)])
-                            print(f"Archived {part_name}", flush=True)
-                        elif existing[part_name] != part_size:
-                            raise ValueError(f"Existing part has wrong size: {part_name}")
-                        path.unlink()
-                        remaining -= part_size
+                        if path.name not in assets:
+                            upload([path])
+                        elif assets[path.name] != count:
+                            raise ValueError(f"Incorrect archived part size: {path.name}")
+                        remaining -= count
                         index += 1
-                    if source.read(1):
-                        raise ValueError(f"Source grew since catalog entry: {asset}")
-                receipt = Path(temp) / f"{asset}.sha256"
-                receipt.write_text(f"{digest.hexdigest()}  {asset}\n")
-                if receipt.name not in existing:
-                    upload([str(receipt)])
-                receipt.unlink()
-                continue
-            if asset in existing:
-                if expected is not None and existing[asset] != expected:
-                    raise ValueError(f"Existing release asset has a different size: {asset}")
-                continue
-            path = Path(temp) / asset
-            try:
-                with urllib.request.urlopen(item["url"], timeout=60) as source:
-                    with path.open("wb") as out:
-                        shutil.copyfileobj(source, out)
-            except urllib.error.HTTPError as exc:
-                if exc.code == 404:
-                    print(f"Missing from source: {item['url']}", flush=True)
+                    if response.read(1):
+                        raise ValueError(f"Source changed size: {url}")
+                    receipt = Path(scratch) / f"{name}.sha256"
+                    receipt.write_text(f"{checksum.hexdigest()}  {name}\n")
+                    if receipt.name not in assets:
+                        upload([receipt])
                     continue
-                raise
 
-            size = path.stat().st_size
-            if expected is not None and size != expected:
-                raise ValueError(f"Wrong download size for {asset}: {size}")
-            if item.get("sha256_wire") and sha256(path) != item["sha256_wire"]:
-                raise ValueError(f"Source checksum mismatch: {asset}")
-            if item.get("sha256_decompressed"):
-                actual = sha256(path, compressed=asset.endswith((".gz", ".tgz")))
-                if actual != item["sha256_decompressed"]:
-                    raise ValueError(f"Decompressed checksum mismatch: {asset}")
-            pending.append(str(path))
-            print(f"Verified {asset} ({size} bytes)", flush=True)
+                path = Path(scratch) / name
+                with path.open("wb") as out:
+                    while block := response.read(1024 * 1024):
+                        out.write(block)
+                        check_time(deadline)
+                if size is not None and path.stat().st_size != size:
+                    raise ValueError(f"Unexpected download size: {url}")
+                if item.get("sha256_wire") and digest(path) != item["sha256_wire"]:
+                    raise ValueError(f"Original manifest changed: {url}")
+                if item.get("sha256_decompressed") and digest(
+                    path, decompress=name.endswith((".gz", ".tgz"))
+                ) != item["sha256_decompressed"]:
+                    raise ValueError(f"Firmware checksum mismatch: {url}")
+                # Retain the verified file until the release upload completes.
+                target = Path(temp) / name
+                path.rename(target)
+                pending.append(target)
         upload(pending)
+        if wrapping:
+            raise WindDown
 
-def archive_all():
-    repo = os.environ["GITHUB_REPOSITORY"]
-    result = subprocess.run(
-        ["gh", "api", "--paginate", f"repos/{repo}/releases?per_page=100",
-         "--jq", ".[] | {tag: .tag_name, assets: [.assets[] | {name, size}]} | @json"],
-        capture_output=True, text=True, check=True,
-    )
-    existing = {}
-    for line in result.stdout.splitlines():
-        item = json.loads(line)
-        existing[item["tag"]] = {
-            asset["name"]: asset["size"] for asset in item["assets"]
-        }
-    targets = sorted({item["version"].split("-", 1)[0] for item in releases()})
-    targets += sorted(item["id"] for item in mfs_models())
-    targets += sorted(item["id"] for item in restores())
 
-    failed = []
-    for index, target in enumerate(targets, 1):
-        print(f"[{index}/{len(targets)}] {target}", flush=True)
+def archive_all(deadline, unavailable, checked_urls):
+    existing = releases_on_github()
+    groups = {}
+    for record in read("catalog.json", "releases"):
+        base = record["version"].split("-", 1)[0]
+        files = groups.setdefault(base, [])
+        files.append((
+            f'{record["version"]}--manifest.txt.gz',
+            {"url": record["manifest"], "sha256_wire": record["manifest_sha256"]},
+        ))
+        for item in record["files"]:
+            name = item["name"]
+            if Path(name).name != name:
+                raise ValueError(f"Invalid firmware filename: {name}")
+            files.append((
+                f'{record["version"]}--{name}',
+                {**item, "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name)},
+            ))
+
+    for base, downloads in sorted(groups.items()):
+        check_time(deadline)
+        print(f"Archiving official firmware {base}", flush=True)
         try:
-            archive(target, existing)
-        except subprocess.CalledProcessError:
+            archive(f"firmware-{base}", f"TiVo firmware {base}",
+                    "Official TiVo firmware downloaded directly from the distribution server.",
+                    downloads, existing, deadline, unavailable, checked_urls)
+        except (RateLimited, WindDown):
             raise
         except Exception as exc:
-            print(f"Failed {target}: {exc}", flush=True)
-            failed.append(target)
-    if failed:
-        raise RuntimeError(f"Failed to preserve {len(failed)} releases: {', '.join(failed)}")
+            print(f"Firmware {base}: {exc}", flush=True)
+
+    for model in read("mfs-modules.json", "models"):
+        check_time(deadline)
+        downloads = [(
+            re.sub(r"[^A-Za-z0-9._-]+", "-", model["model"] + "-" + item["name"]), item
+        ) for item in model["files"]]
+        try:
+            archive(model["id"], f'Historical TiVo MFS: {model["model"]}',
+                    f'Third-party extracted software objects: {model["source"]}',
+                    downloads, existing, deadline, unavailable, checked_urls)
+        except (RateLimited, WindDown):
+            raise
+        except Exception as exc:
+            print(f'Historical MFS {model["model"]}: {exc}', flush=True)
+
+    for item in read("restores.json", "images"):
+        check_time(deadline)
+        name = re.sub(r"[^A-Za-z0-9._-]+", "-", item["name"])
+        try:
+            archive(item["id"], f'TiVo restore image: {item["name"]}',
+                    f'Community backup, not an official OTA: {item["url"]}',
+                    [(f'{item["id"]}--{name}', item)], existing, deadline, unavailable, checked_urls)
+        except (RateLimited, WindDown):
+            raise
+        except Exception as exc:
+            print(f'Restore {item["name"]}: {exc}', flush=True)
+
+
+def main():
+    deadline = time.monotonic() + 5 * 60 * 60
+    probed = set()
+    checked_urls = set()
+    unavailable = json.loads(MISSING.read_text()) if MISSING.exists() else {}
+    try:
+        cycle = 0
+        while True:
+            check_time(deadline)
+            cycle += 1
+            print(f"Discovery and preservation cycle {cycle}", flush=True)
+            try:
+                discover(deadline, probed)
+            except WindDown:
+                raise
+            except Exception as exc:
+                print(f"Official discovery failed: {exc}", flush=True)
+            try:
+                check_time(deadline)
+                discover_legacy.main()
+            except WindDown:
+                raise
+            except Exception as exc:
+                print(f"Historical discovery failed: {exc}", flush=True)
+            save_evidence()
+            try:
+                archive_all(deadline, unavailable, checked_urls)
+            except RateLimited:
+                MISSING.write_text(json.dumps(unavailable, separators=(",", ":")) + "\n")
+                save_evidence(force=True)
+                wait_for_quota(deadline)
+            finally:
+                if unavailable != (json.loads(MISSING.read_text()) if MISSING.exists() else {}):
+                    MISSING.write_text(json.dumps(unavailable, separators=(",", ":")) + "\n")
+                save_evidence()
+    except WindDown:
+        print("Five-hour archive window reached; committing evidence and wrapping up", flush=True)
+    finally:
+        if unavailable != (json.loads(MISSING.read_text()) if MISSING.exists() else {}):
+            MISSING.write_text(json.dumps(unavailable, separators=(",", ":")) + "\n")
+        save_evidence(force=True)
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "discover":
-        discover()
-    elif sys.argv[1] == "archive":
-        archive_all()
-    else:
-        raise SystemExit(f"Unknown command: {sys.argv[1]}")
+    main()

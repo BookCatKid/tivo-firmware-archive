@@ -1,29 +1,22 @@
 # TiVo Firmware Archive
 
-Preserves TiVo DVR firmware through GitHub Actions. GitHub-hosted runners download files directly from their sources and upload them to [GitHub Releases](../../releases); no local firmware uploads.
+Automatically discovers and preserves TiVo firmware on [GitHub Releases](../../releases), downloading directly from official TiVo sources and independently labeled historical backups. No manual uploads.
 
 ## Sources
 
-| Source | Contents |
-| --- | --- |
-| [TiVo's official static CDN](data/catalog.json) | 553 verified manifests across 67 base releases, listing 1,430 firmware payloads for Roamio, Mini, BOLT, EDGE and operator DVRs |
-| [Historical restore images](data/restores.json) | 159 community disk backups, kept separate from official update packages |
-| [Historical MFS modules](data/mfs-modules.json) | 102 extracted `SwSystem`/`SwModule` objects from 14 older TiVo device dumps |
-
-The official packages use `http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/<version-target>/`. The two verified directory grammars are described in [update-channel research](docs/update-channels.md). Older Series 1–4 software uses an HServer/MFS delivery mechanism; its original update images are **not** known to be exposed on the modern CDN. Community restorations are not substitutes for original OTA updates.
+- [Official TiVo DVR firmware](data/catalog.json): verified public manifests and firmware payloads, continually discovered.
+- [Historical restore images](data/restores.json): public community backups, separate from official OTA packages.
+- [Extracted TiVo MFS modules](data/mfs-modules.json): historical software objects recovered from device dumps.
+- [Update-channel research](docs/update-channels.md): verified service behavior and distribution URLs.
 
 ## Automation
 
-The [daily workflow](.github/workflows/archive.yml) uses a single job to discover releases, save new catalog entries, and archive every missing file sequentially. A manual dispatch runs the same complete workflow without requiring a target selection. It resumes existing GitHub Releases and verifies manifest hashes, file sizes, and decompressed SHA-256 checksums where available.
+**One daily GitHub Actions job** runs at 05:17 UTC. It repeatedly discovers more releases, commits the evidence, and archives missing files. It winds down after five hours to finish ahead of GitHub's six-hour job limit. There are no per-run download, discovery, or release-count caps.
 
-Large images are streamed into numbered parts with a complete-file SHA-256 receipt; reconstruct by concatenating the parts in order.
+Discovery reads TiVo's official software-information pages and learns firmware version and hardware-target patterns from previously verified CDN manifests. It probes missing and future revisions and scans public historical TiVo sources. Confirmed manifests, attempted-but-missing directories, and unavailable downloads are recorded in the repository.
 
-The archive uses only Python's standard library and the GitHub CLI on runners. No test suite.
+Firmware downloads run sequentially on GitHub's machines; existing Release assets are skipped. If GitHub exhausts its API quota, the runner waits for reset and resumes during the same five-hour window. Oversized source files are split into numbered Release assets with a whole-file SHA-256 receipt.
 
-## Files
+Historical Series 1–4 HServer/MFS updates are not all publicly enumerable, so community backups are never mislabeled as official OTAs. This is an independent project, not affiliated with TiVo. The MIT license applies to the original tools, not TiVo or third-party firmware.
 
-- `scripts/archive.py`: official manifest discovery and source-to-Release preservation
-- `scripts/discover_legacy.py`: historical TiVo backup and MFS software discovery
-- `data/`: source catalogs and verified manifest metadata
-
-This is an independent preservation project, unaffiliated with TiVo. The MIT license covers original tooling and metadata, **not** proprietary TiVo firmware or third-party images.
+No test suite or third-party Python dependencies.

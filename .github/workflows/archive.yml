@@ -1,38 +1,18 @@
-name: discover and archive TiVo DVR firmware
+name: Archive TiVo firmware
 
 on:
   schedule:
     - cron: '17 5 * * *'
-  workflow_dispatch:
 
 permissions:
   contents: write
-
-concurrency:
-  group: tivo-firmware-archive
-  cancel-in-progress: false
 
 jobs:
   archive:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: main
-      - name: Discover firmware
-        run: |
-          python3 scripts/archive.py discover
-          python3 scripts/discover_legacy.py
-      - name: Save discoveries
-        run: |
-          if ! git diff --quiet -- data/ || [ -n "$(git ls-files --others --exclude-standard data/)" ]; then
-            git config user.name github-actions[bot]
-            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-            git add data/
-            git commit -m "Update TiVo firmware source catalog"
-            git push origin HEAD:main
-          fi
-      - name: Preserve missing firmware
+      - name: Discover and preserve firmware
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/archive.py archive
+        run: python3 scripts/archive.py
