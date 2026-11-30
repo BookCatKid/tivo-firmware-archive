@@ -330,7 +330,7 @@ def archive_all(deadline, unavailable, checked_urls):
         files = groups.setdefault(base, [])
         files.append((
             f'{record["version"]}--manifest.txt.gz',
-            {"url": record["manifest"], "sha256_wire": record["manifest_sha256"]},
+            {"url": record["manifest"], "sha256_wire": record.get("manifest_sha256")},
         ))
         for item in record["files"]:
             name = item["name"]
