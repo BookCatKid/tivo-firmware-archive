@@ -7,7 +7,9 @@ Automatically discovers and preserves TiVo firmware on [GitHub Releases](../../r
 - [Official TiVo DVR firmware](data/catalog.json): verified public manifests and firmware payloads, continually discovered.
 - [Historical restore images](data/restores.json): public community backups, separate from official OTA packages.
 - [Extracted TiVo MFS modules](data/mfs-modules.json): historical software objects recovered from device dumps.
-- [Update-channel research](docs/update-channels.md): verified service behavior and distribution URLs.
+- [TiVo Stream 4K](data/stream4k.json): verified Google-hosted OTA packages for the exact SEI400TV device, with ZIP/device/build validation.
+- [TiVo OS](data/tivo-os.json): officially documented Manhattan Aero release versions; firmware downloads are not yet publicly accessible.
+- [Update-channel research](docs/update-channels.md): verified DVR service behavior and distribution URLs; [active-device reverse engineering](docs/active-update-channels.md) covers extracted Android OTA partitions and updater code.
 
 ## Automation
 

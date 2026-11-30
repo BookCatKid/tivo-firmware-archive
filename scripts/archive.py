@@ -11,10 +11,12 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 import discover_legacy
+import discover_active
 
 DATA = Path("data")
 CATALOG = DATA / "catalog.json"
@@ -313,6 +315,17 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     path, decompress=name.endswith((".gz", ".tgz"))
                 ) != item["sha256_decompressed"]:
                     raise ValueError(f"Firmware checksum mismatch: {url}")
+                if item.get("device"):
+                    with zipfile.ZipFile(path) as package:
+                        metadata = dict(line.split("=", 1) for line in
+                                        package.read("META-INF/com/android/metadata").decode().splitlines()
+                                        if "=" in line)
+                        if package.testzip():
+                            raise ValueError(f"Invalid Android OTA ZIP: {url}")
+                    if metadata.get("pre-device") != item["device"]:
+                        raise ValueError(f"OTA device mismatch: {url}")
+                    if item.get("build") and metadata.get("post-build-incremental") != item["build"]:
+                        raise ValueError(f"OTA build mismatch: {url}")
                 # Retain the verified file until the release upload completes.
                 target = Path(temp) / name
                 path.rename(target)
@@ -324,6 +337,12 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
 
 def archive_all(deadline, unavailable, checked_urls):
     existing = releases_on_github()
+    for item in read("stream4k.json", "images"):
+        check_time(deadline)
+        print(f'Archiving TiVo Stream 4K {item["id"]}', flush=True)
+        archive(item["id"], f'TiVo Stream 4K OTA {item["build"] or item["id"]}',
+                f'Official Google-hosted SEI400TV OTA. Public source record: {item["source"]}',
+                [(item["name"], item)], existing, deadline, unavailable, checked_urls)
     groups = {}
     for record in read("catalog.json", "releases"):
         base = record["version"].split("-", 1)[0]
@@ -397,13 +416,14 @@ def main():
                 raise
             except Exception as exc:
                 print(f"Official discovery failed: {exc}", flush=True)
-            try:
-                check_time(deadline)
-                discover_legacy.main()
-            except WindDown:
-                raise
-            except Exception as exc:
-                print(f"Historical discovery failed: {exc}", flush=True)
+            for scan in (discover_legacy.main, discover_active.main):
+                try:
+                    check_time(deadline)
+                    scan()
+                except WindDown:
+                    raise
+                except Exception as exc:
+                    print(f"{scan.__module__} discovery failed: {exc}", flush=True)
             save_evidence()
             try:
                 archive_all(deadline, unavailable, checked_urls)

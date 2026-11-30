@@ -1,0 +1,59 @@
+# Active TiVo firmware update channels
+
+Research verified November 29, 2026. These are distinct update systems. Do not mix firmware for different device identifiers, retailers, or OEM TVs.
+
+## TiVo Stream 4K (SEI400TV)
+
+**Recovered official firmware:** Android TV 10, build `6068`, dated November 28, 2022. Original Google OTA URL:
+
+`https://android.googleapis.com/packages/ota-api/package/6f3e692791c980d904c0e16bb600065c6a231b13.zip`
+
+- Exact compressed ZIP size: **923,406,636 bytes**
+- SHA-256: `31f670651357a112772b2a370a73125cbee64e7464e3317011a4f3c77d25fb`
+- OTA metadata: `ota-type=BLOCK`, `pre-device=SEI400TV`, `post-build-incremental=6068`, Android 10 security patch 2022-11-05
+- The OTA ZIP was downloaded and its recovery script and filesystem partitions were extracted and inspected on the local workstation. No binaries or extraction work directories were committed.
+- Version `1272` (Android 12, fingerprint `eSTREAM4K/SEI400TV/SEI400TV:12/SC/1272:user/release-keys`) was observed on physical devices in October/November 2026, but **its download URL remains unknown**.
+
+### Update installation, established from the actual binary package
+
+The OTA's `META-INF/com/google/android/updater-script` checks the current build timestamp, then uses a **three-stage recovery process**, not a generic APK installation:
+
+1. Stage one installs `recovery-P.img` and reboots into recovery.
+2. Stage two writes `bootloader.img`, `dt.img`, and the normal recovery image, then reboots into recovery again.
+3. The final stage updates dynamic partition metadata, applies `product.new.dat.br`, `vendor.new.dat.br`, `system.new.dat.br` and `odm.new.dat.br` using `block_image_update`, and writes boot, DTBO, logo, recovery, and AVB metadata.
+
+The system block transfer list has 205,126 4 KiB blocks. Its Brotli-compressed partition was reconstructed into a valid **840,196,096-byte ext4 filesystem**, and the vendor/product partitions were separately reconstructed. `system/ota_config` contains:
+
+```ini
+customerid=FEF2C4
+rlsdate=20221128222030
+version=v10.4.6068
+productname=SEI400TV
+customername=SF001
+machinetype=SN8BAB
+```
+
+Decompilation of `Nes_CoreService_Newest.apk` from the **same OTA** shows:
+
+- `ClearDataForGotaFun` checks available storage for a `SEI400TV` Google OTA, then opens the Android `android.settings.SYSTEM_UPDATE_SETTINGS` activity.
+- `NotificationUtil` monitors notifications tagged `com.google.android.gms.update.control.NotificationControl`. This identifies the **Google OTA (GOTA)** integration on the retail Stream 4K.
+- `UpdateWatcher` binds to Android `UpdateEngine`, but is connected to the `Sei800DTAidlService` class. The `http://aats.amlogic.com/amlota` constant in `UpdateEngineProperties` has no demonstrated callsite for the SEI400TV updater and is **not** evidence that this device gets its OTA there.
+- `RemoteOTA_TiVo.apk` updates the **Bluetooth remote**, sourcing `TV12A*.bin` from package assets or `/odm/etc/`, and does **not** discover system firmware. `Nes_Skyway` handles boot animation customization.
+
+The archived Google OTA is delivered through Google's content-addressed `/packages/ota-api/package/<hash>.zip` endpoint. That endpoint does **not** expose an anonymous complete release index. For continued discovery, the archive checks public indexed OTA records **restricted to the exact SEI400TV identifier** and verifies that each discovered file is hosted by Google's official OTA service. Before an image is preserved, its ZIP CRCs, `pre-device`, build number (when available), file size, and source hash (when known) must match. The third-party index only provides URL evidence; it is not treated as an official firmware distribution service or complete history.
+
+Sources: https://otachecker.com/ota/7 ; https://github.com/udhaykumarbala/cleanyourtv-app/issues/832
+
+## TiVo OS devices
+
+**Manhattan Aero** is still receiving over-the-air TiVo OS updates; the manufacturer's latest documented release is `v21.1368.78-evolution.26` (November 19, 2026). Earlier recorded builds include `v19.1021.153`, `v19.1021.201`, `v20.1182.97-evolution.23` and `v20.1182.97-evolution.30`.
+
+The official Manhattan support page specifies **internet-only updates** and does not supply a public firmware image. A daily evidence scraper records these versions. **No TiVo OS executable image has been obtained from this OEM**; therefore the TV's update client has not been binary-reverse-engineered. There is no verified direct OTA URL to archive.
+
+Other TiVo OS smart TVs (including certain Sharp and Panasonic models) have vendor-specific updates. We found no verified downloadable TiVo OS image from the public manufacturer support pages. Firmware from an unrelated Vestel, Panasonic Fire TV, or Android TV model must not be mistaken for TiVo OS.
+
+Official source: https://manhattan-tv.com/support/aero/software-updates
+
+## DVRs, Mini, and operators
+
+DVR firmware uses a different TiVo HServer/static-CDN architecture. See [update-channels.md](update-channels.md). The archive's existing discovery probes verified TiVo manifest naming patterns and retains the original payload hashes. For old DVR generations, HServer service-directed updates are not anonymously enumerable from a device binary alone.
