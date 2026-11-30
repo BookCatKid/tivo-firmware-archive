@@ -50,6 +50,8 @@ Sources: https://otachecker.com/ota/7 ; https://github.com/udhaykumarbala/cleany
 
 **Manhattan Aero** is still receiving over-the-air TiVo OS updates; the manufacturer's latest documented release is `v21.1368.78-evolution.26` (November 19, 2026). Earlier recorded builds include `v19.1021.153`, `v19.1021.201`, `v20.1182.97-evolution.23` and `v20.1182.97-evolution.30`.
 
+Older Manhattan Aero firmware versions `v18.905.107-ng` (March 2026), `v18.905.125-ng` (May 2026) and the early v19 rollout `v19.1021.142` (May 2026) are supported by contemporary device-owner reports, but are **not** in the manufacturer-published release-history list. They are tracked separately in `data/tivo-os.json` as reported evidence, not as verified OTA files. Sources: https://www.avforums.com/threads/manhattan-aero-4k-freely-streamer.2547008/page-16 ; https://www.avforums.com/threads/manhattan-aero-4k-freely-streamer.2547008/page-25 ; https://forums.digitalspy.com/discussion/comment/108017200 .
+
 The official Manhattan support page specifies **internet-only updates** and does not supply a public firmware image. A daily evidence scraper records these versions. **No TiVo OS executable image has been obtained from this OEM**; therefore the TV's update client has not been binary-reverse-engineered. There is no verified direct OTA URL to archive.
 
 Other TiVo OS smart TVs (including certain Sharp and Panasonic models) have vendor-specific updates. We found no verified downloadable TiVo OS image from the public manufacturer support pages. Firmware from an unrelated Vestel, Panasonic Fire TV, or Android TV model must not be mistaken for TiVo OS.

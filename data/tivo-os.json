@@ -6,5 +6,22 @@
     "v20.1182.97-evolution.23",
     "v20.1182.97-evolution.30",
     "v21.1368.78-evolution.26"
+  ],
+  "reported_older_versions": [
+    {
+      "version": "v18.905.107-ng",
+      "source": "https://www.avforums.com/threads/manhattan-aero-4k-freely-streamer.2547008/page-16",
+      "evidence": "Manhattan Aero device owner, March 11 2026"
+    },
+    {
+      "version": "v18.905.125-ng",
+      "source": "https://www.avforums.com/threads/manhattan-aero-4k-freely-streamer.2547008/page-25",
+      "evidence": "Manhattan Aero device owner, May 27 2026"
+    },
+    {
+      "version": "v19.1021.142",
+      "source": "https://forums.digitalspy.com/discussion/comment/108017200",
+      "evidence": "Manhattan Aero reported early rollout, May 13 2026"
+    }
   ]
 }
