@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+      - name: Verify archive behavior
+        run: python3 -m unittest discover -s tests
       - name: Discover and preserve firmware
         env:
           GH_TOKEN: ${{ github.token }}

@@ -16,6 +16,7 @@ import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from itertools import zip_longest
 from pathlib import Path
 
 import archive_inventory
@@ -105,16 +106,21 @@ def bundle_names(name):
     return (name,)
 
 
-def resolve_official_bundles(known, deadline):
+def resolve_official_bundles(known, deadline, errors=None, probed=None):
+    if errors is None:
+        errors = {}
     for record in known.values():
         for item in record["files"]:
             candidates = bundle_names(item["name"])
             if len(candidates) == 1:
                 continue
             found = {entry["name"]: entry for entry in item.get("cdn", [])}
+            changed = item.get("cdn_changed", {})
             for name in candidates:
                 check_time(deadline)
                 url = record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name)
+                if probed is not None and url in probed:
+                    continue
                 try:
                     with urllib.request.urlopen(
                         urllib.request.Request(url, method="HEAD"), timeout=30
@@ -122,13 +128,31 @@ def resolve_official_bundles(known, deadline):
                         size = int(response.headers["Content-Length"])
                 except urllib.error.HTTPError as exc:
                     if exc.code == 404:
+                        errors.pop(url, None)
+                        changed.pop(name, None)
+                        if probed is not None:
+                            probed.add(url)
                         continue
-                    raise
+                    errors[url] = str(exc)
+                    continue
+                except (OSError, ValueError) as exc:
+                    errors[url] = str(exc)
+                    continue
+                errors.pop(url, None)
+                if probed is not None:
+                    probed.add(url)
                 if name in found and found[name]["bytes"] != size:
-                    raise ValueError(f"Official CDN file changed size: {url}")
-                found[name] = {"name": name, "bytes": size}
+                    changed[name] = size
+                    print(f"Original CDN bundle size changed: {url} ({found[name]['bytes']} -> {size})", flush=True)
+                else:
+                    changed.pop(name, None)
+                    found[name] = {"name": name, "bytes": size}
             if found:
                 item["cdn"] = [found[name] for name in candidates if name in found]
+            if changed:
+                item["cdn_changed"] = changed
+            else:
+                item.pop("cdn_changed", None)
 
 
 def parse_manifest(version, url, compressed):
@@ -324,6 +348,38 @@ def discover(deadline, probed):
                 group["targets"].update(targets_by_major.get(base.split(".", 1)[0], set()))
 
     source = records[0]["manifest"].rsplit("/", 2)[0] + "/"
+    errors_file = DATA / "discovery-errors.json"
+    source_errors = json.loads(errors_file.read_text()) if errors_file.exists() else {}
+
+    def probe_manifest(version):
+        check_time(deadline)
+        url = f"{source}{version}/manifest.txt.gz"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30):
+                pass
+            with urllib.request.urlopen(url, timeout=30) as response:
+                compressed = response.read()
+            return version, parse_manifest(version, url, compressed), None
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return version, None, 404
+            return version, None, str(exc)
+        except (OSError, ValueError) as exc:
+            return version, None, str(exc)
+
+    def record_probe(version, record, failure):
+        probed.add(version)
+        if record is not None:
+            known[version] = record
+            checked.discard(version)
+            source_errors.pop(version, None)
+        elif failure == 404:
+            checked.add(version)
+            source_errors.pop(version, None)
+        else:
+            source_errors[version] = failure
+            print(f"Manifest discovery failed {version}: {failure}", flush=True)
+
     try:
         complete_manifest_hashes(known, deadline)
         mfs_evidence = discover_historical.inspect_mfs(DATA)
@@ -337,32 +393,13 @@ def discover(deadline, probed):
         historic_candidates = discover_historical.candidates(installed, historical_hints, records)
         print(f"Checking {len(historic_candidates)} historical update-directory candidates", flush=True)
 
-        def check_historic(version):
-            check_time(deadline)
-            url = f"{source}{version}/manifest.txt.gz"
-            try:
-                with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30):
-                    pass
-            except urllib.error.HTTPError as exc:
-                if exc.code == 404:
-                    return version, None
-                raise
-            with urllib.request.urlopen(url, timeout=30) as response:
-                compressed = response.read()
-            return version, parse_manifest(version, url, compressed)
-
         try:
             candidates = (v for v in historic_candidates if v not in known and v not in probed)
             with ThreadPoolExecutor(max_workers=6) as pool:
-                for version, result in pool.map(check_historic, candidates):
-                    probed.add(version)
-                    if result is None:
-                        checked.add(version)
-                        historical["probes"][version] = 404
-                    else:
-                        known[version] = result
-                        checked.discard(version)
-                        historical["probes"][version] = 200
+                for version, record, failure in pool.map(probe_manifest, candidates):
+                    record_probe(version, record, failure)
+                    historical["probes"][version] = 200 if record else failure
+                    if record:
                         print(f"Discovered historical original CDN manifest {version}", flush=True)
         finally:
             serialized = json.dumps(historical, separators=(",", ":")) + "\n"
@@ -383,6 +420,7 @@ def discover(deadline, probed):
                     major_revision_frontier.get(key, 0), int(revision)
                 )
 
+        candidates = []
         for prefix, family in sorted(families.items()):
             label = re.search(r"([A-Za-z]+)$", prefix)
             key = (prefix.split(".", 1)[0], label.group()) if label else None
@@ -390,52 +428,24 @@ def discover(deadline, probed):
             for number in range(1, frontier + 2):
                 for target in sorted(family["targets"]):
                     version = f"{prefix}{number}-{target}"
-                    if version in known or version in probed:
-                        continue
-                    check_time(deadline)
-                    probed.add(version)
-                    url = f"{source}{version}/manifest.txt.gz"
-                    try:
-                        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30):
-                            pass
-                    except urllib.error.HTTPError as exc:
-                        if exc.code == 404:
-                            checked.add(version)
-                            continue
-                        raise
-                    with urllib.request.urlopen(url, timeout=30) as response:
-                        compressed = response.read()
-                    known[version] = parse_manifest(version, url, compressed)
-                    checked.discard(version)
-                    print(f"Discovered {version}: {len(known[version]['files'])} files", flush=True)
+                    if version not in known and version not in probed:
+                        candidates.append(version)
+        print(f"Checking {len(candidates)} known-family manifest candidates", flush=True)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for version, record, failure in pool.map(probe_manifest, candidates):
+                record_probe(version, record, failure)
+                if record:
+                    print(f"Discovered {version}: {len(record['files'])} files", flush=True)
+
         adjacent = neighboring_family_candidates(known, probed)
         if adjacent:
             print(f"Checking {len(adjacent)} neighboring-family manifest candidates", flush=True)
-
-            def probe(version):
-                check_time(deadline)
-                url = f"{source}{version}/manifest.txt.gz"
-                try:
-                    with urllib.request.urlopen(
-                        urllib.request.Request(url, method="HEAD"), timeout=30
-                    ):
-                        pass
-                except urllib.error.HTTPError as exc:
-                    if exc.code == 404:
-                        return version, None
-                    raise
-                with urllib.request.urlopen(url, timeout=30) as response:
-                    compressed = response.read()
-                return version, parse_manifest(version, url, compressed)
-
-            with ThreadPoolExecutor() as pool:
-                for version, record in pool.map(probe, adjacent):
-                    probed.add(version)
-                    if record is not None:
-                        known[version] = record
-                        checked.discard(version)
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for version, record, failure in pool.map(probe_manifest, adjacent):
+                    record_probe(version, record, failure)
+                    if record:
                         print(f"Discovered adjacent family {version}: {len(record['files'])} files", flush=True)
-        resolve_official_bundles(known, deadline)
+        resolve_official_bundles(known, deadline, source_errors, probed)
         inspect_official_updaters(known, deadline)
     finally:
         updated = sorted(known.values(), key=lambda item: item["version"])
@@ -445,6 +455,10 @@ def discover(deadline, probed):
         checked_file = DATA / "checked.json"
         if not checked_file.exists() or checked != set(json.loads(checked_file.read_text())):
             checked_file.write_text(json.dumps(sorted(checked)) + "\n")
+        if source_errors or errors_file.exists():
+            serialized = json.dumps(source_errors, indent=2) + "\n"
+            if not errors_file.exists() or errors_file.read_text() != serialized:
+                errors_file.write_text(serialized)
 
 
 def digest(path, decompress=False):
@@ -718,7 +732,7 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                 "source": item["url"],
                 "status": status,
                 "bytes": path.stat().st_size,
-                "expected_bytes": size,
+                "expected_bytes": item.get("source_changed", size),
                 "sha256": actual_sha256,
                 "errors": errors,
             }
@@ -752,31 +766,27 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
             integrity_file.write_text(json.dumps(saved, indent=2) + "\n")
             print(f"Preserved {status} firmware {asset}: {'; '.join(errors)}", flush=True)
 
-        pending = []
-        embedded = []
-        wrapping = False
         for name, item in downloads:
-            if time.monotonic() >= deadline:
-                wrapping = True
-                break
+            check_time(deadline)
             url = item["url"]
             if url in checked_urls:
                 continue
             size = item.get("bytes")
+            kind = "stream4k" if item.get("device") else item.get("embedded_kind")
+            source_id = (item["id"] if kind == "stream4k" else item["source_id"]) if kind else None
+            needs_embedded = kind and missing_embedded(source_id, existing, kind)
             part_size = RELEASE_FILE_LIMIT // 2
+            parts = []
             if size is not None and size > RELEASE_FILE_LIMIT:
                 parts = [(f"{name}.part{index:03d}", min(part_size, size - index * part_size))
                          for index in range((size + part_size - 1) // part_size)]
-                if all(assets.get(part) == length for part, length in parts) and f"{name}.sha256" in assets:
+                complete = (all(assets.get(part) == length for part, length in parts)
+                            and f"{name}.sha256" in assets)
+                if complete and not needs_embedded:
                     continue
             elif name in assets:
-                if size is not None and assets[name] != size:
-                    raise ValueError(f"Archived file has unexpected size: {name}")
-                kind = "stream4k" if item.get("device") else item.get("embedded_kind")
-                if not kind:
-                    continue
-                source_id = item["id"] if kind == "stream4k" else item["source_id"]
-                if not missing_embedded(source_id, existing, kind):
+                if (not needs_embedded and not item.get("source_changed") and
+                        (size is None or assets[name] == size)):
                     continue
 
             try:
@@ -808,12 +818,18 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                         continue
                     raise
                 errors = []
+                collision = name in assets and size is not None and assets[name] != size
+                if collision:
+                    errors.append(f"Existing release asset has {assets[name]} bytes; source has {size} bytes")
+                if item.get("source_changed"):
+                    errors.append(f"Original CDN file changed from {item['source_changed']} bytes to {size} bytes")
                 if size is not None and path.stat().st_size != size:
                     errors.append(f"Expected {size} bytes, received {path.stat().st_size}")
                 validation, metadata = validate_download(path, name, item)
                 errors.extend(validation)
                 if errors:
-                    preserve_invalid(path, name, item, errors, "corrupt")
+                    status = "unverified" if collision and len(errors) == 1 else "corrupt"
+                    preserve_invalid(path, name, item, errors, status)
                     checked_urls.add(url)
                     continue
                 if item.get("device") and (not item.get("sha256_wire") or not item.get("build")):
@@ -826,84 +842,83 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
 
                 if size is not None and size > RELEASE_FILE_LIMIT:
-                    if any(part in assets for part, _ in parts):
-                        preserve_invalid(path, name, item,
-                                         ["Existing release parts cannot be verified against this download"],
-                                         "unverified")
-                        checked_urls.add(url)
-                        continue
-                    with path.open("rb") as source:
-                        remaining = path.stat().st_size
-                        index = 0
-                        while remaining:
-                            check_time(deadline)
-                            part = path.with_name(f"{name}.part{index:03d}")
-                            with part.open("wb") as out:
-                                left = min(part_size, remaining)
-                                while left:
-                                    block = source.read(min(1024 * 1024, left))
-                                    out.write(block)
-                                    left -= len(block)
-                            if part.name not in assets:
-                                upload([part])
-                            elif assets[part.name] != part.stat().st_size:
-                                raise ValueError(f"Incorrect archived part size: {part.name}")
-                            remaining -= part.stat().st_size
-                            part.unlink()
-                            index += 1
-                    receipt = path.with_name(f"{name}.sha256")
-                    receipt.write_text(f"{digest(path)}  {name}\n")
-                    if receipt.name not in assets:
-                        upload([receipt])
-                    receipt.unlink()
+                    if not parts:
+                        parts = [(f"{name}.part{index:03d}", min(part_size, size - index * part_size))
+                                 for index in range((size + part_size - 1) // part_size)]
+                        complete = (all(assets.get(part) == length for part, length in parts)
+                                    and f"{name}.sha256" in assets)
+                    if not complete:
+                        with path.open("rb") as source:
+                            remaining = path.stat().st_size
+                            index = 0
+                            while remaining:
+                                check_time(deadline)
+                                part = path.with_name(f"{name}.part{index:03d}")
+                                with part.open("wb") as out:
+                                    left = min(part_size, remaining)
+                                    while left:
+                                        block = source.read(min(1024 * 1024, left))
+                                        out.write(block)
+                                        left -= len(block)
+                                if part.name in assets:
+                                    if assets[part.name] != part.stat().st_size:
+                                        preserve_invalid(
+                                            path, name, item,
+                                            [f"Archived part has an unexpected size: {part.name}"],
+                                            "unverified",
+                                        )
+                                        checked_urls.add(url)
+                                        break
+                                    with tempfile.TemporaryDirectory(dir=temp) as prior:
+                                        github("release", "download", tag, "--pattern", part.name,
+                                               "--dir", prior, "--repo", repo)
+                                        if digest(Path(prior) / part.name) != digest(part):
+                                            preserve_invalid(
+                                                path, name, item,
+                                                [f"Archived part differs from the source: {part.name}"],
+                                                "unverified",
+                                            )
+                                            checked_urls.add(url)
+                                            break
+                                else:
+                                    upload([part])
+                                remaining -= part.stat().st_size
+                                part.unlink()
+                                index += 1
+                            else:
+                                receipt = path.with_name(f"{name}.sha256")
+                                receipt.write_text(f"{digest(path)}  {name}\n")
+                                if receipt.name not in assets:
+                                    upload([receipt])
+                                receipt.unlink()
+                                mark_recovered(name)
+                elif name not in assets:
+                    upload([path])
                     mark_recovered(name)
-                    continue
 
-                if name not in assets:
-                    pending.append(path)
-                kind = "stream4k" if item.get("device") else item.get("embedded_kind")
                 if kind:
-                    source_id = item["id"] if kind == "stream4k" else item["source_id"]
-                    embedded.append((source_id, path, kind))
+                    check_time(deadline)
+                    error_file = DATA / "extraction-gaps.json"
+                    errors = json.loads(error_file.read_text()) if error_file.exists() else {}
+                    try:
+                        with tempfile.TemporaryDirectory(dir=temp) as scratch:
+                            archive_embedded(source_id, path, Path(scratch), existing,
+                                             deadline, kind)
+                    except (RateLimited, WindDown):
+                        raise
+                    except Exception as exc:
+                        print(f"Could not extract embedded firmware from {source_id}: {exc}", flush=True)
+                        errors[source_id] = {"source": source_id, "error": str(exc)}
+                    else:
+                        errors.pop(source_id, None)
+                    if not error_file.exists() or errors != json.loads(error_file.read_text()):
+                        error_file.write_text(json.dumps(errors, indent=2) + "\n")
 
-        upload(pending)
-        for path in pending:
-            mark_recovered(path.name)
-        for source_id, target, kind in embedded:
-            check_time(deadline)
-            error_file = DATA / "extraction-gaps.json"
-            errors = json.loads(error_file.read_text()) if error_file.exists() else {}
-            try:
-                with tempfile.TemporaryDirectory(dir=temp) as scratch:
-                    archive_embedded(source_id, target, Path(scratch), existing,
-                                   deadline, kind)
-            except (RateLimited, WindDown):
-                raise
-            except Exception as exc:
-                print(f"Could not extract embedded firmware from {source_id}: {exc}", flush=True)
-                errors[source_id] = {"source": source_id, "error": str(exc)}
-            else:
-                errors.pop(source_id, None)
-            if not error_file.exists() or errors != json.loads(error_file.read_text()):
-                error_file.write_text(json.dumps(errors, indent=2) + "\n")
-        if wrapping:
-            raise WindDown
 
 
 def archive_all(deadline, unavailable, checked_urls):
     existing = releases_on_github()
     archive_inventory.write(existing, unavailable)
-    for item in read("stream4k.json", "images"):
-        check_time(deadline)
-        print(f'Archiving TiVo Stream 4K {item["id"]}', flush=True)
-        try:
-            archive(item["id"], f'TiVo Stream 4K OTA {item["build"] or item["id"]}',
-                    f'Official Google-hosted {item["device"]} OTA. Public source record: {item["source"]}',
-                    [(item["name"], item)], existing, deadline, unavailable, checked_urls)
-        except (RateLimited, WindDown):
-            raise
-        except Exception as exc:
-            print(f'TiVo Stream 4K {item["id"]}: {exc}', flush=True)
     groups = {}
     for record in read("catalog.json", "releases"):
         base = record["version"].split("-", 1)[0]
@@ -920,50 +935,61 @@ def archive_all(deadline, unavailable, checked_urls):
             for variant in variants:
                 actual_name = variant["name"]
                 asset = f'{record["version"]}--{actual_name}'
-                entry = {**item, "bytes": variant["bytes"],
-                         "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(actual_name)}
+                entry = {
+                    **item,
+                    "bytes": variant["bytes"],
+                    "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(actual_name),
+                }
+                if actual_name in item.get("cdn_changed", {}):
+                    entry["source_changed"] = variant["bytes"]
+                    entry["bytes"] = item["cdn_changed"][actual_name]
                 if name.startswith("GZroot-") and name.endswith(".ml.gz"):
                     entry.update(embedded_kind="dvr", source_id=asset)
                 files.append((asset, entry))
 
-    for base, downloads in sorted(groups.items()):
-        check_time(deadline)
-        print(f"Archiving official firmware {base}", flush=True)
-        try:
-            archive(f"firmware-{base}", f"TiVo firmware {base}",
-                    "Official TiVo firmware downloaded directly from the distribution server.",
-                    downloads, existing, deadline, unavailable, checked_urls)
-        except (RateLimited, WindDown):
-            raise
-        except Exception as exc:
-            print(f"Firmware {base}: {exc}", flush=True)
-
-    for model in read("mfs-modules.json", "models"):
-        check_time(deadline)
-        downloads = [(
-            re.sub(r"[^A-Za-z0-9._-]+", "-", model["model"] + "-" + item["name"]), item
-        ) for item in model["files"]]
-        try:
-            archive(model["id"], f'Historical TiVo MFS: {model["model"]}',
-                    f'Third-party extracted software objects: {model["source"]}',
-                    downloads, existing, deadline, unavailable, checked_urls)
-        except (RateLimited, WindDown):
-            raise
-        except Exception as exc:
-            print(f'Historical MFS {model["model"]}: {exc}', flush=True)
-
-    for item in read("restores.json", "images"):
-        check_time(deadline)
-        name = re.sub(r"[^A-Za-z0-9._-]+", "-", item["name"])
-        try:
-            archive(item["id"], f'TiVo restore image: {item["name"]}',
-                    f'Community backup, not an official OTA: {item["url"]}',
-                    [(f'{item["id"]}--{name}', item)], existing, deadline, unavailable, checked_urls)
-        except (RateLimited, WindDown):
-            raise
-        except Exception as exc:
-            print(f'Restore {item["name"]}: {exc}', flush=True)
-    archive_inventory.write(existing, unavailable)
+    work = (
+        [
+            (item["id"], f'TiVo Stream 4K OTA {item["build"] or item["id"]}',
+             f'Official Google-hosted {item["device"]} OTA. Public source record: {item["source"]}',
+             [(item["name"], item)])
+            for item in read("stream4k.json", "images")
+        ],
+        [
+            (f"firmware-{base}", f"TiVo firmware {base}",
+             "Official TiVo firmware downloaded directly from the distribution server.", downloads)
+            for base, downloads in sorted(groups.items())
+        ],
+        [
+            (model["id"], f'Historical TiVo MFS: {model["model"]}',
+             f'Third-party extracted software objects: {model["source"]}',
+             [
+                 (re.sub(r"[^A-Za-z0-9._-]+", "-", model["model"] + "-" + item["name"]), item)
+                 for item in model["files"]
+             ])
+            for model in read("mfs-modules.json", "models")
+        ],
+        [
+            (item["id"], f'TiVo restore image: {item["name"]}',
+             f'Community backup, not an official OTA: {item["url"]}',
+             [(f'{item["id"]}--{re.sub(r"[^A-Za-z0-9._-]+", "-", item["name"])}', item)])
+            for item in read("restores.json", "images")
+        ],
+    )
+    try:
+        for batch in zip_longest(*work):
+            for task in batch:
+                if task is None:
+                    continue
+                check_time(deadline)
+                print(f"Archiving {task[0]}", flush=True)
+                try:
+                    archive(*task, existing, deadline, unavailable, checked_urls)
+                except (RateLimited, WindDown):
+                    raise
+                except Exception as exc:
+                    print(f"Archive {task[0]}: {exc}", flush=True)
+    finally:
+        archive_inventory.write(existing, unavailable)
 
 
 def main():
