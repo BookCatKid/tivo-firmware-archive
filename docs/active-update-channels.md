@@ -12,7 +12,9 @@ Research verified November 29, 2026. These are distinct update systems. Do not m
 - SHA-256: `31f670651357a112772b2a370a73125cbee64e7464e3317011a4f3c77d25fb`
 - OTA metadata: `ota-type=BLOCK`, `pre-device=SEI400TV`, `post-build-incremental=6068`, Android 10 security patch 2022-11-05
 - The OTA ZIP was downloaded and its recovery script and filesystem partitions were extracted and inspected on the local workstation. No binaries or extraction work directories were committed.
-- Version `1272` (Android 12, fingerprint `eSTREAM4K/SEI400TV/SEI400TV:12/SC/1272:user/release-keys`) was observed on physical devices in October/November 2026, but **its download URL remains unknown**.
+- Historical TiVo announcements also confirm builds `4734` (June 2020), `4800` (July 2020, halted rollout) and `4896` (September 2020), but their original OTA package URLs have not been recovered. These version-only records are tracked in `data/stream4k.json` rather than misrepresented as downloadable firmware. Sources: https://www.reddit.com/r/Tivo/comments/gww4pq ; https://www.reddit.com/r/Tivo/comments/i0xuz4 ; https://www.reddit.com/r/Tivo/comments/imk9wg .
+
+Version `1272` (Android 12, fingerprint `eSTREAM4K/SEI400TV/SEI400TV:12/SC/1272:user/release-keys`) was observed on physical devices in October/November 2026, but **its download URL remains unknown**.
 
 ### Update installation, established from the actual binary package
 

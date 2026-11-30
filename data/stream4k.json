@@ -17,6 +17,24 @@
       "device": "SEI400TV",
       "build": "1272",
       "source": "https://github.com/udhaykumarbala/cleanyourtv-app/issues/832"
+    },
+    {
+      "device": "SEI400TV",
+      "build": "4734",
+      "source": "https://www.reddit.com/r/Tivo/comments/gww4pq",
+      "evidence": "TiVo release announcement, June 5 2020"
+    },
+    {
+      "device": "SEI400TV",
+      "build": "4800",
+      "source": "https://www.reddit.com/r/Tivo/comments/i0xuz4",
+      "evidence": "TiVo release announcement, July 31 2020; rollout paused"
+    },
+    {
+      "device": "SEI400TV",
+      "build": "4896",
+      "source": "https://www.reddit.com/r/Tivo/comments/imk9wg",
+      "evidence": "TiVo release announcement, September 4 2020"
     }
   ]
 }
