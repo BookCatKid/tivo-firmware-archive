@@ -25,6 +25,7 @@ import discover_historical
 import discover_legacy
 import extract_remote
 import inspect_updater
+import sync_evidence
 
 DATA = Path("data")
 CATALOG = DATA / "catalog.json"
@@ -79,19 +80,7 @@ def wait_for_quota(deadline):
 
 
 def save_evidence(force=False):
-    changed = subprocess.run(
-        ["git", "status", "--porcelain", "--", "data"],
-        capture_output=True, text=True, check=True,
-    ).stdout.splitlines()
-    if not changed or (not force and all(
-        line[3:] in ("data/checked.json", "data/unavailable.json") for line in changed
-    )):
-        return
-    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
-    subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "add", "data/"], check=True)
-    subprocess.run(["git", "commit", "-m", "Update TiVo firmware source evidence"], check=True)
-    subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+    sync_evidence.publish(DATA, force)
 
 
 def read(name, field):
@@ -231,7 +220,7 @@ def inspect_official_updaters(known, deadline):
                     if (item.get("manifest_digest") and
                             re.fullmatch(r"0x[0-9a-fA-F]{40}", item["manifest_digest"])):
                         verify_manifest_sha1(package, item["manifest_digest"])
-                    details = inspect_updater.inspect(package, Path(scratch))
+                    details = inspect_updater.inspect(package)
                 evidence["sources"][version] = {
                     "url": url,
                     "sha256_wire": hashlib.sha256(compressed).hexdigest(),
@@ -240,7 +229,7 @@ def inspect_official_updaters(known, deadline):
                 }
                 evidence["errors"].pop(version, None)
                 print(f"Inspected official updater {version}: {len(details['files'])} files", flush=True)
-            except (urllib.error.URLError, ValueError, subprocess.CalledProcessError, OSError) as exc:
+            except (OSError, ValueError) as exc:
                 evidence["errors"][version] = str(exc)
                 print(f"Could not inspect official updater {version}: {exc}", flush=True)
     finally:

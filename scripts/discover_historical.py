@@ -237,7 +237,7 @@ def inspect_installers(data, objects):
                 folder = Path(temp)
                 package = folder / "updater.cpio.gz"
                 package.write_bytes(raw if raw.startswith(b"\x1f\x8b") else gzip.compress(raw))
-                details = inspect_updater.inspect(package, folder)
+                details = inspect_updater.inspect(package)
             evidence["sources"][key] = {
                 "module": first,
                 "source": module["url"],
@@ -248,7 +248,7 @@ def inspect_installers(data, objects):
             }
             evidence["errors"].pop(key, None)
             print(f"Inspected historical updater {obj['software']} ({len(details['files'])} files)", flush=True)
-        except (OSError, ValueError, RuntimeError) as exc:
+        except (OSError, ValueError) as exc:
             evidence["errors"][key] = str(exc)
             print(f"Historical updater inspection failed: {exc}", flush=True)
     result = json.dumps(evidence, separators=(",", ":")) + "\n"
