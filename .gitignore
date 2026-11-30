@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.bin
+*.bdl
+*.gz
+*.tgz
+*.tbk
+*.mfs
+*.vhd
+*.iso
+*.zip
+*.img
+*.apk
