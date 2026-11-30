@@ -1,0 +1,17 @@
+{
+  "images": [
+    {
+      "name": "UE7508_NMEG.bin.enc",
+      "asset": "UE7508_NMEG.bin.enc",
+      "bytes": 240561,
+      "sha256": "41649961ded50d2ff3e710e1850c760c362ee343316af2770bdfb9fc1719aa42",
+      "sources": [
+        "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz"
+      ],
+      "source_path": "platform/tvlib/firmware/rcu/s6z/UE7508_NMEG.bin.enc"
+    }
+  ],
+  "scanned_sources": [
+    "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz"
+  ]
+}

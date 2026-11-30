@@ -17,6 +17,8 @@ from pathlib import Path
 
 import discover_legacy
 import discover_active
+import extract_remote
+import archive_inventory
 
 DATA = Path("data")
 CATALOG = DATA / "catalog.json"
@@ -223,6 +225,74 @@ def releases_on_github():
     }
 
 
+
+
+def missing_remote(source, releases, kind):
+    catalog = json.loads((DATA / f"{kind}-remote-firmware.json").read_text())
+    if source not in catalog["scanned_sources"]:
+        return True
+    assets = releases.get(f"tivo-{kind}-remote-firmware", {})
+    return any(
+        assets.get(item["asset"]) != item["bytes"]
+        for item in catalog["images"] if source in item["sources"]
+    )
+
+
+def archive_remote(source, package, scratch, releases, deadline, kind):
+    extractor = extract_remote.extract_dvr if kind == "dvr" else extract_remote.extract
+    recovered = extractor(package, scratch, lambda: check_time(deadline))
+    catalog_file = DATA / f"{kind}-remote-firmware.json"
+    catalog = json.loads(catalog_file.read_text())
+    images = catalog["images"]
+    tag = f"tivo-{kind}-remote-firmware"
+    existing = releases.get(tag, {})
+    pending = []
+    for path, location in recovered:
+        sha = digest(path)
+        item = next((row for row in images if row["name"] == path.name and
+                     row["sha256"] == sha), None)
+        if item is None:
+            asset = path.name
+            if any(row["asset"] == asset for row in images):
+                asset = f"{path.stem}-{sha[:12]}{path.suffix}"
+            item = {
+                "name": path.name, "asset": asset,
+                "bytes": path.stat().st_size, "sha256": sha,
+                "sources": [], "source_path": location,
+            }
+            images.append(item)
+        if source not in item["sources"]:
+            item["sources"].append(source)
+            item["sources"].sort()
+        if item["asset"] not in existing:
+            pending.append((path, item["asset"]))
+        elif existing[item["asset"]] != item["bytes"]:
+            raise ValueError(f"Archived remote firmware size mismatch: {item['asset']}")
+
+    if source not in catalog["scanned_sources"]:
+        catalog["scanned_sources"].append(source)
+        catalog["scanned_sources"].sort()
+    images.sort(key=lambda item: item["asset"])
+    catalog_file.write_text(json.dumps(catalog, indent=2) + "\n")
+
+    if pending:
+        if tag not in releases:
+            github("release", "create", tag, "--repo", os.environ["GITHUB_REPOSITORY"],
+                   "--title", f"TiVo {kind} remote firmware",
+                   "--notes", f"Remote firmware extracted from verified TiVo {kind} software. Sources and SHA-256 hashes in data/{kind}-remote-firmware.json.")
+            releases[tag] = existing
+        paths = []
+        for path, name in pending:
+            final = path.with_name(name)
+            if path != final:
+                path.rename(final)
+            paths.append(final)
+        github("release", "upload", tag, *map(str, paths),
+               "--repo", os.environ["GITHUB_REPOSITORY"])
+        existing.update({path.name: path.stat().st_size for path in paths})
+
+
+
 def archive(tag, title, notes, downloads, existing, deadline, unavailable, checked_urls):
     repo = os.environ["GITHUB_REPOSITORY"]
     assets = existing.get(tag, {})
@@ -238,6 +308,7 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
 
     with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as temp:
         pending = []
+        embedded = []
         wrapping = False
         for name, item in downloads:
             if time.monotonic() >= deadline:
@@ -256,7 +327,12 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
             elif name in assets:
                 if size is not None and assets[name] != size:
                     raise ValueError(f"Archived file has unexpected size: {name}")
-                continue
+                kind = "stream4k" if item.get("device") else item.get("embedded_kind")
+                if not kind:
+                    continue
+                source_id = item["id"] if kind == "stream4k" else item["source_id"]
+                if not missing_remote(source_id, existing, kind):
+                    continue
 
             try:
                 response = urllib.request.urlopen(url, timeout=60)
@@ -267,10 +343,11 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                 checked_urls.add(url)
                 print(f"Source missing: {url}", flush=True)
                 continue
+
             unavailable.pop(url, None)
             if size is None and response.headers.get("Content-Length"):
                 size = int(response.headers["Content-Length"])
-            with response, tempfile.TemporaryDirectory(dir=temp) as scratch:
+            with response:
                 if size is not None and size > RELEASE_FILE_LIMIT:
                     checksum = hashlib.sha256()
                     remaining = size
@@ -278,7 +355,7 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     while remaining:
                         check_time(deadline)
                         count = min(part_size, remaining)
-                        path = Path(scratch) / f"{name}.part{index:03d}"
+                        path = Path(temp) / f"{name}.part{index:03d}"
                         with path.open("wb") as out:
                             left = count
                             while left:
@@ -292,17 +369,19 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                             upload([path])
                         elif assets[path.name] != count:
                             raise ValueError(f"Incorrect archived part size: {path.name}")
+                        path.unlink()
                         remaining -= count
                         index += 1
                     if response.read(1):
                         raise ValueError(f"Source changed size: {url}")
-                    receipt = Path(scratch) / f"{name}.sha256"
+                    receipt = Path(temp) / f"{name}.sha256"
                     receipt.write_text(f"{checksum.hexdigest()}  {name}\n")
                     if receipt.name not in assets:
                         upload([receipt])
+                    receipt.unlink()
                     continue
 
-                path = Path(scratch) / name
+                path = Path(temp) / name
                 with path.open("wb") as out:
                     while block := response.read(1024 * 1024):
                         out.write(block)
@@ -326,23 +405,50 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                         raise ValueError(f"OTA device mismatch: {url}")
                     if item.get("build") and metadata.get("post-build-incremental") != item["build"]:
                         raise ValueError(f"OTA build mismatch: {url}")
-                # Retain the verified file until the release upload completes.
-                target = Path(temp) / name
-                path.rename(target)
-                pending.append(target)
+
+                if name not in assets:
+                    pending.append(path)
+                kind = "stream4k" if item.get("device") else item.get("embedded_kind")
+                if kind:
+                    source_id = item["id"] if kind == "stream4k" else item["source_id"]
+                    embedded.append((source_id, path, kind))
+
         upload(pending)
+        for source_id, target, kind in embedded:
+            check_time(deadline)
+            error_file = DATA / "extraction-gaps.json"
+            errors = json.loads(error_file.read_text()) if error_file.exists() else {}
+            try:
+                with tempfile.TemporaryDirectory(dir=temp) as scratch:
+                    archive_remote(source_id, target, Path(scratch), existing,
+                                   deadline, kind)
+            except (RateLimited, WindDown):
+                raise
+            except Exception as exc:
+                print(f"Could not extract embedded firmware from {source_id}: {exc}", flush=True)
+                errors[source_id] = {"source": source_id, "error": str(exc)}
+            else:
+                errors.pop(source_id, None)
+            if not error_file.exists() or errors != json.loads(error_file.read_text()):
+                error_file.write_text(json.dumps(errors, indent=2) + "\n")
         if wrapping:
             raise WindDown
 
 
 def archive_all(deadline, unavailable, checked_urls):
     existing = releases_on_github()
+    archive_inventory.write(existing, unavailable)
     for item in read("stream4k.json", "images"):
         check_time(deadline)
         print(f'Archiving TiVo Stream 4K {item["id"]}', flush=True)
-        archive(item["id"], f'TiVo Stream 4K OTA {item["build"] or item["id"]}',
-                f'Official Google-hosted SEI400TV OTA. Public source record: {item["source"]}',
-                [(item["name"], item)], existing, deadline, unavailable, checked_urls)
+        try:
+            archive(item["id"], f'TiVo Stream 4K OTA {item["build"] or item["id"]}',
+                    f'Official Google-hosted SEI400TV OTA. Public source record: {item["source"]}',
+                    [(item["name"], item)], existing, deadline, unavailable, checked_urls)
+        except (RateLimited, WindDown):
+            raise
+        except Exception as exc:
+            print(f'TiVo Stream 4K {item["id"]}: {exc}', flush=True)
     groups = {}
     for record in read("catalog.json", "releases"):
         base = record["version"].split("-", 1)[0]
@@ -355,10 +461,11 @@ def archive_all(deadline, unavailable, checked_urls):
             name = item["name"]
             if Path(name).name != name:
                 raise ValueError(f"Invalid firmware filename: {name}")
-            files.append((
-                f'{record["version"]}--{name}',
-                {**item, "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name)},
-            ))
+            asset = f'{record["version"]}--{name}'
+            entry = {**item, "url": record["manifest"].rsplit("/", 1)[0] + "/" + urllib.parse.quote(name)}
+            if name.startswith("GZroot-") and name.endswith(".ml.gz"):
+                entry.update(embedded_kind="dvr", source_id=asset)
+            files.append((asset, entry))
 
     for base, downloads in sorted(groups.items()):
         check_time(deadline)
@@ -397,6 +504,7 @@ def archive_all(deadline, unavailable, checked_urls):
             raise
         except Exception as exc:
             print(f'Restore {item["name"]}: {exc}', flush=True)
+    archive_inventory.write(existing, unavailable)
 
 
 def main():

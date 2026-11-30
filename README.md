@@ -8,14 +8,19 @@ Automatically discovers and preserves TiVo firmware on [GitHub Releases](../../r
 - [Historical restore images](data/restores.json): public community backups, separate from official OTA packages.
 - [Extracted TiVo MFS modules](data/mfs-modules.json): historical software objects recovered from device dumps.
 - [TiVo Stream 4K](data/stream4k.json): verified Google-hosted OTA packages for the exact SEI400TV device, with ZIP/device/build validation.
+- [Bluetooth remote firmware](data/stream4k-remote-firmware.json): images extracted from original Stream 4K OTA partitions, including TV11A, TV12A, TV16A and UEI SDK variants.
+- [DVR remote firmware](data/dvr-remote-firmware.json): original UEI remote images extracted from signed, verified DVR rootfs packages.
 - [TiVo OS](data/tivo-os.json): officially documented Manhattan Aero release versions; firmware downloads are not yet publicly accessible.
 - [Update-channel research](docs/update-channels.md): verified DVR service behavior and distribution URLs; [active-device reverse engineering](docs/active-update-channels.md) covers extracted Android OTA partitions and updater code.
+- [Gap inventory](docs/GAPS.md): every observed unpreserved asset, unavailable update channel, and firmware version without a verified download; [exact missing assets](data/archive-gaps.json) are refreshed during runs.
 
 ## Automation
 
 **One daily GitHub Actions job** runs at 05:17 UTC. It repeatedly discovers more releases, commits the evidence, and archives missing files. It winds down after five hours to finish ahead of GitHub's six-hour job limit. There are no per-run download, discovery, or release-count caps.
 
 Discovery reads TiVo's official software-information pages and learns firmware version and hardware-target patterns from previously verified CDN manifests. It probes missing and future revisions and scans public historical TiVo sources. Confirmed manifests, attempted-but-missing directories, and unavailable downloads are recorded in the repository.
+
+Verified Stream 4K ZIPs and DVR gzip-compressed SquashFS roots are also inspected for embedded remote firmware. New images and original file hashes are cataloged automatically and preserved in separately labeled GitHub Releases. The extraction uses the runner's `7z`, `brotli` and standard Python tools.
 
 Firmware downloads run sequentially on GitHub's machines; existing Release assets are skipped. If GitHub exhausts its API quota, the runner waits for reset and resumes during the same five-hour window. Oversized source files are split into numbered Release assets with a whole-file SHA-256 receipt.
 

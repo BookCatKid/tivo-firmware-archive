@@ -61,3 +61,18 @@ Official source: https://manhattan-tv.com/support/aero/software-updates
 ## DVRs, Mini, and operators
 
 DVR firmware uses a different TiVo HServer/static-CDN architecture. See [update-channels.md](update-channels.md). The archive's existing discovery probes verified TiVo manifest naming patterns and retains the original payload hashes. For old DVR generations, HServer service-directed updates are not anonymously enumerable from a device binary alone.
+
+## Stream 4K Bluetooth remote firmware, extracted from official build 6068
+
+Inspected the actual `RemoteOTA_TiVo_Newest.apk` and `UAS_SDK_Newest.apk` inside the verified Google-hosted Android 10 OTA (original ZIP SHA-256 `31f670651357a112772b2a370a73125cbee64e7464e4e3317011a4f3c77d25fb`). Reconstructed the original Android `system` partition from the Brotli transfer list and extracted the APKs, then verified SHA-256 for every firmware blob. These are **remote control** images, not the streaming box's system image.
+
+- **TV11A / 7025:** five versions, `7025.07.00`, `.08.00`, `.09.00`, `.10.00`, `.11.00`.
+- **TV12A / 7065:** `7065.02.00` and `7065.03.00`.
+- **TV16A / 7079:** `7079.01.00`, `.02.00`, `.03.00`.
+- **UEI SDK:** `UE7018_NMEG_02.02.bin.enc`, `UE7025_NMEG_11.00.bin.enc`, `UE7065_NMEG_03.00.bin.enc`.
+
+That is **13 distinct packaged files containing 11 unique byte sequences**. The `UE7025` and `UE7065` blobs are byte-identical to their corresponding `TV11A` and `TV12A` files, respectively; the `.bin.enc` extension alone is **not** proof of encryption. The separate `UE7018` image is distinct.
+
+Decompiled `RemoteUpdateUtils.getMaxSoftwareVersion(String[],String)` selects firmware families based on the *actual remote's reported version prefix*: `7025` selects `TV11A`, `7065` selects `TV12A`, and `7079` selects `TV16A`. It examines assets in its own package, then `/odm/etc/`. The source implementation `FirmwareUpdateService.updateRemoteFirmware()` opens the selected blob and calls `MainApplication.getSetup().updateFirmware(MainApplication.getSession(), Utils.getAuthKey(), remoteId, length, bytes, callback)` over the UEI QuickSet API. This confirms the firmware delivery flow without needing or using a real remote to flash it. The original 6068 `odm` partition was inspected for additional matching firmware paths, and none were recovered.
+
+The separate firmware catalog `data/stream4k-remote-firmware.json` records **every recovered filename, SHA-256, size, source OTA and original APK-internal path**. `scripts/extract_remote.py` reconstructs the system partition and searches the actual embedded updater APKs on GitHub-hosted runners when another verified Stream 4K OTA becomes available; `scripts/archive.py` publishes extracted binaries under the distinct `tivo-stream4k-remote-firmware` Release. No local firmware upload is used. Source-only discovery cannot recover unseen remote versions that are not embedded in an available OTA.

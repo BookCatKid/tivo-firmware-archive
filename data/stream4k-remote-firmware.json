@@ -1,0 +1,137 @@
+{
+  "images": [
+    {
+      "name": "TV11A_7025.07.00_OTA.bin",
+      "asset": "TV11A_7025.07.00_OTA.bin",
+      "bytes": 257022,
+      "sha256": "5578dd78989062c6a5d5ad7b9b6a2b45bb2acddce1a49d8d6d5016a7427e1744",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV11A_7025.07.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV11A_7025.08.00_OTA.bin",
+      "asset": "TV11A_7025.08.00_OTA.bin",
+      "bytes": 257022,
+      "sha256": "6aad2de6659c236b9ee26d5e38701d02f2c913b55f44e7e0b07cbe996eb74cd2",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV11A_7025.08.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV11A_7025.09.00_OTA.bin",
+      "asset": "TV11A_7025.09.00_OTA.bin",
+      "bytes": 257022,
+      "sha256": "9d842fa4fe82677b2e6e548e10a64c51369b97df5299ee0293dee4dbe414f3e5",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV11A_7025.09.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV11A_7025.10.00_OTA.bin",
+      "asset": "TV11A_7025.10.00_OTA.bin",
+      "bytes": 257022,
+      "sha256": "72935ca113c59151fc0d6d603b23fd4444151d81004a8bf1f83c8c9cda757cd3",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV11A_7025.10.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV11A_7025.11.00_OTA.bin",
+      "asset": "TV11A_7025.11.00_OTA.bin",
+      "bytes": 257553,
+      "sha256": "cf4baec71a0058802cbac01ccdab2a282ad5deab1066e49bca00271404a3f141",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV11A_7025.11.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV12A_7065.02.00_OTA.bin",
+      "asset": "TV12A_7065.02.00_OTA.bin",
+      "bytes": 257022,
+      "sha256": "c8155f1907bbbb0392d11d8297e29384573e8d1e7284254a20151cb9321516c3",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV12A_7065.02.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV12A_7065.03.00_OTA.bin",
+      "asset": "TV12A_7065.03.00_OTA.bin",
+      "bytes": 257553,
+      "sha256": "cf3a5d80b65771098dfdc674acd0fc4e1cf98289fcda4fb444e49e9eb73eb44b",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV12A_7065.03.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV16A_7079.01.00_OTA.bin",
+      "asset": "TV16A_7079.01.00_OTA.bin",
+      "bytes": 257553,
+      "sha256": "866a68dc4d378476658cf8b832b87fddd60c64f4abcf043f03789d2a302ea1cc",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV16A_7079.01.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV16A_7079.02.00_OTA.bin",
+      "asset": "TV16A_7079.02.00_OTA.bin",
+      "bytes": 257553,
+      "sha256": "47df3bc2562a32567d5f26b15aa04c3b8ac1992facffd88cd8fc85279d6bc34a",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV16A_7079.02.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "TV16A_7079.03.00_OTA.bin",
+      "asset": "TV16A_7079.03.00_OTA.bin",
+      "bytes": 257553,
+      "sha256": "b9fb2d6d75109e42d6ec50ff2835556faed926c2040f1390005c84975b0312bf",
+      "source_path": "system/app/RemoteOTA_TiVo_Newest/RemoteOTA_TiVo_Newest.apk!assets/TV16A_7079.03.00_OTA.bin",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "UE7018_NMEG_02.02.bin.enc",
+      "asset": "UE7018_NMEG_02.02.bin.enc",
+      "bytes": 242685,
+      "sha256": "304853c633e496a54f33d149077fd1be96ffa80c9f16070fed3d79ea212aebca",
+      "source_path": "system/priv-app/UAS_SDK_Newest/UAS_SDK_Newest.apk!assets/UE7018_NMEG_02.02.bin.enc",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "UE7025_NMEG_11.00.bin.enc",
+      "asset": "UE7025_NMEG_11.00.bin.enc",
+      "bytes": 257553,
+      "sha256": "cf4baec71a0058802cbac01ccdab2a282ad5deab1066e49bca00271404a3f141",
+      "source_path": "system/priv-app/UAS_SDK_Newest/UAS_SDK_Newest.apk!assets/UE7025_NMEG_11.00.bin.enc",
+      "sources": [
+        "stream4k-7"
+      ]
+    },
+    {
+      "name": "UE7065_NMEG_03.00.bin.enc",
+      "asset": "UE7065_NMEG_03.00.bin.enc",
+      "bytes": 257553,
+      "sha256": "cf3a5d80b65771098dfdc674acd0fc4e1cf98289fcda4fb444e49e9eb73eb44b",
+      "source_path": "system/priv-app/UAS_SDK_Newest/UAS_SDK_Newest.apk!assets/UE7065_NMEG_03.00.bin.enc",
+      "sources": [
+        "stream4k-7"
+      ]
+    }
+  ],
+  "scanned_sources": [
+    "stream4k-7"
+  ]
+}

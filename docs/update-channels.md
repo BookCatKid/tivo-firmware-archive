@@ -59,3 +59,13 @@ Automatically discover and preserve all verified publicly accessible packages fr
 The remaining path to older **official** downloads is a genuine update-service response with `SW_IMAGE_LIST` / signed-file directives or another documented public index. Reading firmware binaries reveals request structure, but does not itself reveal what a remote server historically served.
 
 Android-based TiVo Stream 4K and TiVo OS TVs are separate update platforms; there is no evidence that their OS images are served from the DVR CDN. The archive no longer scans generic Android TV update databases.
+
+## DVR remote and radio firmware inside actual root filesystem images
+
+The original CDN `21.11.1.v29-848-6/GZroot-Gen10-848.ml.gz` was downloaded and verified, then decompressed into a valid SquashFS v4 filesystem. At `platform/tvlib/firmware/rcu/s6z/UE7508_NMEG.bin.enc` is an actual **240,561-byte** UEI remote firmware image (SHA-256 `41649961ded50d2ff3e710e1850c760c362ee343316af2770bdfb9fc1719aa42`). It is separate from Stream 4K's `TV11A/TV12A/TV16A` payloads. The archive's `scripts/extract_remote.py` now searches that original path in every verified public DVR rootfs and catalogs preserved files under `tivo-dvr-remote-firmware`.
+
+A byte-for-byte SHA-256 sweep of **31 previously extracted official DVR rootfs archives on Oracle** identified exactly **one unique UEI remote firmware image**: the same `UE7508_NMEG.bin.enc` appeared in **18** rootfs archives, including several `21.11.1.v22/v29` targets. It did not appear in the sampled older `20.7.4d.RC15` roots. This is a verified finding about **those 31 source archives**, not a claim that TiVo released only one such firmware historically.
+
+A separate set of `platform/tvlib/firmware/brcm20735/{mso,ret,s6bl}/` Broadcom `.hex` files includes versions `170811`, `170930`, and `190607`; these are **radio/adapter firmware**, not proven UEI remote MCU images. The associated `platform/tvbin/rf4ceupdate` was inspected as an actual **9,812-byte 32-bit little-endian MIPS ELF executable**. Its imported system calls include `open`, `read`, `writev`, `select`, `tcflush`, and `tcsetattr`; its default UART device is `/dev/ttyACM0`. This provides a real serial flash/update path beyond superficial string scanning, but does **not** establish a public internet endpoint for obtaining additional images. Their exact bytes are already retained inside the full DVR rootfs archives.
+
+See [GAPS.md](GAPS.md) for the distinction between the one recovered UEI image, radio-adapter firmware, and still-missing generations/versions. Catalog files record exact hashes and original paths so identical bytes from different models are not mistaken for additional versions.

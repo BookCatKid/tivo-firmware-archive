@@ -1,0 +1,1156 @@
+{
+  "missing_assets": [
+    {
+      "release": "firmware-20.7.1.silver.B3",
+      "asset": "20.7.1.silver.B3-USF-11--GZkernel-Arr03-D69.cpio.gz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.1.silver.B3-USF-11/GZkernel-Arr03-D69.cpio.gz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.2.RC22",
+      "asset": "20.7.2.RC22-USD-11--20.7.2.RC22-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.2.RC22-USD-11/20.7.2.RC22-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.2.RC24",
+      "asset": "20.7.2.RC24-USD-11--20.7.2.RC24-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.2.RC24-USD-11/20.7.2.RC24-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC1",
+      "asset": "20.7.4.RC1-USD-11--20.7.4.RC1-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC1-USD-11/20.7.4.RC1-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC12",
+      "asset": "20.7.4.RC12-USD-11--20.7.4.RC12-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC12-USD-11/20.7.4.RC12-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC16",
+      "asset": "20.7.4.RC16-USD-11--20.7.4.RC16-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC16-USD-11/20.7.4.RC16-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC18",
+      "asset": "20.7.4.RC18-USD-11--20.7.4.RC18-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC18-USD-11/20.7.4.RC18-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC19",
+      "asset": "20.7.4.RC19-USD-11--20.7.4.RC19-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC19-USD-11/20.7.4.RC19-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC2",
+      "asset": "20.7.4.RC2-USD-11--20.7.4.RC2-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC2-USD-11/20.7.4.RC2-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC27",
+      "asset": "20.7.4.RC27-USD-11--20.7.4.RC27-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC27-USD-11/20.7.4.RC27-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC29",
+      "asset": "20.7.4.RC29-USD-11--20.7.4.RC29-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC29-USD-11/20.7.4.RC29-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC35",
+      "asset": "20.7.4.RC35-USD-11--20.7.4.RC35-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC35-USD-11/20.7.4.RC35-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC37",
+      "asset": "20.7.4.RC37-USD-11--20.7.4.RC37-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC37-USD-11/20.7.4.RC37-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC4",
+      "asset": "20.7.4.RC4-USD-11--20.7.4.RC4-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC4-USD-11/20.7.4.RC4-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC40",
+      "asset": "20.7.4.RC40-USD-11--20.7.4.RC40-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC40-USD-11/20.7.4.RC40-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC41",
+      "asset": "20.7.4.RC41-USD-11--20.7.4.RC41-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC41-USD-11/20.7.4.RC41-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC42",
+      "asset": "20.7.4.RC42-USD-11--20.7.4.RC42-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC42-USD-11/20.7.4.RC42-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC44",
+      "asset": "20.7.4.RC44-USD-11--20.7.4.RC44-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC44-USD-11/20.7.4.RC44-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC47",
+      "asset": "20.7.4.RC47-USD-11--20.7.4.RC47-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC47-USD-11/20.7.4.RC47-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC48",
+      "asset": "20.7.4.RC48-USD-11--20.7.4.RC48-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC48-USD-11/20.7.4.RC48-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4.RC9",
+      "asset": "20.7.4.RC9-USD-11--20.7.4.RC9-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4.RC9-USD-11/20.7.4.RC9-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4b.RC3",
+      "asset": "20.7.4b.RC3-USD-11--20.7.4b.RC3-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4b.RC3-USD-11/20.7.4b.RC3-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4d.RC13",
+      "asset": "20.7.4d.RC13-USD-11--20.7.4d.RC13-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC13-USD-11/20.7.4d.RC13-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4d.RC15",
+      "asset": "20.7.4d.RC15-USD-11--20.7.4d.RC15-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC15-USD-11/20.7.4d.RC15-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4d.RC18",
+      "asset": "20.7.4d.RC18-USD-11--20.7.4d.RC18-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC18-USD-11/20.7.4d.RC18-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4d.RC2",
+      "asset": "20.7.4d.RC2-USD-11--20.7.4d.RC2-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC2-USD-11/20.7.4d.RC2-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-20.7.4d.RC8",
+      "asset": "20.7.4d.RC8-USD-11--20.7.4d.RC8-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/20.7.4d.RC8-USD-11/20.7.4d.RC8-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.1.v10",
+      "asset": "21.10.1.v10-USD-11--21.10.1.v10-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v10-USD-11/21.10.1.v10-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.1.v11",
+      "asset": "21.10.1.v11-USD-11--21.10.1.v11-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v11-USD-11/21.10.1.v11-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.1.v12",
+      "asset": "21.10.1.v12-USD-11--21.10.1.v12-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v12-USD-11/21.10.1.v12-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.1.v13",
+      "asset": "21.10.1.v13-USD-11--21.10.1.v13-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v13-USD-11/21.10.1.v13-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.1.v17",
+      "asset": "21.10.1.v17-USD-11--21.10.1.v17-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v17-USD-11/21.10.1.v17-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.1.v19",
+      "asset": "21.10.1.v19-USD-11--21.10.1.v19-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.1.v19-USD-11/21.10.1.v19-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.2.v11",
+      "asset": "21.10.2.v11-USD-11--21.10.2.v11-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v11-USD-11/21.10.2.v11-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.2.v16",
+      "asset": "21.10.2.v16-USD-11--21.10.2.v16-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v16-USD-11/21.10.2.v16-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.2.v22",
+      "asset": "21.10.2.v22-USD-11--21.10.2.v22-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v22-USD-11/21.10.2.v22-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.2.v23",
+      "asset": "21.10.2.v23-USD-11--21.10.2.v23-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v23-USD-11/21.10.2.v23-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.10.2.v24",
+      "asset": "21.10.2.v24-USD-11--21.10.2.v24-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.10.2.v24-USD-11/21.10.2.v24-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v12",
+      "asset": "21.11.1.v12-USD-11--21.11.1.v12-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v12-USD-11/21.11.1.v12-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v14",
+      "asset": "21.11.1.v14-USD-11--21.11.1.v14-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v14-USD-11/21.11.1.v14-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v16",
+      "asset": "21.11.1.v16-USD-11--21.11.1.v16-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v16-USD-11/21.11.1.v16-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v22",
+      "asset": "21.11.1.v22-USD-11--21.11.1.v22-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v22-USD-11/21.11.1.v22-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v24",
+      "asset": "21.11.1.v24-USD-11--21.11.1.v24-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v24-USD-11/21.11.1.v24-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v25",
+      "asset": "21.11.1.v25-USD-11--21.11.1.v25-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v25-USD-11/21.11.1.v25-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v7",
+      "asset": "21.11.1.v7-USD-11--21.11.1.v7-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v7-USD-11/21.11.1.v7-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.11.1.v8",
+      "asset": "21.11.1.v8-USD-11--21.11.1.v8-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.11.1.v8-USD-11/21.11.1.v8-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.9.7.v10",
+      "asset": "21.9.7.v10-USD-11--21.9.7.v10-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v10-USD-11/21.9.7.v10-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.9.7.v12",
+      "asset": "21.9.7.v12-USD-11--21.9.7.v12-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v12-USD-11/21.9.7.v12-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.9.7.v16",
+      "asset": "21.9.7.v16-USD-11--21.9.7.v16-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v16-USD-11/21.9.7.v16-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.9.7.v3",
+      "asset": "21.9.7.v3-USD-11--21.9.7.v3-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v3-USD-11/21.9.7.v3-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "firmware-21.9.7.v8",
+      "asset": "21.9.7.v8-USD-11--21.9.7.v8-USD-11-D22.unsigned.bdl.tgz",
+      "source": "http://hserver-tp2.tivoservice.com:8080/TIVO_US/static/SwSystem/21.9.7.v8-USD-11/21.9.7.v8-USD-11-D22.unsigned.bdl.tgz",
+      "status": "source-404"
+    },
+    {
+      "release": "restore-093f4042403f",
+      "asset": "restore-093f4042403f--try.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/try.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-095cf9221d82",
+      "asset": "restore-095cf9221d82--S1_Full_v1.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/S1_Full_v1.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-0e73bd38511d",
+      "asset": "restore-0e73bd38511d--Philips_HDR_Full_with_Guide_Data_v1.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/Philips_HDR_Full_with_Guide_Data_v1.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-102c1b747b16",
+      "asset": "restore-102c1b747b16--instantcake-IC2-dsr704-6.4a-01-2-301.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-IC2-dsr704-6.4a-01-2-301.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-1089dc9249e6",
+      "asset": "restore-1089dc9249e6--TiVoHDAUFull.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/ozTiVo%20%28Hacked%29/TiVoHDAUFull.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-12b5e236c27b",
+      "asset": "restore-12b5e236c27b--TCD648250-v11.0n.H1.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD648250%20v11.0n.H1.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-161b8d968c6a",
+      "asset": "restore-161b8d968c6a--TCD130040-S2-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD130040%20S2%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-162014c80e5b",
+      "asset": "restore-162014c80e5b--11.3b6_160GB.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b6_160GB.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-18301cf063f4",
+      "asset": "restore-18301cf063f4--TCD746320-v20.2.2.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320%20v20.2.2.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-1c06220cbaed",
+      "asset": "restore-1c06220cbaed--TCD746320-20.7.4.RC42.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Premiere%20%28Series4%29%20%28US%29/Unhacked/TCD746320-20.7.4.RC42.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-1c998dd9e6cf",
+      "asset": "restore-1c998dd9e6cf--TCD750500-20.7.4b.RC3.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-1f8ef8d144b1",
+      "asset": "restore-1f8ef8d144b1--Sony-SVR-2000-v3.0-with-Hacks.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Other/Sony%20SVR-2000%20v3.0%20with%20Hacks.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-292d405dd102",
+      "asset": "restore-292d405dd102--TCD750500-20.7.4d.RC15.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD750500-20.7.4d.RC15.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-2ad687334538",
+      "asset": "restore-2ad687334538--TCD746320-20.7.4.RC42-4TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-4TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-2ee033f60343",
+      "asset": "restore-2ee033f60343--instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-2fd12ad4d427",
+      "asset": "restore-2fd12ad4d427--TCD746320-20.7.4d.RC15-2TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD746320-20.7.4d.RC15-2TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-301bcf61899b",
+      "asset": "restore-301bcf61899b--TCD746320-20.7.4.RC42.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Premiere%20%28Series4%29%20%28US%29/Unhacked/TCD746320-20.7.4.RC42.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-3050772663e9",
+      "asset": "restore-3050772663e9--TiVoHDAUFull.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/TiVoHDAUFull.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-3051a6a4b3ed",
+      "asset": "restore-3051a6a4b3ed--TiVo.TCD648250B.v8.1.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v8.1.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-322eed8c8cbc",
+      "asset": "restore-322eed8c8cbc--TCD750500-20.7.4b.RC3-3TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-3TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-3666cebce1e0",
+      "asset": "restore-3666cebce1e0--HR10-250.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2%20%28ST%29%20%28US%29/Unhacked/HR10-250.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-37d3d1f21a1f",
+      "asset": "restore-37d3d1f21a1f--TCD746320-20.7.4d.RC15-500GB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD746320-20.7.4d.RC15-500GB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-3b5246763cad",
+      "asset": "restore-3b5246763cad--SVR-2000_Hacked.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Hacked/SVR-2000_Hacked.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-3bd0add8a482",
+      "asset": "restore-3bd0add8a482--RS-TX20.v8.3.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/RS-TX20.v8.3.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-3eaff92695ba",
+      "asset": "restore-3eaff92695ba--Philips_HDR_Full_with_Guide_Data.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/Philips_HDR_Full_with_Guide_Data.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-3fab5460ba51",
+      "asset": "restore-3fab5460ba51--TCD746320-20.7.4.RC42-3TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-3TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-44af3af6f5a8",
+      "asset": "restore-44af3af6f5a8--11.3b10.2017_Unhacked_NoVar.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b10.2017_Unhacked_NoVar.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-4605421f236f",
+      "asset": "restore-4605421f236f--TCD748000-20.7.4b.RC3-2TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3-2TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-4d10bb82ddc8",
+      "asset": "restore-4d10bb82ddc8--TCD746320-20.7.4.RC42-500GB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-500GB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-4d781216ebf5",
+      "asset": "restore-4d781216ebf5--Humax-T800-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Humax%20T800%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-52833df65d69",
+      "asset": "restore-52833df65d69--TCD746320-20.7.4d.RC15-1TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD746320-20.7.4d.RC15-1TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-579a4f06e928",
+      "asset": "restore-579a4f06e928--TCD24008A-S2-v9.3.2b.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD24008A%20S2%20v9.3.2b.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-5c3cd6bc5728",
+      "asset": "restore-5c3cd6bc5728--TCD748000-20.7.4d.RC15-3TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD748000-20.7.4d.RC15-3TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-5d357b3dd2c3",
+      "asset": "restore-5d357b3dd2c3--TiVoHDXL.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20XL%20%28US%29/Hacked/TiVoHDXL.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-5f029293b9e7",
+      "asset": "restore-5f029293b9e7--TCD658000-HD-XL-v11.0n.K1.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD658000%20HD%20XL%20v11.0n.K1.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-5f2e5f14b28b",
+      "asset": "restore-5f2e5f14b28b--TCD750500-20.7.4b.RC3-1TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-1TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-609b22c9e748",
+      "asset": "restore-609b22c9e748--TCD230040-S2-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD230040%20S2%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-621674138d9e",
+      "asset": "restore-621674138d9e--TCD750500-20.7.4d.RC15-2TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD750500-20.7.4d.RC15-2TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-6404710da59f",
+      "asset": "restore-6404710da59f--altepg1.0b1.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28AltEPG%29%20%28Hacked%29%20%28UK%29/altepg1.0b1.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-64ba7ff611b4",
+      "asset": "restore-64ba7ff611b4--TCD649.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/TCD649.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-6769ac986d0c",
+      "asset": "restore-6769ac986d0c--Instantcake-TCD540040.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/Instantcake%20TCD540040.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-68fcd0a2fb2e",
+      "asset": "restore-68fcd0a2fb2e--TCD758250-20.7.4b.RC3.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD758250-20.7.4b.RC3.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-6c9c6291adfa",
+      "asset": "restore-6c9c6291adfa--11.3b8_160GB.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b8_160GB.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-6d4cabd7323c",
+      "asset": "restore-6d4cabd7323c--instantcake-hr10-250-1.2-6.3e-01-2-357.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-hr10-250-1.2-6.3e-01-2-357.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-6e602c7a34ed",
+      "asset": "restore-6e602c7a34ed--HDR112_Hacked.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Hacked/HDR112_Hacked.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-71ee2011d2ef",
+      "asset": "restore-71ee2011d2ef--TiVo-Stream-4K.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20Stream%204K.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-721db9384544",
+      "asset": "restore-721db9384544--Pioneer-DVR-57H-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Pioneer%20DVR-57H%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-726479a14d34",
+      "asset": "restore-726479a14d34--Philips_HDR_Full_with_Guide_Data_v1_Hacked.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Hacked/Philips_HDR_Full_with_Guide_Data_v1_Hacked.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-728d7c60ee16",
+      "asset": "restore-728d7c60ee16--TCD758250-20.7.4b.RC3-4TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD758250-20.7.4b.RC3-4TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-731131d75118",
+      "asset": "restore-731131d75118--11.0n.K1_NoVar_WithRecordings.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.0n.K1_NoVar_WithRecordings.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-73394fbc2c03",
+      "asset": "restore-73394fbc2c03--Toshiba-RS-TX60-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Toshiba%20RS-TX60%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-734fbf1e59e3",
+      "asset": "restore-734fbf1e59e3--TCD649080-S2-DT-v9.3.2.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD649080%20S2%20DT%20v9.3.2.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-7d4006b3214a",
+      "asset": "restore-7d4006b3214a--UK-Series-1-Thomson-TiVo-v2.5.5-AltEPG-.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/UK%20Series%201%20Thomson%20TiVo%20v2.5.5%20%28AltEPG%29.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-7fdef4a1f02e",
+      "asset": "restore-7fdef4a1f02e--TCD750500-20.7.4d.RC15-4TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD750500-20.7.4d.RC15-4TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-8062dde27f29",
+      "asset": "restore-8062dde27f29--TCD750500-20.7.4d.RC15-3TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD750500-20.7.4d.RC15-3TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-813e49e4bb46",
+      "asset": "restore-813e49e4bb46--TCD746320-20.7.4.RC42.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-81926fe28f65",
+      "asset": "restore-81926fe28f65--tivohd-1-.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Unhacked/tivohd%20%281%29.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-84f66eb118ea",
+      "asset": "restore-84f66eb118ea--TCD746320-20.7.4d.RC15-4TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD746320-20.7.4d.RC15-4TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-893f8e9691db",
+      "asset": "restore-893f8e9691db--11.3b4_160GB.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b4_160GB.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-8c6a2d44ee67",
+      "asset": "restore-8c6a2d44ee67--minimal-7.2.2-oth.01-2-140.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/minimal-7.2.2-oth.01-2-140.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-8ef4d9428d30",
+      "asset": "restore-8ef4d9428d30--TCD748000-20.7.4b.RC3-4TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3-4TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-8f3049b810d6",
+      "asset": "restore-8f3049b810d6--Philips-Series-1-HDR.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/Philips%20Series%201%20HDR.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-8f4da7f6a130",
+      "asset": "restore-8f4da7f6a130--TCD750500-20.7.4b.RC3-2TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-2TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-92b363920184",
+      "asset": "restore-92b363920184--Philips-Series-1-HDR-v3.0-13GB.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Philips%20Series%201%20HDR%20v3.0%2013GB.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-9475e4ba8448",
+      "asset": "restore-9475e4ba8448--TCD649080-S2-DT-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD649080%20S2%20DT%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-98e9940ae499",
+      "asset": "restore-98e9940ae499--TCD748000-20.7.4d.RC15-2TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD748000-20.7.4d.RC15-2TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-9a63dca3c5fc",
+      "asset": "restore-9a63dca3c5fc--TCD746320-20.7.4.RC42-500GB.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Premiere%20%28Series4%29%20%28US%29/Unhacked/TCD746320-20.7.4.RC42-500GB.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-9ba8b39c2f7e",
+      "asset": "restore-9ba8b39c2f7e--11.3b10.2017_Hacked.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/ozTiVo%20%28Hacked%29/11.3b10.2017_Hacked.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-9d3e62f274db",
+      "asset": "restore-9d3e62f274db--TiVo-8.1.7c2-1-.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Unhacked/TiVo-8.1.7c2%20%281%29.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-9d82f700de44",
+      "asset": "restore-9d82f700de44--TiVo_OLED_Virgin.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo_OLED_Virgin.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-a6dd9323989b",
+      "asset": "restore-a6dd9323989b--DirecTV-HR10-250-v6.3e.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/DirecTV%20HR10-250%20v6.3e.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-a80011d23449",
+      "asset": "restore-a80011d23449--TCD652160-HD-v11.0n.K1.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD652160%20HD%20v11.0n.K1.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-a96666e2767d",
+      "asset": "restore-a96666e2767d--TCD240040-S2-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD240040%20S2%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-a9e0695b4597",
+      "asset": "restore-a9e0695b4597--TCD240080-S2-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD240080%20S2%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-aa9926c9c1cb",
+      "asset": "restore-aa9926c9c1cb--TCD652XXX.Truncated.TBK",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Unhacked/TCD652XXX.Truncated.TBK",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-ab49e335a8f4",
+      "asset": "restore-ab49e335a8f4--instantcake-IC2-sddvr-6.2-01-2-351.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-IC2-sddvr-6.2-01-2-351.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-afe48002300a",
+      "asset": "restore-afe48002300a--Toshiba-RS-TX20-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Toshiba%20RS-TX20%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-b3c1fc2e0d0e",
+      "asset": "restore-b3c1fc2e0d0e--TCD746320-20.7.4.RC42-2TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-2TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-b8fac3032a0f",
+      "asset": "restore-b8fac3032a0f--Nero-LiquidTV-TiVo.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Nero%20LiquidTV%20TiVo.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-b9c51a296383",
+      "asset": "restore-b9c51a296383--HDR112_Factory_Hacked.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Hacked/HDR112_Factory_Hacked.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-ba8f7ba6e4d2",
+      "asset": "restore-ba8f7ba6e4d2--S1_Full_v3.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/S1_Full_v3.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-bc2870ef18d6",
+      "asset": "restore-bc2870ef18d6--TCD649.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/TCD649.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-bc3407e23fe0",
+      "asset": "restore-bc3407e23fe0--instantcake-svr2000-1.2-NR.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-svr2000-1.2-NR.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-be2ff76aa330",
+      "asset": "restore-be2ff76aa330--Philips-Series-1-HDR-1.1.0.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Philips%20Series%201%20HDR%201.1.0.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-be3af9903ad0",
+      "asset": "restore-be3af9903ad0--TCD748000.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-be883e82626c",
+      "asset": "restore-be883e82626c--TCD758250-20.7.4b.RC3-3TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD758250-20.7.4b.RC3-3TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-bfffa3da97c3",
+      "asset": "restore-bfffa3da97c3--TiVo.TCD648250B.v8.1.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v8.1.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-c25bb0911269",
+      "asset": "restore-c25bb0911269--TCD746320-v20.2.0a.RC10.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320%20v20.2.0a.RC10.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-c7745fe21a6a",
+      "asset": "restore-c7745fe21a6a--InstantCake-Phillips-Tivo-HDR112.ISO",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/InstantCake%20Phillips%20Tivo%20HDR112.ISO",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-cb34c6f8bc4c",
+      "asset": "restore-cb34c6f8bc4c--TiVo-8.1.7c2.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Unhacked/TiVo-8.1.7c2.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-ce733778f19c",
+      "asset": "restore-ce733778f19c--TiVo.TCD648250B.v9.2a.HACKED.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Hacked/TiVo.TCD648250B.v9.2a.HACKED.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-cef9580b6c6d",
+      "asset": "restore-cef9580b6c6d--722-264.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/722-264.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-cf9edff82e53",
+      "asset": "restore-cf9edff82e53--11.3b10.2017_Unhacked_Var_663000180246816.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b10.2017_Unhacked_Var_663000180246816.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-cfab4e728bf0",
+      "asset": "restore-cfab4e728bf0--tivohd.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Unhacked/tivohd.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d1d5aa1cc6fd",
+      "asset": "restore-d1d5aa1cc6fd--TCD240040-S2-v3.2.1.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/_Older%20Firmwares/TCD240040%20S2%20v3.2.1.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d3ef9891c4eb",
+      "asset": "restore-d3ef9891c4eb--TCD746320-20.7.4d.RC15-3TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD746320-20.7.4d.RC15-3TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d4429f722f32",
+      "asset": "restore-d4429f722f32--TCD140060-S2-v9.3.2b.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD140060%20S2%20v9.3.2b.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d4cde691c330",
+      "asset": "restore-d4cde691c330--TCD746320-20.7.4.RC42-1TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320-20.7.4.RC42-1TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d7b78edc5d70",
+      "asset": "restore-d7b78edc5d70--TCD540040-S2-v9.3.2b.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD540040%20S2%20v9.3.2b.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d7d47a3ee7ea",
+      "asset": "restore-d7d47a3ee7ea--TiVo.TCD648250B.v9.2a.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series3%20%28OLED%29%20%28US%29/Unhacked/TiVo.TCD648250B.v9.2a.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d8b9f2f33ad1",
+      "asset": "restore-d8b9f2f33ad1--Instantcake-TCD658000.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/Instantcake%20TCD658000.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-d994a27d14b9",
+      "asset": "restore-d994a27d14b9--TiVoHDAUFull.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/TiVoHDAUFull.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-dae87f1d6629",
+      "asset": "restore-dae87f1d6629--TCD230040-S2-v9.3.2.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD230040%20S2%20v9.3.2.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-ddfc64b2ad74",
+      "asset": "restore-ddfc64b2ad74--InstantCake-Phillips-Tivo-HDR112.ISO",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/InstantCake%20Phillips%20Tivo%20HDR112.ISO",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-de72cb36daef",
+      "asset": "restore-de72cb36daef--Sony-SVR-3000-v7.1b.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/_Older%20Firmwares/Sony%20SVR-3000%20v7.1b.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-dec81d9270e2",
+      "asset": "restore-dec81d9270e2--TCD748000-20.7.4b.RC3-3TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3-3TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e08094c9c120",
+      "asset": "restore-e08094c9c120--RS-TX20.v8.3.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/RS-TX20.v8.3.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e0bb8d9db11a",
+      "asset": "restore-e0bb8d9db11a--TCD750500-20.7.4b.RC3-4TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD750500-20.7.4b.RC3-4TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e0fdbb3fd7ad",
+      "asset": "restore-e0fdbb3fd7ad--HDR212_Full.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/HDR212_Full.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e2641e18bc11",
+      "asset": "restore-e2641e18bc11--TCD748000-20.7.4b.RC3.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD748000-20.7.4b.RC3.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e2f69a1d08b5",
+      "asset": "restore-e2f69a1d08b5--HDR112.bak",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/HDR112.bak",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e410b67ae5f9",
+      "asset": "restore-e410b67ae5f9--S1_Full_v1.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/S1_Full_v1.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e6c7f770c09f",
+      "asset": "restore-e6c7f770c09f--minimal-8.3-01-2.540.mfs",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series2.5%20%28DT%29%20%28US%29/Unhacked/minimal-8.3-01-2.540.mfs",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e8522a80f71c",
+      "asset": "restore-e8522a80f71c--TCD748000-20.7.4d.RC15-4TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD748000-20.7.4d.RC15-4TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-e9d197f88f94",
+      "asset": "restore-e9d197f88f94--TCD540040-S2-v9.3.2c.2016.9.10.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD540040%20S2%20v9.3.2c.2016.9.10.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-ebcc391d7327",
+      "asset": "restore-ebcc391d7327--11.3b10.2017_Unhacked_Var_WithRecordings.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/Unhacked/11.3b10.2017_Unhacked_Var_WithRecordings.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-ec1f42f49e50",
+      "asset": "restore-ec1f42f49e50--S1_WithRecordings.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20Series1%20%28US%29/Unhacked/S1_WithRecordings.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-efbbe4741638",
+      "asset": "restore-efbbe4741638--11.0n.K1.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28US%29/Hacked/11.0n.K1.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-f3b6fc56a8fd",
+      "asset": "restore-f3b6fc56a8fd--TCD2400040-S2-v4.0.1.tbk",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/_Older%20Firmwares/TCD2400040%20S2%20v4.0.1.tbk",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-f66a9adc67ac",
+      "asset": "restore-f66a9adc67ac--instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Instantcake/instantcake-hr10-250-1.2-6.3c-01-2-357.iso",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-f86eadd9adf1",
+      "asset": "restore-f86eadd9adf1--TiVoAUHack.vhd",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/cartoontvsrcute%27s%20TiVo%20Restore%20Images/TiVo%20HD%20%28AU%20%26%20NZ%29/ozTiVo%20%28Hacked%29/TiVoAUHack.vhd",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-f95e58f12957",
+      "asset": "restore-f95e58f12957--TCD748000-20.7.4d.RC15.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD748000-20.7.4d.RC15.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-f9842026a143",
+      "asset": "restore-f9842026a143--TCD746320-v20.6.1a.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/Old/TCD746320%20v20.6.1a.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-fa4364285589",
+      "asset": "restore-fa4364285589--TCD750500-20.7.4d.RC15-1TB.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD750500-20.7.4d.RC15-1TB.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-fbee98a808b9",
+      "asset": "restore-fbee98a808b9--archive.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20MFS%20Dumps/archive.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "restore-ffb5fad1a0ff",
+      "asset": "restore-ffb5fad1a0ff--TCD758250-20.7.4d.RC15.zip",
+      "source": "https://repo.mariocube.com/TiVo%20Restore%20Images/TCD758250-20.7.4d.RC15.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "stream4k-7",
+      "asset": "SEI400TV-7.zip",
+      "source": "https://android.googleapis.com/packages/ota-api/package/6f3e692791c980d904c0e16bb600065c6a231b13.zip",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-dvr-remote-firmware",
+      "asset": "UE7508_NMEG.bin.enc",
+      "source": "21.11.1.v29-848-6--GZroot-Gen10-848.ml.gz",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV11A_7025.07.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV11A_7025.08.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV11A_7025.09.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV11A_7025.10.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV11A_7025.11.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV12A_7065.02.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV12A_7065.03.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV16A_7079.01.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV16A_7079.02.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "TV16A_7079.03.00_OTA.bin",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "UE7018_NMEG_02.02.bin.enc",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "UE7025_NMEG_11.00.bin.enc",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    },
+    {
+      "release": "tivo-stream4k-remote-firmware",
+      "asset": "UE7065_NMEG_03.00.bin.enc",
+      "source": "stream4k-7",
+      "status": "not-archived"
+    }
+  ]
+}
