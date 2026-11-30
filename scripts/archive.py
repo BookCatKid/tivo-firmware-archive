@@ -175,20 +175,25 @@ def archive(base):
                      urllib.parse.quote(item["name"])},
                 ))
 
-    if subprocess.run(
-        ["gh", "release", "view", tag, "--repo", repo], capture_output=True
-    ).returncode:
+    response = subprocess.run(
+        ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
+        capture_output=True, text=True,
+    )
+    if response.returncode:
+        if "release not found" not in response.stderr.lower():
+            raise subprocess.CalledProcessError(
+                response.returncode, response.args, response.stdout, response.stderr
+            )
         subprocess.run(
             ["gh", "release", "create", tag, "--repo", repo,
              "--title", title, "--notes", notes], check=True,
         )
-    response = subprocess.run(
-        ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
-        capture_output=True, text=True, check=True,
-    )
-    existing = {item["name"]: item["size"] for item in json.loads(response.stdout)["assets"]}
+        existing = {}
+    else:
+        existing = {item["name"]: item["size"] for item in json.loads(response.stdout)["assets"]}
 
     with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as temp:
+        pending = []
         for asset, item in downloads:
             expected = item.get("bytes")
             if expected is not None and expected > RELEASE_FILE_LIMIT:
@@ -255,12 +260,13 @@ def archive(base):
                 actual = sha256(path, compressed=asset.endswith((".gz", ".tgz")))
                 if actual != item["sha256_decompressed"]:
                     raise ValueError(f"Decompressed checksum mismatch: {asset}")
+            pending.append(str(path))
+            print(f"Verified {asset} ({size} bytes)", flush=True)
+        if pending:
             subprocess.run(
-                ["gh", "release", "upload", tag, str(path), "--repo", repo],
+                ["gh", "release", "upload", tag, *pending, "--repo", repo],
                 check=True,
             )
-            print(f"Archived {asset} ({size} bytes)", flush=True)
-            path.unlink()
 
 if __name__ == "__main__":
     command = sys.argv[1]
