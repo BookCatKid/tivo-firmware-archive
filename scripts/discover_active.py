@@ -27,6 +27,8 @@ class RemoteZip(io.RawIOBase):
         self.url = url
         self.size = size
         self.position = 0
+        self.buffer_start = 0
+        self.buffer = b""
 
     def readable(self):
         return True
@@ -54,18 +56,30 @@ class RemoteZip(io.RawIOBase):
         size = min(size, self.size - self.position)
         if size <= 0:
             return b""
-        start = self.position
-        end = start + size - 1
-        request = urllib.request.Request(self.url, headers={"Range": f"bytes={start}-{end}"})
-        with urllib.request.urlopen(request, timeout=60) as response:
-            if response.status != 206 or not response.headers.get(
-                "Content-Range", ""
-            ).startswith(f"bytes {start}-{end}/"):
-                raise ValueError(f"Original OTA does not support matching range reads: {self.url}")
-            result = response.read()
-        if len(result) != size:
-            raise ValueError(f"Original OTA range returned {len(result)} of {size} bytes")
-        self.position += len(result)
+        offset = self.position - self.buffer_start
+        if 0 <= offset and offset + size <= len(self.buffer):
+            result = self.buffer[offset:offset + size]
+        else:
+            start = min(self.position, max(0, self.size - 4096))
+            end = min(self.size - 1, max(self.position + size - 1, start + 4095))
+            for attempt in range(3):
+                headers = {"Range": f"bytes={start}-{end}"}
+                if attempt:
+                    headers["Cache-Control"] = "no-cache"
+                request = urllib.request.Request(self.url, headers=headers)
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    if response.status == 206 and response.headers.get(
+                        "Content-Range", ""
+                    ).startswith(f"bytes {start}-{end}/"):
+                        data = response.read()
+                        if len(data) == end - start + 1:
+                            break
+            else:
+                raise ValueError(f"Firmware source does not support reliable range reads: {self.url}")
+            self.buffer_start = start
+            self.buffer = data
+            result = data[self.position - start:self.position - start + size]
+        self.position += size
         return result
 
 

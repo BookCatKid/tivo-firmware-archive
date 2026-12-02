@@ -566,6 +566,13 @@ def releases_on_github():
 
 
 def missing_embedded(source, releases, platform):
+    if platform == "restore":
+        file = DATA / "restore-contents.json"
+        entries = json.loads(file.read_text())["sources"] if file.exists() else {}
+        record = next((row for row in entries.values() if row["source_id"] == source), None)
+        return bool(record and record["type"] == "android-flash" and any(
+            "sha256" not in image for image in record["files"] if image["name"].endswith(".img")
+        ))
     extractor_hash = digest(Path(extract_remote.__file__))
     for kind in ("remote", "adapter"):
         family = f"{platform}-{kind}-firmware"
@@ -582,6 +589,25 @@ def missing_embedded(source, releases, platform):
 
 
 def archive_embedded(source, package, scratch, releases, deadline, platform):
+    if platform == "restore":
+        file = DATA / "restore-contents.json"
+        catalog = json.loads(file.read_text())
+        record = next(row for row in catalog["sources"].values() if row["source_id"] == source)
+        with zipfile.ZipFile(package) as bundle:
+            for item in record["files"]:
+                if not item["name"].endswith(".img") or "sha256" in item:
+                    continue
+                info = bundle.getinfo(item["name"])
+                if info.file_size != item["bytes"] or f"{info.CRC:08x}" != item["crc32"]:
+                    raise ValueError(f"Restore partition changed: {item['name']}")
+                checksum = hashlib.sha256()
+                with bundle.open(info) as payload:
+                    while block := payload.read(1024 * 1024):
+                        check_time(deadline)
+                        checksum.update(block)
+                item["sha256"] = checksum.hexdigest()
+                file.write_text(json.dumps(catalog, separators=(",", ":")) + "\n")
+        return
     extractor = extract_remote.extract_dvr if platform == "dvr" else extract_remote.extract
     recovered = extractor(package, scratch, lambda: check_time(deadline))
     if platform == "stream4k":
@@ -832,6 +858,14 @@ def archive(tag, title, notes, downloads, existing, deadline, unavailable, check
                     preserve_invalid(path, name, item, errors, status)
                     checked_urls.add(url)
                     continue
+                if item.get("id", "").startswith("restore-") and not item.get("sha256_wire"):
+                    item["sha256_wire"] = digest(path)
+                    catalog_file = DATA / "restores.json"
+                    catalog = json.loads(catalog_file.read_text())
+                    for image in catalog["images"]:
+                        if image["id"] == item["id"]:
+                            image["sha256_wire"] = item["sha256_wire"]
+                    catalog_file.write_text(json.dumps(catalog, separators=(",", ":")) + "\n")
                 if item.get("device") and (not item.get("sha256_wire") or not item.get("build")):
                     catalog_file = DATA / "stream4k.json"
                     catalog = json.loads(catalog_file.read_text())
@@ -963,6 +997,9 @@ def archive_all(deadline, unavailable, checked_urls):
         for task in row if task is not None
     ]
 
+    file = DATA / "restore-contents.json"
+    restore_contents = json.loads(file.read_text())["sources"] if file.exists() else {}
+
     work = (
         [
             (item["id"], f'eSTREAM4K OTA {item["device"]} {item["build"] or item["id"]}',
@@ -983,7 +1020,9 @@ def archive_all(deadline, unavailable, checked_urls):
         [
             (item["id"], f'TiVo restore image: {item["name"]}',
              f'Community backup, not an official OTA: {item["url"]}',
-             [(f'{item["id"]}--{re.sub(r"[^A-Za-z0-9._-]+", "-", item["name"])}', item)])
+             [(f'{item["id"]}--{re.sub(r"[^A-Za-z0-9._-]+", "-", item["name"])}',
+               {**item, "embedded_kind": "restore", "source_id": item["id"]}
+               if restore_contents.get(item["url"], {}).get("type") == "android-flash" else item)])
             for item in read("restores.json", "images")
         ],
     )

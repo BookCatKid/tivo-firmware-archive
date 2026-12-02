@@ -9,9 +9,18 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import inspect_restore
+
 
 def fetch(url):
     return urllib.request.urlopen(url, timeout=30).read().decode("utf-8")
+
+
+def has_mfs_signature(url):
+    request = urllib.request.Request(url, headers={"Range": "bytes=0-15"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        magic = response.read(16)
+    return magic.startswith((b"KABT", b"MFSLIVEV"))
 
 
 def main():
@@ -41,7 +50,12 @@ def main():
             if kind == "DIR":
                 if name not in ("Videos/", "_Tools/") and "/TiVo%20MFS%20Dumps/" not in url:
                     pending.append(link)
-            elif name.lower().endswith((".tbk", ".mfs", ".vhd", ".zip", ".iso", ".bak", ".img", ".bin")):
+            else:
+                supported = name.lower().endswith((".tbk", ".mfs", ".vhd", ".zip", ".iso",
+                                                   ".bak", ".img", ".bin"))
+                backup = not supported and has_mfs_signature(link)
+                if not (supported or backup):
+                    continue
                 if link not in found:
                     relative = urllib.parse.unquote(link[len(mirror):])
                     found[link] = {
@@ -50,11 +64,13 @@ def main():
                         "path": relative,
                         "url": link,
                         "bytes": int(size),
-                        "format": name.rsplit(".", 1)[-1].lower(),
+                        "format": "mfs" if backup else name.rsplit(".", 1)[-1].lower(),
                     }
                     print(f"Discovered restore image: {relative}", flush=True)
                 elif found[link]["bytes"] != int(size):
                     raise ValueError(f"Source image changed size: {link}")
+                if backup:
+                    found[link]["format"] = "mfs"
 
     images = sorted(found.values(), key=lambda item: item["path"])
     if images != json.loads(catalog.read_text())["images"]:
@@ -106,6 +122,7 @@ def main():
     mfs = {"models": sorted(existing_mfs.values(), key=lambda model: model["source"])}
     if not mfs_file.exists() or mfs != json.loads(mfs_file.read_text()):
         mfs_file.write_text(json.dumps(mfs, separators=(",", ":")) + "\n")
+    inspect_restore.inspect(images)
 
 
 if __name__ == "__main__":
