@@ -1,0 +1,6 @@
+{
+  "data/active-discovery-errors.json/5332": {
+    "local": "HTTP Error 429: Too Many Requests",
+    "upstream": "Original OTA device differs: https://otachecker.com/ota/5332"
+  }
+}
