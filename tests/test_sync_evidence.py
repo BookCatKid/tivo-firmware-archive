@@ -95,6 +95,24 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(self.git(self.editor, "pull", "--ff-only"), "Already up to date.")
         self.assertEqual(self.git(self.editor, "rev-parse", "HEAD"), updated_head)
 
+    def test_discovered_historical_indexes_are_published(self):
+        historical = {"probes": {}, "rootfs_builds": [{
+            "source": "https://example.org/rootfs/etc/build-version",
+            "software": "20.7.4.RC42-746-2",
+        }]}
+        modules = {"objects": [{
+            "source": "https://example.org/SwSystem/20.7.4.RC42-746-2",
+            "active_alias_matches": True,
+        }], "errors": {}}
+        self.write(self.runner, "data/historical-update-evidence.json", historical)
+        self.write(self.runner, "data/mfs-update-evidence.json", modules)
+
+        sync_evidence.publish(self.runner / "data")
+        self.git(self.editor, "pull", "--ff-only")
+        self.assertEqual(self.read(self.editor, "data/historical-update-evidence.json"),
+                         historical)
+        self.assertEqual(self.read(self.editor, "data/mfs-update-evidence.json"), modules)
+
     def test_push_retries_when_main_advances_during_publication(self):
         self.update_runner()
         original = sync_evidence.subprocess.run
