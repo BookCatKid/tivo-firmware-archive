@@ -150,6 +150,9 @@ class ArchiveTests(unittest.TestCase):
             patch.object(archive.discover_historical, "inspect_mfs", return_value={"objects": []}),
             patch.object(archive.discover_historical, "fingerprint_modules"),
             patch.object(archive.discover_historical, "inspect_installers"),
+            patch.object(archive.discover_historical, "rootfs_builds",
+                         return_value=[{"software": "14.5-01-3",
+                                        "source_kind": "third_party_extracted_rootfs"}]),
             patch.object(archive.discover_historical, "sources", return_value=([], [])),
             patch.object(archive.discover_historical, "candidates", return_value=[]),
             patch.object(archive, "resolve_official_bundles"),
@@ -163,6 +166,10 @@ class ArchiveTests(unittest.TestCase):
         self.assertIn("21.9.2.v1-840-6", releases)
         self.assertIn("21.9.3.v1-840-6", releases)
         self.assertFalse(any(version.startswith("21.0.0.") for version in requested))
+        self.assertIn("14.5-01-3", requested)
+        self.assertNotIn("14.5-01-3", releases)
+        self.assertEqual(json.loads((archive.DATA / "historical-update-evidence.json").read_text())[
+            "rootfs_builds"][0]["source_kind"], "third_party_extracted_rootfs")
         self.assertIn("21.9.4.v1-840-6",
                       json.loads((archive.DATA / "checked.json").read_text()))
 

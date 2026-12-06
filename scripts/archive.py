@@ -374,15 +374,20 @@ def discover(deadline, probed):
 
     try:
         complete_manifest_hashes(known, deadline)
-        mfs_evidence = discover_historical.inspect_mfs(DATA)
         discover_historical.fingerprint_modules(DATA)
+        mfs_evidence = discover_historical.inspect_mfs(DATA)
         discover_historical.inspect_installers(DATA, mfs_evidence["objects"])
         installed, historical_hints = discover_historical.sources(DATA)
         historic_file = DATA / "historical-update-evidence.json"
         historical = json.loads(historic_file.read_text()) if historic_file.exists() else {"probes": {}}
         historical["installed"] = installed
         historical["restore_hints"] = historical_hints
-        historic_candidates = discover_historical.candidates(installed, historical_hints, records)
+        historical["rootfs_builds"] = discover_historical.rootfs_builds(
+            DATA, historical.get("rootfs_builds", [])
+        )
+        historic_candidates = sorted(set(
+            discover_historical.candidates(installed, historical_hints, records)
+        ) | {entry["software"] for entry in historical["rootfs_builds"]})
         print(f"Checking {len(historic_candidates)} historical update-directory candidates", flush=True)
 
         try:
