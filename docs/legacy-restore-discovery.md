@@ -31,3 +31,9 @@ The included `RESTORE.bat` uses the corresponding `update partition` commands wi
 Every detected archive remains in the existing community-restore GitHub Releases workflow. When a parent restore ZIP contains Android flash partitions, the shared archiver automatically streams each image from the downloaded ZIP, checks the recorded size and ZIP member CRC, calculates its SHA-256, and writes the resulting hashes into `data/restore-contents.json`. Hashes are saved after each partition so an interrupted inspection does not restart completed work. The existing corruption and incomplete-download preservation policy still applies.
 
 These are **observed community-mirror and ZIP-member hashes**, not manufacturer signatures. Finding a ZIP directory or scheduling a download does not prove that GitHub-hosted preservation or the full partition SHA-256 pass has completed. The scanner makes no assumptions about the recovery package's applicability to a particular hardware or firmware version.
+
+## Historical software identifiers inside extracted filesystems
+
+When a public MFS dump also contains filesystem directories, the daily scanner discovers their `etc/build-version` files from the mirror listings. Each record in `data/historical-update-evidence.json` identifies the filesystem component, its reported software version and build metadata, its original URL, and its SHA-256. The exact version strings are checked as candidates against the official TiVo CDN.
+
+These records describe **third-party extracted root filesystems**. They do not establish which bank was active on a device, whether a backup is genuine, or whether a TiVo OTA exists. Separately, `data/mfs-update-evidence.json` records whether each published `SwSystem/ACTIVE` object matches the corresponding versioned `SwSystem` object by SHA-256. That is an alias comparison within the dump, not proof of live-device state.
