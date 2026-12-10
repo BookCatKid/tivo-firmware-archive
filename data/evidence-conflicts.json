@@ -34,5 +34,9 @@
   "data/active-discovery-errors.json/5595": {
     "local": "HTTP Error 504: Gateway Time-out",
     "upstream": "HTTP Error 429: Too Many Requests"
+  },
+  "data/restore-contents.json/errors/https://repo.mariocube.com/TiVo%20Restore%20Images/TiVo%20Stream%204K.zip": {
+    "local": "HTTP Error 409: Conflict",
+    "upstream": null
   }
 }
