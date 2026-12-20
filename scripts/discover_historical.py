@@ -1,7 +1,9 @@
 """Find early TiVo software identities from historical MFS objects and restore evidence."""
 import hashlib
+import html
 import json
 import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -67,6 +69,62 @@ def candidates(installed, hints, modern):
             versions.update(f"{base}-{record['version'].split('-', 1)[1]}"
                             for record in modern if record["version"].startswith("20."))
     return sorted(versions)
+
+
+def directory_entries(url, kind):
+    with urllib.request.urlopen(url, timeout=30) as response:
+        listing = response.read().decode("utf-8")
+    entries = []
+    for entry_kind, href in re.findall(r'<tr><td>(DIR|-)</td><td><a href="([^"]+)">', listing):
+        link = urllib.parse.urljoin(url, html.unescape(href))
+        if entry_kind == kind and link.startswith(url):
+            entries.append(link)
+    return entries
+
+
+def rootfs_builds(data, previous):
+    builds = {entry["source"]: entry for entry in previous}
+    models = json.loads((data / "mfs-modules.json").read_text())["models"]
+    for model in models:
+        if not model["source"].endswith("/MFS/"):
+            continue
+        root = model["source"].removesuffix("MFS/")
+        try:
+            partitions = directory_entries(root, "DIR")
+        except OSError as exc:
+            print(f"Could not list historical filesystems at {root}: {exc}", flush=True)
+            continue
+        for partition in partitions:
+            if partition == model["source"]:
+                continue
+            etc = urllib.parse.urljoin(partition, "etc/")
+            source = urllib.parse.urljoin(etc, "build-version")
+            try:
+                if etc not in directory_entries(partition, "DIR"):
+                    continue
+                if source not in directory_entries(etc, "-") or source in builds:
+                    continue
+                with urllib.request.urlopen(source, timeout=30) as response:
+                    content = response.read()
+                lines = content.decode("utf-8").splitlines()
+                match = re.fullmatch(r"(\d{4}\.\d{2}\.\d{2}-\d{4})\s+([A-Za-z0-9.-]+)", lines[1].strip())
+                branch, build_id = lines[0].split()[:2]
+                if not match:
+                    raise ValueError("Invalid TiVo build-version content")
+                builds[source] = {
+                    "model": model["model"],
+                    "component": urllib.parse.unquote(partition.removeprefix(root).rstrip("/")),
+                    "software": match.group(2),
+                    "build_date": match.group(1),
+                    "build_branch": branch,
+                    "build_id": build_id,
+                    "source": source,
+                    "sha256_wire": hashlib.sha256(content).hexdigest(),
+                    "source_kind": "third_party_extracted_rootfs",
+                }
+            except (OSError, ValueError, UnicodeError, IndexError) as exc:
+                print(f"Could not inspect historical build version at {source}: {exc}", flush=True)
+    return sorted(builds.values(), key=lambda entry: entry["source"])
 
 
 def module_refs(data):
@@ -135,6 +193,7 @@ def inspect_mfs(data):
     by_sha = {}
     errors = {}
     for model in catalog["models"]:
+        active = next((file for file in model["files"] if file["name"] == "SwSystem/ACTIVE"), None)
         for entry in model["files"]:
             if not entry["name"].startswith("SwSystem/") or entry["name"] == "SwSystem/ACTIVE":
                 continue
@@ -161,6 +220,10 @@ def inspect_mfs(data):
                     continue
                 obj = {key: originals[entry["url"]][key] for key in
                        ("model", "software", "source", "sha256", "module_fsids")}
+            if active and active.get("sha256_wire"):
+                obj["active_alias_source"] = active["url"]
+                obj["active_alias_sha256"] = active["sha256_wire"]
+                obj["active_alias_matches"] = active["sha256_wire"] == obj["sha256"]
             objects.append(obj)
             by_sha.setdefault(obj["sha256"], []).append((model, obj))
 
